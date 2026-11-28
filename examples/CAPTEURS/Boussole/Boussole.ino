@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Boussole : magnétomètre (docs/software/arduino/capteurs/boussole.md) ».
 
 #include <SteamiCompass.h>
 #include <SteamiButtons.h>
@@ -15,7 +15,7 @@ void setup() {
 }
 
 void loop() {
-  // lire les boutons souvent : une tape brève dure environ 100 ms
+  // une tape brève sur MENU faite entre deux lectures est retrouvée à la lecture suivante
   if (boutons.wasPressed(SteamiButton::MENU)) {
     Serial.println("Calibration : tourner la carte dans tous les sens pendant 12 s");
     boussole.calibrate(12);
