@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Entrées et sorties (docs/software/arduino/io.md) ».
 
 #include <SteamiButtons.h>
 
@@ -20,5 +20,5 @@ void loop() {
       Serial.println(noms[i]);
     }
   }
-  delay(5);  // lire les boutons souvent : une tape brève dure environ 100 ms
+  delay(5);  // une tape brève faite entre deux lectures est retrouvée à la lecture suivante
 }
