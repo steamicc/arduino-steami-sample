@@ -113,6 +113,10 @@ jobs:
           repositories: arduino-steami-sample
           permission-contents: write
           permission-pull-requests: write
+          # Workflows: the guard rebases a red pull request that is behind main
+          # (gh pr update-branch --rebase); when main has changed a file under
+          # .github/workflows/, GitHub refuses that push without it.
+          permission-workflows: write
           # The guard re-runs a red required check once (gh run rerun).
           permission-actions: write
 
