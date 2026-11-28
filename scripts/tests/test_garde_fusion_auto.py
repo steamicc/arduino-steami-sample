@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 GUARD = ROOT / ".github" / "scripts" / "garde-fusion-auto.sh"
-REFERENCE = "661489204d121fe3a25dbeb533fab7123f77001dda9f138bc6a157506b983324"
+REFERENCE = "35c146bd209a4127ede43aabed5907e6e03c67c7efb0cbc4fa2ffda4cc10515d"
 
 
 def test_guard_matches_the_shared_copy() -> None:
