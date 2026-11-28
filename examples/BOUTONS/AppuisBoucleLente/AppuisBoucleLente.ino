@@ -1,0 +1,22 @@
+// Croquis de la page du wiki « Entrées et sorties (docs/software/arduino/io.md) ».
+
+#include <SteamiButtons.h>
+
+SteamiButtons boutons;
+
+void setup() {
+  Serial.begin(115200);
+  boutons.begin();
+  Serial.println("Taper plusieurs fois sur A ou sur UP");
+}
+
+void loop() {
+  delay(1000);  // une boucle lente : la carte fait autre chose pendant ce temps
+  uint8_t a = boutons.getPresses(SteamiButton::A);
+  uint8_t haut = boutons.getPresses(SteamiButton::UP);
+  Serial.print("A : ");
+  Serial.print(a);
+  Serial.print(" appui(s), UP : ");
+  Serial.print(haut);
+  Serial.println(" appui(s)");
+}
