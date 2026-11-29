@@ -15,14 +15,18 @@ SCRIPT = ROOT / "scripts" / "steami-version.py"
 PINNED = "1.2.3"
 
 
-@pytest.fixture
-def versions(tmp_path: Path) -> Path:
+def pinned_at(tmp_path: Path, pinned: str) -> Path:
     data = json.loads((ROOT / "versions.json").read_text(encoding="utf-8"))
     text = json.dumps(data, indent=2) + "\n"
-    text = text.replace(f'"STeaMi": "{data["STeaMi"]}"', f'"STeaMi": "{PINNED}"')
+    text = text.replace(f'"STeaMi": "{data["STeaMi"]}"', f'"STeaMi": "{pinned}"')
     path = tmp_path / "versions.json"
     path.write_text(text, encoding="utf-8")
     return path
+
+
+@pytest.fixture
+def versions(tmp_path: Path) -> Path:
+    return pinned_at(tmp_path, PINNED)
 
 
 def search(tmp_path: Path, available: list[str]) -> str:
@@ -124,3 +128,64 @@ def test_search_without_available_versions_is_an_error(versions: Path, tmp_path:
     result = run_raw(versions, "--released", "v1.3.0", "--search", str(path))
     assert result.returncode == 2
     assert "available_versions" in result.stderr
+
+
+def test_newest_listed_version_is_chosen_over_the_release(tmp_path: Path) -> None:
+    """29 Nov 2026: four releases in 90 min, the Library Manager behind them."""
+    versions = pinned_at(tmp_path, "0.47.1")
+    listed = search(tmp_path, ["0.46.0", "0.47.0", "0.47.1", "0.48.0", "0.48.1"])
+    out = run(versions, "--released", "v0.49.0", "--search", listed)
+    assert out == "state=bump\nversion=0.48.1\n"
+
+
+def test_write_pins_the_newest_listed_version(tmp_path: Path) -> None:
+    versions = pinned_at(tmp_path, "0.47.1")
+    before = versions.read_text(encoding="utf-8")
+    listed = search(tmp_path, ["0.47.1", "0.48.0", "0.48.1"])
+    run(versions, "--released", "v0.49.0", "--search", listed, "--write")
+    after = versions.read_text(encoding="utf-8")
+    assert after == before.replace('"STeaMi": "0.47.1"', '"STeaMi": "0.48.1"')
+
+
+def test_nothing_newer_listed_waits_for_the_release(tmp_path: Path) -> None:
+    versions = pinned_at(tmp_path, "0.47.1")
+    listed = search(tmp_path, ["0.47.0", "0.47.1"])
+    out = run(versions, "--released", "v0.49.0", "--search", listed)
+    assert out == "state=wait\nversion=0.49.0\n"
+
+
+def test_listed_version_newer_than_the_release_is_taken(versions: Path, tmp_path: Path) -> None:
+    """A release published after the run read the latest one is installable too."""
+    listed = search(tmp_path, ["1.2.3", "1.3.0", "1.3.1"])
+    out = run(versions, "--released", "v1.3.0", "--search", listed)
+    assert out == "state=bump\nversion=1.3.1\n"
+
+
+@pytest.mark.parametrize(
+    ("released", "state"), [("v1.3.0", "wait"), ("v1.2.3", "up-to-date"), ("v1.0.0", "up-to-date")]
+)
+def test_never_goes_back(versions: Path, tmp_path: Path, released: str, state: str) -> None:
+    before = versions.read_bytes()
+    listed = search(tmp_path, ["1.0.0", "1.2.2", "1.2.3"])
+    out = run(versions, "--released", released, "--search", listed, "--write")
+    assert out.splitlines()[0] == f"state={state}"
+    assert versions.read_bytes() == before
+
+
+def test_versions_are_sorted_as_numbers(tmp_path: Path) -> None:
+    versions = pinned_at(tmp_path, "0.8.0")
+    listed = search(tmp_path, ["0.10.0", "0.9.0", "0.9.10", "0.2.0"])
+    out = run(versions, "--released", "v0.11.0", "--search", listed)
+    assert out == "state=bump\nversion=0.10.0\n"
+
+
+def test_prereleases_are_ignored(versions: Path, tmp_path: Path) -> None:
+    listed = search(tmp_path, ["1.2.3", "1.3.0", "1.4.0-rc.1", "2.0.0-beta", "1.5.0+build"])
+    out = run(versions, "--released", "v1.4.0", "--search", listed)
+    assert out == "state=bump\nversion=1.3.0\n"
+
+
+def test_only_a_prerelease_newer_waits(versions: Path, tmp_path: Path) -> None:
+    listed = search(tmp_path, ["1.2.3", "1.3.0-rc.1"])
+    out = run(versions, "--released", "v1.3.0", "--search", listed)
+    assert out == "state=wait\nversion=1.3.0\n"

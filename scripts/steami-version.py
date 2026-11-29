@@ -1,26 +1,37 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Compare the published STeaMi library with the version of versions.json.
+"""Choose the STeaMi version to pin in versions.json.
 
 Usage:
 
     python3 scripts/steami-version.py --released vX.Y.Z [--search FILE]
                                       [--write] [--versions PATH]
 
---released is the tag of the published release of the library. --search is the
-output of `arduino-cli lib search STeaMi --format json`: it tells whether the
-Arduino Library Manager already knows the version. It prints lines ready for
-$GITHUB_OUTPUT:
+--released is the tag of the latest published release of the library: it only
+tells whether there is anything new, without asking the Library Manager.
+--search is the output of `arduino-cli lib search STeaMi --format json`: the
+version to pin is the newest X.Y.Z of the available_versions of the "STeaMi"
+library (compared as numbers, 0.10.0 > 0.9.0; pre-releases and any other form
+are ignored), even when it is not the latest release: the sample only pins a
+version that users can install from the Arduino Library Manager. It prints
+lines ready for $GITHUB_OUTPUT:
 
     state=<up-to-date|new|wait|bump>
     version=X.Y.Z
 
-up-to-date: the published version is not newer than the pinned one (never go
-            back);
-new:        newer, and no search result to say whether the Library Manager has it;
-wait:       newer, but not in the available_versions of the "STeaMi" library;
-bump:       newer and available. With --write, only the value of "STeaMi" is
-            changed in versions.json (the rest of the file stays as it is).
+up-to-date: nothing newer than the pinned version (never go back): the
+            released version without --search, else neither the released
+            version nor any listed one;
+new:        the released version is newer, and no search result to say what
+            the Library Manager has;
+wait:       the released version is newer, but the Library Manager lists
+            nothing newer than the pinned version yet;
+bump:       the Library Manager lists a newer version; version= is that
+            version, the newest listed one. With --write, only the value of
+            "STeaMi" is changed in versions.json (the rest of the file stays
+            as it is).
+
+version= is the version to pin on bump, the released version otherwise.
 """
 
 from __future__ import annotations
@@ -61,18 +72,27 @@ def available_versions(search: dict) -> list[str]:
     raise ValueError(f'library "{KEY}" not found in the search output')
 
 
-def decide(released: str, pinned: str, available: list[str] | None) -> str:
-    if triplet(released) <= triplet(pinned):
-        return "up-to-date"
-    if available is None:
-        return "new"
-    known = set()
+def newest(available: list[str]) -> str | None:
+    """Return the newest X.Y.Z of available (as numbers), None if there is none."""
+    stable = []
     for version in available:
         try:
-            known.add(triplet(version))
+            stable.append((triplet(version), version.strip().removeprefix("v")))
         except ValueError:
             continue
-    return "bump" if triplet(released) in known else "wait"
+    return max(stable)[1] if stable else None
+
+
+def decide(released: str, pinned: str, available: list[str] | None) -> tuple[str, str]:
+    """Return (state, version): see the docstring of the module."""
+    version = released.strip().removeprefix("v")
+    if available is not None:
+        listed = newest(available)
+        if listed is not None and triplet(listed) > triplet(pinned):
+            return "bump", listed
+    if triplet(released) <= triplet(pinned):
+        return "up-to-date", version
+    return ("new" if available is None else "wait"), version
 
 
 def write_version(path: Path, version: str) -> None:
@@ -100,8 +120,7 @@ def main(argv: list[str]) -> int:
         available = None
         if args.search is not None:
             available = available_versions(json.loads(args.search.read_text(encoding="utf-8")))
-        state = decide(args.released, pinned, available)
-        version = args.released.strip().removeprefix("v")
+        state, version = decide(args.released, pinned, available)
         if args.write and state == "bump":
             write_version(args.versions, version)
     except (ValueError, KeyError, OSError) as error:
