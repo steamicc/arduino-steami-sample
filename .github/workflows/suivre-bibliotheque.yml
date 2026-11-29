@@ -11,12 +11,23 @@ name: Follow the STeaMi library
 # for it (runs do not pile up behind a long wait): the Library Manager updates
 # its index about once an hour, and the first scheduled run after the update
 # opens the pull request. A run stops within seconds, before installing
-# anything, when the latest release is not newer than versions.json.
+# anything, when the latest release is not newer than versions.json. This
+# assumes that the release marked latest is the newest version published: a
+# newer tag without a release, or an older release marked latest by hand, is
+# not seen until a newer release is marked latest.
 #
 # The pinned version is the newest one listed, not necessarily the latest
 # release: when releases follow each other faster than the Library Manager
 # indexes them, the sample moves to each listed one in turn (the pull request
-# of an older one is closed as superseded), instead of waiting for the latest.
+# of an older version is closed as superseded), instead of waiting for the
+# latest. The choice among the open pull requests of the robot is made by
+# scripts/robot-prs.py: a pull request of a newer version than the one this
+# run's index lists is kept, and nothing is opened nor closed (the index is
+# downloaded through a CDN, and a node may not be updated yet).
+#
+# While a pull request of the robot stays open, every run installs arduino-cli
+# and goes through the guard: when `compile` stays red after its one re-run,
+# each run fails, four times an hour, until somebody acts on the pull request.
 #
 # The latest release is read in the distribution repository
 # steamicc/arduino-steami, the one the Library Manager indexes, like
@@ -156,11 +167,30 @@ jobs:
               --jq "[.[] | select(.author.login == \"app/$APP_SLUG\" and .isCrossRepository == false)]"
           }
 
+          # newer=, same= and older= of scripts/robot-prs.py, for VERSION.
+          sort_bot_prs() {
+            bot_prs > "$RUNNER_TEMP/prs.json"
+            python3 scripts/robot-prs.py --version "$VERSION" --prs "$RUNNER_TEMP/prs.json" \
+              > "$RUNNER_TEMP/robot.txt"
+            cat "$RUNNER_TEMP/robot.txt"
+          }
+
+          sort_bot_prs
+          # The index this run read is older than the one that gave a pull
+          # request for a newer version (a CDN node not updated yet): keep it,
+          # never replace it with an older one.
+          newer=$(sed -n 's/^newer=//p' "$RUNNER_TEMP/robot.txt")
+          if [ -n "$newer" ]; then
+            echo "::notice::The Library Manager index of this run lists only STeaMi $VERSION, but pull request #$newer of the robot pins a newer version: kept, nothing done."
+            echo "pr=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           user_id=$(gh api "users/${APP_SLUG}[bot]" --jq .id)
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
 
-          pr=$(bot_prs | jq -r --arg b "$BRANCH" '[.[] | select(.headRefName == $b)][0].number // empty')
+          pr=$(sed -n 's/^same=//p' "$RUNNER_TEMP/robot.txt")
           rebuild=false
           if [ -n "$pr" ]; then
             # GitHub computes mergeable lazily: UNKNOWN at first.
@@ -240,8 +270,10 @@ jobs:
             esac
           fi
 
-          # An older bump the new one replaces.
-          for other in $(bot_prs | jq -r --arg b "$BRANCH" '.[] | select((.headRefName | startswith("fix/steami-")) and .headRefName != $b) | .number'); do
+          # The bumps of older versions the new one replaces (read again: the
+          # list can have changed since the first read), never a newer one.
+          sort_bot_prs
+          for other in $(sed -n 's/^older=//p' "$RUNNER_TEMP/robot.txt"); do
             gh pr close "$other" --comment "Superseded by #$pr." --delete-branch
           done
 

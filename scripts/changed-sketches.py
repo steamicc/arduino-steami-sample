@@ -52,6 +52,7 @@ SANS_EFFET = (
     "scripts/build-examples-archive.py",
     "scripts/steami-version.py",
     "scripts/bump-branch.sh",
+    "scripts/robot-prs.py",
     ".github/workflows/suivre-bibliotheque.yml",
     "scripts/tests/*",
     "package*.json",
