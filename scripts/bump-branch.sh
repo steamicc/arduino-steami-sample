@@ -5,15 +5,15 @@
 # it. Used by .github/workflows/suivre-bibliotheque.yml, to open the pull
 # request and to rebuild it when it conflicts with main.
 #
-# main is fetched again here, not taken from the checkout of the run: the run
-# waits for the Library Manager (up to 30 min), and an earlier bump of the
-# robot can merge meanwhile. A branch made from the old main would conflict
-# with it on the "STeaMi" line.
+# main is fetched again here, not taken from the checkout of the run: an
+# earlier bump of the robot (or one made by hand) can merge meanwhile. A branch
+# made from the old main would conflict with it on the "STeaMi" line.
 #
 # Run it at the root of the repository, with a clean working tree and the
 # identity of the commit already set. Environment:
 #
-#   TAG       tag of the published release (vX.Y.Z)
+#   VERSION   version to pin (X.Y.Z): the newest one SEARCH lists, as chosen
+#             by scripts/steami-version.py (checked again here)
 #   SEARCH    output of `arduino-cli lib search STeaMi --format json`
 #   BRANCH    branch of the bump (fix/steami-X.Y.Z)
 #   TITLE     message of the commit
@@ -23,19 +23,20 @@
 # The last line of the standard output is the result:
 #
 #   result=pushed      the branch is main plus one commit of the robot that
-#                      pins the release;
-#   result=up-to-date  main already pins the release or a newer one: nothing
+#                      pins VERSION;
+#   result=up-to-date  main already pins VERSION or a newer version: nothing
 #                      pushed;
 #   result=foreign     the branch has commits that are not the robot's:
 #                      nothing pushed (checked first, so that up-to-date
 #                      always means a branch of the robot or no branch).
 #
-# Any other failure (git, network, a push refused by the lease) exits with a
-# non-zero code and prints no result.
+# Any other failure (git, network, a push refused by the lease, SEARCH that
+# does not give VERSION as the version to pin) exits with a non-zero code and
+# prints no result.
 
 set -euo pipefail
 
-for name in TAG SEARCH BRANCH TITLE BOT; do
+for name in VERSION SEARCH BRANCH TITLE BOT; do
     if [ -z "${!name:-}" ]; then
         echo "error: $name is not set" >&2
         exit 2
@@ -77,16 +78,24 @@ if [ -n "$remote_sha" ]; then
 fi
 
 # The pin is checked again on the fresh main: somebody may have bumped it
-# during the wait.
+# since the checkout of the run.
 pinned="$(mktemp)"
 trap 'rm -f "$pinned"' EXIT
 git show "origin/main:versions.json" > "$pinned"
-state="$(python3 "$script_dir/steami-version.py" --released "$TAG" --search "$SEARCH" \
-    --versions "$pinned" | sed -n 's/^state=//p')"
+decision="$(python3 "$script_dir/steami-version.py" --released "v$VERSION" --search "$SEARCH" \
+    --versions "$pinned")"
+state="$(sed -n 's/^state=//p' <<<"$decision")"
+chosen="$(sed -n 's/^version=//p' <<<"$decision")"
 case "$state" in
-    bump) ;;
+    bump)
+        # The branch and the title name VERSION: never pin another version.
+        if [ "$chosen" != "$VERSION" ]; then
+            echo "error: the version to pin is \"$chosen\", not $VERSION" >&2
+            exit 1
+        fi
+        ;;
     up-to-date)
-        echo "main already pins STeaMi ${TAG#v} or a newer version." >&2
+        echo "main already pins STeaMi $VERSION or a newer version." >&2
         echo "result=up-to-date"
         exit 0
         ;;
@@ -97,7 +106,7 @@ case "$state" in
 esac
 
 git switch --quiet --force-create "$BRANCH" origin/main
-python3 "$script_dir/steami-version.py" --released "$TAG" --search "$SEARCH" \
+python3 "$script_dir/steami-version.py" --released "v$VERSION" --search "$SEARCH" \
     --versions "$(git rev-parse --show-toplevel)/versions.json" --write > /dev/null
 if git diff --quiet -- versions.json; then
     echo "error: versions.json unchanged after the bump" >&2

@@ -75,11 +75,15 @@ def search_file(tmp: Path, available: list[str]) -> Path:
     return path
 
 
-def run(repos: dict[str, Path], tag: str = "v1.4.0") -> subprocess.CompletedProcess:
+def run(
+    repos: dict[str, Path],
+    version: str = "1.4.0",
+    available: tuple[str, ...] = ("1.2.3", "1.3.0", "1.4.0"),
+) -> subprocess.CompletedProcess:
     env = {
         **os.environ,
-        "TAG": tag,
-        "SEARCH": str(search_file(repos["tmp"], ["1.2.3", "1.3.0", "1.4.0"])),
+        "VERSION": version,
+        "SEARCH": str(search_file(repos["tmp"], list(available))),
         "BRANCH": BRANCH,
         "TITLE": TITLE,
         "BOT": BOT,
@@ -217,3 +221,20 @@ def test_push_is_refused_when_the_branch_moved_since_the_check(
     assert result.returncode != 0
     assert "result=pushed" not in result.stdout
     assert git(moved, "rev-parse", BRANCH) == before
+
+
+def test_version_that_is_not_the_newest_listed_one_fails(repos: dict[str, Path]) -> None:
+    """The branch name carries VERSION: never pin another version on it."""
+    result = run(repos, available=("1.2.3", "1.3.0", "1.4.0", "1.5.0"))
+    assert result.returncode != 0
+    assert '"1.5.0"' in result.stderr
+    assert "result=" not in result.stdout
+    with pytest.raises(subprocess.CalledProcessError):
+        remote_sha(repos, BRANCH)
+
+
+def test_version_not_listed_fails(repos: dict[str, Path]) -> None:
+    result = run(repos, available=("1.2.3", "1.3.0"))
+    assert result.returncode != 0
+    assert '"wait"' in result.stderr
+    assert "result=" not in result.stdout

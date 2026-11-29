@@ -1,23 +1,44 @@
 name: Follow the STeaMi library
 
-# Bump the version of STeaMi in versions.json once the Arduino Library Manager
-# lists the new release of the library, in a single pull request that merges
-# by itself when the required check `compile` is green.
+# Bump the version of STeaMi in versions.json to the newest version the
+# Arduino Library Manager lists, in a single pull request that merges by
+# itself when the required check `compile` is green. The sketches are compiled
+# with the library installed from the Library Manager, as users get it: only a
+# version it lists is ever pinned, never an older one than versions.json.
 #
 # Started by the publication of arduino-steami-lib (workflow_dispatch) and
-# every hour (the Library Manager can take hours to index a release: the
-# hourly run then does nothing until it does, and opens one pull request).
+# every 15 minutes. Each run checks the Library Manager once and never waits
+# for it (runs do not pile up behind a long wait): the Library Manager updates
+# its index about once an hour, and the first scheduled run after the update
+# opens the pull request. A run stops within seconds, before installing
+# anything, when the latest release is not newer than versions.json. This
+# assumes that the release marked latest is the newest version published: a
+# newer tag without a release, or an older release marked latest by hand, is
+# not seen until a newer release is marked latest.
 #
-# The published release is read in the distribution repository
+# The pinned version is the newest one listed, not necessarily the latest
+# release: when releases follow each other faster than the Library Manager
+# indexes them, the sample moves to each listed one in turn (the pull request
+# of an older version is closed as superseded), instead of waiting for the
+# latest. The choice among the open pull requests of the robot is made by
+# scripts/robot-prs.py: a pull request of a newer version than the one this
+# run's index lists is kept, and nothing is opened nor closed (the index is
+# downloaded through a CDN, and a node may not be updated yet).
+#
+# While a pull request of the robot stays open, every run installs arduino-cli
+# and goes through the guard: when `compile` stays red after its one re-run,
+# each run fails, four times an hour, until somebody acts on the pull request.
+#
+# The latest release is read in the distribution repository
 # steamicc/arduino-steami, the one the Library Manager indexes, like
 # suivre-paquet.yml does in the image repository: a release of the library
 # alone does not mean a package.
 #
-# The branch is built from main fetched again after the wait (an earlier
-# bump can merge meanwhile), by scripts/bump-branch.sh. When the pull request
-# of the robot conflicts with main, the next run rebuilds its branch from main
-# (only commits of the robot, with a lease); when main already pins the
-# release, it is closed.
+# The branch is built from main fetched again (an earlier bump can merge
+# meanwhile), by scripts/bump-branch.sh. When the pull request of the robot
+# conflicts with main, the next run rebuilds its branch from main (only
+# commits of the robot, with a lease); when main already pins its version or a
+# newer one, it is closed.
 #
 # The pull request is opened and its auto-merge enabled with the token of the
 # GitHub App, never with GITHUB_TOKEN: only a merge made by the App starts
@@ -32,7 +53,7 @@ name: Follow the STeaMi library
 on:
   workflow_dispatch:
   schedule:
-    - cron: '47 * * * *'
+    - cron: '2,17,32,47 * * * *'
 
 permissions:
   contents: read
@@ -46,7 +67,7 @@ jobs:
     name: nouvelle version de STeaMi ?
     if: github.repository == 'steamicc/arduino-steami-sample'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,7 +76,7 @@ jobs:
           # The history of main, to tell the commits of a leftover branch.
           fetch-depth: 0
 
-      # The hourly run stops here when the sample is up to date, before any
+      # A run stops here when the sample is up to date, before any
       # installation.
       - name: Compare the release with versions.json
         id: compare
@@ -74,33 +95,36 @@ jobs:
         if: steps.compare.outputs.state == 'new'
         uses: arduino/setup-arduino-cli@v2
 
-      # Up to 7 tries, 300 s apart. After the last one, the hourly run starts
-      # again.
-      - name: Wait for the Library Manager
+      # One check, no wait: a later scheduled run checks again. On bump,
+      # version is the newest version listed, the one to pin.
+      - name: Check the Library Manager
         id: lm
         if: steps.compare.outputs.state == 'new'
         env:
           TAG: ${{ steps.compare.outputs.tag }}
         run: |
           set -euo pipefail
-          state="wait"
-          for attempt in 1 2 3 4 5 6 7; do
-            arduino-cli lib update-index
-            arduino-cli lib search STeaMi --format json > "$RUNNER_TEMP/search.json"
-            state=$(python3 scripts/steami-version.py --released "$TAG" \
-              --search "$RUNNER_TEMP/search.json" | sed -n 's/^state=//p')
-            echo "Try $attempt/7: $state"
-            if [ "$state" != "wait" ]; then
-              break
-            fi
-            if [ "$attempt" -lt 7 ]; then
-              sleep 300
-            fi
-          done
-          if [ "$state" = "wait" ]; then
-            echo "::notice::The Library Manager does not list STeaMi ${TAG#v} yet: the next hourly run will try again."
-          fi
-          echo "state=$state" >> "$GITHUB_OUTPUT"
+          arduino-cli lib update-index
+          arduino-cli lib search STeaMi --format json > "$RUNNER_TEMP/search.json"
+          python3 scripts/steami-version.py --released "$TAG" \
+            --search "$RUNNER_TEMP/search.json" > "$RUNNER_TEMP/lm.txt"
+          tee -a "$GITHUB_OUTPUT" < "$RUNNER_TEMP/lm.txt"
+          state=$(sed -n 's/^state=//p' "$RUNNER_TEMP/lm.txt")
+          version=$(sed -n 's/^version=//p' "$RUNNER_TEMP/lm.txt")
+          case "$state" in
+            bump)
+              if [ "$version" != "${TAG#v}" ]; then
+                echo "::notice::Pinning STeaMi $version, the newest version the Library Manager lists (latest release: STeaMi ${TAG#v})."
+              fi
+              ;;
+            wait)
+              echo "::notice::The Library Manager lists nothing newer than versions.json yet (latest release: STeaMi ${TAG#v}): a later scheduled run will check again."
+              ;;
+            *)
+              echo "::error::Unexpected state \"$state\" from scripts/steami-version.py."
+              exit 1
+              ;;
+          esac
 
       - name: Generate token
         id: app
@@ -128,9 +152,10 @@ jobs:
           GH_REPO: ${{ github.repository }}
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
           TAG: ${{ steps.compare.outputs.tag }}
+          # The newest version the Library Manager lists, maybe older than TAG.
+          VERSION: ${{ steps.lm.outputs.version }}
         run: |
           set -euo pipefail
-          VERSION="${TAG#v}"
           BRANCH="fix/steami-$VERSION"
           TITLE="fix(deps): Compile the sketches with STeaMi $VERSION."
 
@@ -142,11 +167,30 @@ jobs:
               --jq "[.[] | select(.author.login == \"app/$APP_SLUG\" and .isCrossRepository == false)]"
           }
 
+          # newer=, same= and older= of scripts/robot-prs.py, for VERSION.
+          sort_bot_prs() {
+            bot_prs > "$RUNNER_TEMP/prs.json"
+            python3 scripts/robot-prs.py --version "$VERSION" --prs "$RUNNER_TEMP/prs.json" \
+              > "$RUNNER_TEMP/robot.txt"
+            cat "$RUNNER_TEMP/robot.txt"
+          }
+
+          sort_bot_prs
+          # The index this run read is older than the one that gave a pull
+          # request for a newer version (a CDN node not updated yet): keep it,
+          # never replace it with an older one.
+          newer=$(sed -n 's/^newer=//p' "$RUNNER_TEMP/robot.txt")
+          if [ -n "$newer" ]; then
+            echo "::notice::The Library Manager index of this run lists only STeaMi $VERSION, but pull request #$newer of the robot pins a newer version: kept, nothing done."
+            echo "pr=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           user_id=$(gh api "users/${APP_SLUG}[bot]" --jq .id)
           git config user.name "${APP_SLUG}[bot]"
           git config user.email "${user_id}+${APP_SLUG}[bot]@users.noreply.github.com"
 
-          pr=$(bot_prs | jq -r --arg b "$BRANCH" '[.[] | select(.headRefName == $b)][0].number // empty')
+          pr=$(sed -n 's/^same=//p' "$RUNNER_TEMP/robot.txt")
           rebuild=false
           if [ -n "$pr" ]; then
             # GitHub computes mergeable lazily: UNKNOWN at first.
@@ -179,10 +223,10 @@ jobs:
             # A leftover of the robot (closed pull request) or the branch of
             # its conflicting pull request is replaced. The branch is built
             # from main as it is now (fetched again, not the checkout of the
-            # run: an earlier bump can merge during the wait), after checking
-            # the pin on that main and that the branch has only commits of
-            # the robot, and pushed with a lease on the branch as checked.
-            TAG="$TAG" SEARCH="$RUNNER_TEMP/search.json" BRANCH="$BRANCH" \
+            # run: an earlier bump can merge meanwhile), after checking the
+            # pin on that main and that the branch has only commits of the
+            # robot, and pushed with a lease on the branch as checked.
+            VERSION="$VERSION" SEARCH="$RUNNER_TEMP/search.json" BRANCH="$BRANCH" \
               TITLE="$TITLE" BOT="${APP_SLUG}[bot]" \
               PUSH_URL="https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" \
               scripts/bump-branch.sh > "$RUNNER_TEMP/bump.txt"
@@ -193,8 +237,14 @@ jobs:
                 if [ -n "$pr" ]; then
                   echo "Pull request #$pr rebuilt from main."
                 else
-                  url=$(gh pr create --base main --head "$BRANCH" --title "$TITLE" --body \
-                    "The Arduino Library Manager now lists STeaMi $VERSION. This pull request pins it in \`versions.json\`; every sketch is compiled with it, and the pull request merges by itself when \`compile\` is green. Closing it without merging makes the next hourly run reopen it: to stop that, disable the workflow. Opened by \`suivre-bibliotheque.yml\`.")
+                  body="The Arduino Library Manager now lists STeaMi $VERSION. This pull request pins it in \`versions.json\`; every sketch is compiled with it, and the pull request merges by itself when \`compile\` is green."
+                  # VERSION older than the latest release (sort -V: 0.10.0 > 0.9.0).
+                  if [ "$VERSION" != "${TAG#v}" ] && \
+                    [ "$(printf '%s\n' "$VERSION" "${TAG#v}" | sort -V | head -n 1)" = "$VERSION" ]; then
+                    body="$body The latest release, STeaMi ${TAG#v}, is not listed yet: once it is, a later run opens its own pull request and closes this one if it is still open."
+                  fi
+                  body="$body Closing it without merging makes a later scheduled run reopen it: to stop that, disable the workflow. Opened by \`suivre-bibliotheque.yml\`."
+                  url=$(gh pr create --base main --head "$BRANCH" --title "$TITLE" --body "$body")
                   pr="${url##*/}"
                   echo "Opened pull request #$pr."
                 fi
@@ -220,8 +270,10 @@ jobs:
             esac
           fi
 
-          # An older bump the new one replaces.
-          for other in $(bot_prs | jq -r --arg b "$BRANCH" '.[] | select((.headRefName | startswith("fix/steami-")) and .headRefName != $b) | .number'); do
+          # The bumps of older versions the new one replaces (read again: the
+          # list can have changed since the first read), never a newer one.
+          sort_bot_prs
+          for other in $(sed -n 's/^older=//p' "$RUNNER_TEMP/robot.txt"); do
             gh pr close "$other" --comment "Superseded by #$pr." --delete-branch
           done
 
