@@ -231,7 +231,7 @@ def test_comments_docstrings_and_longer_numbers_do_not_count(name: str, text: st
 
 def test_arduino_cli_is_pinned_where_it_is_installed() -> None:
     """Each setup-arduino-cli takes the version read just before from versions.json."""
-    uses = "uses: arduino/setup-arduino-cli@v2"
+    uses = "uses: arduino/setup-arduino-cli@"  # pinned by commit SHA
     # Assigned first: in echo "cli=$(...)", a failure of versions.py would be
     # lost and setup-arduino-cli would silently take its default version.
     read = 'cli="$(python3 scripts/versions.py arduino-cli)"\n'
