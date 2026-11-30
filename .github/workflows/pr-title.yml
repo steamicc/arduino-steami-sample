@@ -30,7 +30,10 @@ jobs:
           persist-credentials: false
 
       # The title goes through the environment, never into the script text.
+      # PR_AUTHOR lets the script accept the chore(deps) titles of Dependabot
+      # (.github/dependabot.yml), and only those.
       - name: Check the pull request title
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: bash scripts/check-pr-title.sh "$PR_TITLE"

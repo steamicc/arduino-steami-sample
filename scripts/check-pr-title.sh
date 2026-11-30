@@ -16,6 +16,12 @@
 #   - description: starts with an uppercase letter, ends with a period;
 #   - one line of at most 100 characters.
 #
+# Exception: when PR_AUTHOR is dependabot[bot] (set by pr-title.yml from the
+# pull request author, which cannot be impersonated), a one-line
+# "chore(deps): ..." title is valid as Dependabot writes it (lowercase, no
+# final period, any length): chore never releases (.releaserc.json). Any
+# other Dependabot title, and every other author, follow the rules above.
+#
 # Exit codes: 0 valid title, 1 invalid title (::error:: says why), 2 bad call.
 set -euo pipefail
 
@@ -33,6 +39,10 @@ fail() {
 case "$title" in
   *$'\n'* | *$'\r'*) fail "it must hold on one line." ;;
 esac
+if [ "${PR_AUTHOR:-}" = "dependabot[bot]" ] && [[ "$title" == 'chore(deps): '[![:space:]]* ]]; then
+  echo "Valid Dependabot pull request title (chore, no release): « $title »."
+  exit 0
+fi
 [ "${#title}" -le "$max" ] || fail "${#title} characters, at most $max."
 header_re="^($types)(\([a-z0-9][a-z0-9._/-]*\))?(!?): (.*)$"
 [[ "$title" =~ $header_re ]] ||
