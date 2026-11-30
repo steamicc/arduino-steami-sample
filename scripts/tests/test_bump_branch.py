@@ -79,6 +79,7 @@ def run(
     repos: dict[str, Path],
     version: str = "1.4.0",
     available: tuple[str, ...] = ("1.2.3", "1.3.0", "1.4.0"),
+    outils: dict | str | None = None,
 ) -> subprocess.CompletedProcess:
     env = {
         **os.environ,
@@ -95,6 +96,12 @@ def run(
         "GIT_CONFIG_GLOBAL": os.devnull,
         "GIT_CONFIG_NOSYSTEM": "1",
     }
+    env.pop("OUTILS", None)
+    if outils is not None:
+        path = repos["tmp"] / "outils.json"
+        text = outils if isinstance(outils, str) else json.dumps(outils)
+        path.write_text(text, encoding="utf-8")
+        env["OUTILS"] = str(path)
     return subprocess.run(
         ["bash", str(SCRIPT)], cwd=repos["work"], env=env, capture_output=True, text=True
     )
@@ -238,3 +245,61 @@ def test_version_not_listed_fails(repos: dict[str, Path]) -> None:
     assert result.returncode != 0
     assert '"wait"' in result.stderr
     assert "result=" not in result.stdout
+
+
+NEW_TOOLS = {
+    "platformio-core": "6.1.19",
+    "ststm32": "20.0.0",
+    "framework-arduinoststm32": "4.90807.0",
+    "stm32duino": "9.8.7",
+    "STM32duinoBLE": "9.8.6",
+    "arduino-cli": "9.8.5",
+}
+
+
+def test_tools_of_the_library_are_pinned_in_the_same_commit(repos: dict[str, Path]) -> None:
+    result = run(repos, outils=NEW_TOOLS)
+    assert result.returncode == 0, result.stderr
+    lines = result.stdout.strip().splitlines()
+    assert lines[-1] == "result=pushed"
+    old = json.loads(versions_text("1.3.0"))
+    assert [line for line in lines if line.startswith("tool=")] == [
+        f"tool=core {old['core']} 9.8.7",
+        f"tool=STM32duinoBLE {old['STM32duinoBLE']} 9.8.6",
+        f"tool=arduino-cli {old['arduino-cli']} 9.8.5",
+    ]
+    assert git(repos["origin"], "rev-list", "--count", f"main..{BRANCH}") == "1"
+    expected = json.loads(versions_text("1.4.0"))
+    expected.update({"core": "9.8.7", "STM32duinoBLE": "9.8.6", "arduino-cli": "9.8.5"})
+    assert remote_versions(repos, BRANCH) == expected
+
+
+def test_without_tools_only_steami_changes(repos: dict[str, Path]) -> None:
+    result = run(repos)
+    assert result.returncode == 0, result.stderr
+    assert "tool=" not in result.stdout
+    diff = git(repos["origin"], "diff", "main", BRANCH, "--", "versions.json")
+    changed = [
+        line.rstrip(",")
+        for line in diff.splitlines()
+        if line[:1] in "+-" and line[:3] not in ("+++", "---")
+    ]
+    assert changed == ['-  "STeaMi": "1.3.0"', '+  "STeaMi": "1.4.0"']
+
+
+@pytest.mark.parametrize(
+    "outils",
+    [
+        "not json",
+        {"stm32duino": "9.8.7", "STM32duinoBLE": "9.8.6"},
+        {**NEW_TOOLS, "STM32duinoBLE": ">=9.8.6"},
+    ],
+    ids=["not-json", "missing-key", "range"],
+)
+def test_invalid_tools_push_nothing(repos: dict[str, Path], outils: dict | str) -> None:
+    result = run(repos, outils=outils)
+    assert result.returncode != 0
+    assert "result=" not in result.stdout
+    assert "outils.json" in result.stderr
+    with pytest.raises(subprocess.CalledProcessError):
+        remote_sha(repos, BRANCH)

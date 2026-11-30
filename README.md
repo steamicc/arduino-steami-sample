@@ -22,8 +22,12 @@ examples/
   `BOUTONS/LedsBoutons`): the group is in upper case, the name is CamelCase.
 - Groups: `CAPTEURS`, `ECRAN`, `PREMIERS`, `CARTE`, `BOUTONS`, `BUZZER`, `BLE`.
 - `versions.json` is the single place that names the toolchain: STM32 core,
-  board (FQBN), STM32duinoBLE and STeaMi library versions.
-  Nothing else in the repository repeats them.
+  board (FQBN), STM32duinoBLE, arduino-cli and STeaMi library versions.
+  Nothing else in the repository repeats them. The core, STM32duinoBLE and
+  arduino-cli versions follow the `outils.json` of
+  [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) at the
+  tag of the STeaMi version pinned: `suivre-bibliotheque.yml` changes them
+  with STeaMi, once the Arduino Library Manager lists that version.
 
 ## Conventions
 

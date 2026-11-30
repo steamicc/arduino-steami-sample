@@ -81,10 +81,11 @@ lib_install() {
 # Both libraries come from the Arduino Library Manager: "STeaMi" is published
 # there by steamicc/arduino-steami-lib (one entry per release tag). arduino-cli
 # downloads the library index on the first lib install.
-# STeaMi declares "depends=STM32duinoBLE" without a version: installed with
-# its dependencies, it would replace the pinned STM32duinoBLE with the latest
-# one. So STM32duinoBLE is installed first at its pinned version, and STeaMi
-# with --no-deps.
+# STeaMi declares "depends=STM32duinoBLE (>=X.Y.Z)", a minimum version, not a
+# pin: installed with its dependencies, it could replace the pinned
+# STM32duinoBLE with a newer one. So STM32duinoBLE is installed first at its
+# pinned version (the one of outils.json in arduino-steami-lib, followed by
+# suivre-bibliotheque.yml), and STeaMi with --no-deps.
 lib_install "STM32duinoBLE@$(version STM32duinoBLE)"
 lib_install "STeaMi@$(version STeaMi)" --no-deps
 

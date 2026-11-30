@@ -4,7 +4,7 @@
 
 Usage:
 
-    python3 scripts/versions.py KEY     # core, core_url, fqbn, STM32duinoBLE, STeaMi
+    python3 scripts/versions.py KEY     # core, core_url, fqbn, STM32duinoBLE, arduino-cli, STeaMi
 """
 
 from __future__ import annotations
