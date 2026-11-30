@@ -1,0 +1,36 @@
+# EditorConfig: https://editorconfig.org
+# Mirrors the style already used in this repository.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{ino,h,hpp,c,cpp}]
+indent_style = space
+indent_size = 2
+
+# These two sketches use 4 spaces.
+[{examples/BOUTONS/LedsBoutons/LedsBoutons.ino,examples/BUZZER/Melodie/Melodie.ino}]
+indent_size = 4
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[*.sh]
+indent_style = space
+indent_size = 4
+
+# Shared copy of garde-fusion-auto.sh, identical in every robot repository.
+[.github/scripts/*.sh]
+indent_size = 2
+
+[*.{json,yml,yaml}]
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
