@@ -72,6 +72,12 @@ the asset `steami-exemples-vX.Y.Z.zip`: an `index.json` and one
 archive. Releases are immutable: the archive is attached to a draft release,
 checked, then the release is published.
 
+Pull requests are squash-merged, so their title becomes the commit message
+that semantic-release reads. The `pr-title` check (`scripts/check-pr-title.sh`)
+expects `type(scope): Description.`: a type of `.releaserc.json`, an optional
+lowercase scope, no `!`, a description that starts with an uppercase letter
+and ends with a period, at most 100 characters.
+
 ## License
 
 GPL-3.0, see [LICENSE](LICENSE). Sketches written in the wiki pages are
