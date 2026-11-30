@@ -79,7 +79,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           # The push is made with the token of the App, not the one of checkout.
           persist-credentials: false
@@ -111,7 +111,7 @@ jobs:
 
       - name: Install Arduino CLI
         if: steps.compare.outputs.state == 'new'
-        uses: arduino/setup-arduino-cli@v2
+        uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2.1.0
         with:
           version: ${{ steps.versions.outputs.cli }}
 
