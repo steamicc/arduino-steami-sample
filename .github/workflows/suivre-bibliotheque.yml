@@ -16,6 +16,16 @@ name: Follow the STeaMi library
 # newer tag without a release, or an older release marked latest by hand, is
 # not seen until a newer release is marked latest.
 #
+# The tool versions go with STeaMi, in the same commit: the outils.json of
+# arduino-steami-lib at the tag of the version pinned (vX.Y.Z) gives "core"
+# (its key "stm32duino"), "STM32duinoBLE" and "arduino-cli" of versions.json
+# (scripts/steami-version.py --outils). They change only when the Library
+# Manager lists that version, so the sample always compiles with what a user
+# gets. A tag without outils.json (every tag up to v0.50.1) changes only
+# STeaMi; a file that misses one of these keys or gives anything else than
+# X.Y.Z fails the run before any push. It is read with GITHUB_TOKEN, like the
+# latest release: the token of the App is restricted to this repository.
+#
 # The pinned version is the newest one listed, not necessarily the latest
 # release: when releases follow each other faster than the Library Manager
 # indexes them, the sample moves to each listed one in turn (the pull request
@@ -91,9 +101,19 @@ jobs:
             python3 scripts/steami-version.py --released "$TAG"
           } | tee -a "$GITHUB_OUTPUT"
 
+      - name: Read the arduino-cli version
+        id: versions
+        if: steps.compare.outputs.state == 'new'
+        run: |
+          set -euo pipefail
+          cli="$(python3 scripts/versions.py arduino-cli)"
+          echo "cli=$cli" >> "$GITHUB_OUTPUT"
+
       - name: Install Arduino CLI
         if: steps.compare.outputs.state == 'new'
         uses: arduino/setup-arduino-cli@v2
+        with:
+          version: ${{ steps.versions.outputs.cli }}
 
       # One check, no wait: a later scheduled run checks again. On bump,
       # version is the newest version listed, the one to pin.
@@ -154,6 +174,8 @@ jobs:
           TAG: ${{ steps.compare.outputs.tag }}
           # The newest version the Library Manager lists, maybe older than TAG.
           VERSION: ${{ steps.lm.outputs.version }}
+          # Reads outils.json in arduino-steami-lib (public).
+          LIB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           BRANCH="fix/steami-$VERSION"
@@ -220,6 +242,23 @@ jobs:
           fi
 
           if [ -z "$pr" ] || [ "$rebuild" = "true" ]; then
+            # The tool versions of the library at the tag of VERSION. Only a
+            # missing file (404 on a tag that exists) means "no tools": a
+            # missing tag or any other error fails the run.
+            outils=""
+            if GH_TOKEN="$LIB_TOKEN" gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/steamicc/arduino-steami-lib/contents/outils.json?ref=v$VERSION" \
+              > "$RUNNER_TEMP/outils.json" 2> "$RUNNER_TEMP/outils.err"; then
+              outils="$RUNNER_TEMP/outils.json"
+            elif grep -q '(HTTP 404)' "$RUNNER_TEMP/outils.err" && \
+              ! grep -q 'No commit found' "$RUNNER_TEMP/outils.err"; then
+              echo "::notice::arduino-steami-lib has no outils.json at v$VERSION: only STeaMi changes."
+            else
+              cat "$RUNNER_TEMP/outils.err" >&2
+              echo "::error::Cannot read outils.json of arduino-steami-lib at v$VERSION."
+              exit 1
+            fi
+
             # A leftover of the robot (closed pull request) or the branch of
             # its conflicting pull request is replaced. The branch is built
             # from main as it is now (fetched again, not the checkout of the
@@ -227,7 +266,7 @@ jobs:
             # pin on that main and that the branch has only commits of the
             # robot, and pushed with a lease on the branch as checked.
             VERSION="$VERSION" SEARCH="$RUNNER_TEMP/search.json" BRANCH="$BRANCH" \
-              TITLE="$TITLE" BOT="${APP_SLUG}[bot]" \
+              TITLE="$TITLE" BOT="${APP_SLUG}[bot]" OUTILS="$outils" \
               PUSH_URL="https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" \
               scripts/bump-branch.sh > "$RUNNER_TEMP/bump.txt"
             cat "$RUNNER_TEMP/bump.txt"
@@ -238,6 +277,16 @@ jobs:
                   echo "Pull request #$pr rebuilt from main."
                 else
                   body="The Arduino Library Manager now lists STeaMi $VERSION. This pull request pins it in \`versions.json\`; every sketch is compiled with it, and the pull request merges by itself when \`compile\` is green."
+                  # tool=<key> <old> <new> lines of scripts/bump-branch.sh.
+                  tools=$(sed -n 's/^tool=\([^ ]*\) \([^ ]*\) \([^ ]*\)$/`\1` \2 → \3/p' \
+                    "$RUNNER_TEMP/bump.txt" | paste -sd ',' - | sed 's/,/, /g')
+                  if [ -z "$outils" ]; then
+                    body="$body arduino-steami-lib has no \`outils.json\` at v$VERSION: only STeaMi changes."
+                  elif [ -n "$tools" ]; then
+                    body="$body It also pins the tool versions of the \`outils.json\` of arduino-steami-lib at v$VERSION: $tools."
+                  else
+                    body="$body The tool versions of the \`outils.json\` of arduino-steami-lib at v$VERSION are already pinned."
+                  fi
                   # VERSION older than the latest release (sort -V: 0.10.0 > 0.9.0).
                   if [ "$VERSION" != "${TAG#v}" ] && \
                     [ "$(printf '%s\n' "$VERSION" "${TAG#v}" | sort -V | head -n 1)" = "$VERSION" ]; then

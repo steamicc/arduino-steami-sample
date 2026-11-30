@@ -19,6 +19,15 @@
 #   TITLE     message of the commit
 #   BOT       author name of the robot's commits (<app-slug>[bot])
 #   PUSH_URL  where to push (default: origin)
+#   OUTILS    optional: outils.json of arduino-steami-lib at the tag vVERSION;
+#             its tool versions ("core", "STM32duinoBLE", "arduino-cli") are
+#             pinned in the same commit as STeaMi. Empty or unset: only
+#             STeaMi changes. An invalid file fails before anything is pushed.
+#
+# Before the result, one line per tool whose version changes, as printed by
+# scripts/steami-version.py:
+#
+#   tool=<key of versions.json> <pinned version> <new version>
 #
 # The last line of the standard output is the result:
 #
@@ -44,6 +53,10 @@ for name in VERSION SEARCH BRANCH TITLE BOT; do
 done
 push_url="${PUSH_URL:-origin}"
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+outils_args=()
+if [ -n "${OUTILS:-}" ]; then
+    outils_args=(--outils "$OUTILS")
+fi
 
 git fetch --quiet origin "+refs/heads/main:refs/remotes/origin/main"
 
@@ -83,7 +96,7 @@ pinned="$(mktemp)"
 trap 'rm -f "$pinned"' EXIT
 git show "origin/main:versions.json" > "$pinned"
 decision="$(python3 "$script_dir/steami-version.py" --released "v$VERSION" --search "$SEARCH" \
-    --versions "$pinned")"
+    "${outils_args[@]}" --versions "$pinned")"
 state="$(sed -n 's/^state=//p' <<<"$decision")"
 chosen="$(sed -n 's/^version=//p' <<<"$decision")"
 case "$state" in
@@ -106,8 +119,8 @@ case "$state" in
 esac
 
 git switch --quiet --force-create "$BRANCH" origin/main
-python3 "$script_dir/steami-version.py" --released "v$VERSION" --search "$SEARCH" \
-    --versions "$(git rev-parse --show-toplevel)/versions.json" --write > /dev/null
+written="$(python3 "$script_dir/steami-version.py" --released "v$VERSION" --search "$SEARCH" \
+    "${outils_args[@]}" --versions "$(git rev-parse --show-toplevel)/versions.json" --write)"
 if git diff --quiet -- versions.json; then
     echo "error: versions.json unchanged after the bump" >&2
     exit 1
@@ -115,6 +128,7 @@ fi
 git diff --stat >&2
 git add versions.json
 git commit --quiet -m "$TITLE"
+grep '^tool=' <<<"$written" || true
 
 # Only if the branch is still as checked above (absent, or at remote_sha).
 git push --quiet "--force-with-lease=refs/heads/$BRANCH:$remote_sha" \

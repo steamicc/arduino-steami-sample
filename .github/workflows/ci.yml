@@ -67,10 +67,15 @@ jobs:
             echo "compile=$compile"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Read the core version
+      - name: Read the core and arduino-cli versions
         id: versions
         if: steps.selection.outputs.compile == 'true'
-        run: echo "core=$(python3 scripts/versions.py core)" >> "$GITHUB_OUTPUT"
+        run: |
+          set -euo pipefail
+          core="$(python3 scripts/versions.py core)"
+          cli="$(python3 scripts/versions.py arduino-cli)"
+          echo "core=$core" >> "$GITHUB_OUTPUT"
+          echo "cli=$cli" >> "$GITHUB_OUTPUT"
 
       # Restore only: the cache is saved on main by examples-archive.yml. One
       # saved from a pull request would serve this pull request alone.
@@ -84,6 +89,8 @@ jobs:
       - name: Install Arduino CLI
         if: steps.selection.outputs.compile == 'true'
         uses: arduino/setup-arduino-cli@v2
+        with:
+          version: ${{ steps.versions.outputs.cli }}
 
       - name: Compile the selected sketches
         if: steps.selection.outputs.compile == 'true'
