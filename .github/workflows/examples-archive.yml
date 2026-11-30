@@ -95,7 +95,7 @@ jobs:
       # the compilation.
       - name: Generate token
         id: generate_token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_SECRET }}
@@ -120,7 +120,7 @@ jobs:
           fi
 
       - name: Checkout the tag
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.tag }}
 
@@ -141,7 +141,7 @@ jobs:
       # Saved here, on main, for the pull requests: a pull request can restore
       # a cache saved on main, never the reverse (ci.yml only restores it).
       - name: Cache the Arduino core
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.arduino15
           key: arduino15-${{ runner.os }}-stm32-${{ steps.versions.outputs.core }}
@@ -154,7 +154,7 @@ jobs:
         run: python3 scripts/build-examples-archive.py --bins build/bins --tag "$TAG" --out "steami-exemples-${TAG}.zip"
 
       - name: Upload the archive as a workflow artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: steami-exemples-${{ inputs.tag }}
           path: steami-exemples-${{ inputs.tag }}.zip
@@ -229,7 +229,7 @@ jobs:
         id: jeton_aval
         if: ${{ !inputs.dry_run }}
         continue-on-error: true   # without a token we warn and the crons take over
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_SECRET }}
