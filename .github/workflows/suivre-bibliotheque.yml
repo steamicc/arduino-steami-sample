@@ -21,7 +21,7 @@ name: Follow the STeaMi library
 # (its key "stm32duino"), "STM32duinoBLE" and "arduino-cli" of versions.json
 # (scripts/steami-version.py --outils). They change only when the Library
 # Manager lists that version, so the sample always compiles with what a user
-# gets. A tag without outils.json (every tag up to v0.50.1) changes only
+# gets. A tag without outils.json (the older tags) changes only
 # STeaMi; a file that misses one of these keys or gives anything else than
 # X.Y.Z fails the run before any push. It is read with GITHUB_TOKEN, like the
 # latest release: the token of the App is restricted to this repository.

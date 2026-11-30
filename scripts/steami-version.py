@@ -35,7 +35,7 @@ bump:       the Library Manager lists a newer version; version= is that
 version= is the version to pin on bump, the released version otherwise.
 
 --outils is the outils.json of arduino-steami-lib at the tag of the version to
-pin, when that tag has one (none up to v0.50.1): the tool versions the library
+pin, when that tag has one (the older tags have none): the tool versions the library
 compiles its examples with. On bump, three of them go with STeaMi, in the same
 write: "core" takes "stm32duino", "STM32duinoBLE" takes "STM32duinoBLE" and
 "arduino-cli" takes "arduino-cli" (the other keys are not used here). Each
