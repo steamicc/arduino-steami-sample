@@ -3,7 +3,6 @@
 // Callbacks du D-PAD : la flèche HAUT est comptée de deux façons, par un
 // callback interruptOnFalling() de l'extenseur et par wasPressed(). Les deux
 // nombres sont écrits sur le port série (115200 bauds) quand l'un change.
-// Ni LED ni buzzer.
 
 #include <SteamiBoard.h>
 #include <SteamiButtons.h>
@@ -24,7 +23,7 @@ void setup() {
     while (true) {}
   }
   e->interruptOnFalling(MCP23009_BTN_UP, [] { appuisCallback++; });
-  Serial.println("Appuyez sur HAUT (flèche du D-PAD).");
+  Serial.println("Appuyer sur HAUT (flèche du D-PAD).");
 }
 
 void loop() {
