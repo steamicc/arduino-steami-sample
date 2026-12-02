@@ -81,28 +81,28 @@ def run(env, examples: Path, out: Path, *extra: str) -> subprocess.CompletedProc
 def test_one_sketch_gives_one_bin(env) -> None:
     _, _, tmp = env
     examples = tmp / "examples"
-    sketch(examples, "BOUTONS", "LedsBoutons")
+    sketch(examples, "io", "leds-boutons")
     result = run(env, examples, tmp / "out")
     assert result.returncode == 0, result.stdout + result.stderr
-    assert (tmp / "out" / "BOUTONS" / "LedsBoutons.bin").read_text() == "bin of LedsBoutons\n"
-    assert "PASS BOUTONS/LedsBoutons" in result.stdout
+    assert (tmp / "out" / "io" / "leds-boutons.bin").read_text() == "bin of leds-boutons\n"
+    assert "PASS io/leds-boutons" in result.stdout
 
 
 def test_every_sketch_is_compiled(env) -> None:
     _, _, tmp = env
     examples = tmp / "examples"
-    sketch(examples, "BOUTONS", "LedsBoutons")
-    sketch(examples, "BUZZER", "Melodie")
+    sketch(examples, "io", "leds-boutons")
+    sketch(examples, "io", "melodie")
     result = run(env, examples, tmp / "out")
     assert result.returncode == 0, result.stdout + result.stderr
-    assert (tmp / "out" / "BUZZER" / "Melodie.bin").is_file()
+    assert (tmp / "out" / "io" / "melodie.bin").is_file()
     assert "Total: 2 | Passed: 2 | Failed: 0" in result.stdout
 
 
 def test_versions_come_from_versions_json(env) -> None:
     _, log, tmp = env
     examples = tmp / "examples"
-    sketch(examples, "BOUTONS", "LedsBoutons")
+    sketch(examples, "io", "leds-boutons")
     assert run(env, examples, tmp / "out").returncode == 0
     calls = log.read_text()
     assert f"STMicroelectronics:stm32@{VERSIONS['core']}" in calls
@@ -117,7 +117,7 @@ def test_steami_does_not_replace_the_pinned_ble_library(env) -> None:
     its dependencies replaces the pinned STM32duinoBLE with the latest one."""
     _, log, tmp = env
     examples = tmp / "examples"
-    sketch(examples, "BOUTONS", "LedsBoutons")
+    sketch(examples, "io", "leds-boutons")
     assert run(env, examples, tmp / "out").returncode == 0
     installs = [line for line in log.read_text().splitlines() if line.startswith("lib install")]
     assert installs == [
@@ -129,31 +129,61 @@ def test_steami_does_not_replace_the_pinned_ble_library(env) -> None:
 def test_misnamed_ino_fails_and_names_the_folder(env) -> None:
     _, _, tmp = env
     examples = tmp / "examples"
-    sketch(examples, "BOUTONS", "LedsBoutons", ino="Autre")
+    sketch(examples, "io", "leds-boutons", ino="Autre")
     result = run(env, examples, tmp / "out")
     assert result.returncode != 0
-    assert "BOUTONS/LedsBoutons" in result.stdout + result.stderr
-    assert not (tmp / "out" / "BOUTONS" / "LedsBoutons.bin").exists()
+    assert "io/leds-boutons" in result.stdout + result.stderr
+    assert not (tmp / "out" / "io" / "leds-boutons.bin").exists()
 
 
-def test_invalid_id_fails(env) -> None:
+@pytest.mark.parametrize(
+    ("group", "name"),
+    [
+        ("ECRAN", "EcranJauge"),  # old GROUP/Name format
+        ("ecran", "Jauge"),
+        ("ecran", "jauge_2"),
+        ("ecran", "-jauge"),
+        ("ecran", "jauge--2"),
+    ],
+)
+def test_invalid_id_fails(env, group: str, name: str) -> None:
     _, _, tmp = env
     examples = tmp / "examples"
-    sketch(examples, "boutons", "Leds-Boutons")
+    sketch(examples, group, name)
     result = run(env, examples, tmp / "out")
     assert result.returncode != 0
-    assert "boutons/Leds-Boutons" in result.stdout + result.stderr
+    assert f"FAIL {group}/{name}" in result.stdout
+    assert "not a valid id" in result.stdout + result.stderr
+
+
+def test_kebab_case_id_is_accepted(env) -> None:
+    _, _, tmp = env
+    examples = tmp / "examples"
+    sketch(examples, "ecran", "jauge")
+    result = run(env, examples, tmp / "out", "--only", "ecran/jauge")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert (tmp / "out" / "ecran" / "jauge.bin").is_file()
+
+
+# ECRAN/EcranJauge is a deliberately old-format id (the format that was removed).
+def test_old_format_id_is_refused_by_only(env) -> None:
+    _, _, tmp = env
+    examples = tmp / "examples"
+    sketch(examples, "ECRAN", "EcranJauge")
+    result = run(env, examples, tmp / "out", "--only", "ECRAN/EcranJauge")
+    assert result.returncode != 0
+    assert "FAIL ECRAN/EcranJauge" in result.stdout
 
 
 def test_compilation_error_fails_and_names_the_sketch(env) -> None:
     _, _, tmp = env
     examples = tmp / "examples"
-    sketch(examples, "BOUTONS", "LedsBoutons")
-    broken = sketch(examples, "BUZZER", "Melodie")
+    sketch(examples, "io", "leds-boutons")
+    broken = sketch(examples, "io", "melodie")
     (broken / "FAIL").write_text("")
     result = run(env, examples, tmp / "out")
     assert result.returncode != 0
-    assert "FAIL BUZZER/Melodie" in result.stdout
+    assert "FAIL io/melodie" in result.stdout
     assert "broken" in result.stdout
     assert "Failed: 1" in result.stdout
 
@@ -161,9 +191,9 @@ def test_compilation_error_fails_and_names_the_sketch(env) -> None:
 def test_stale_bin_is_not_kept_when_compilation_fails(env) -> None:
     _, _, tmp = env
     examples = tmp / "examples"
-    broken = sketch(examples, "BUZZER", "Melodie")
+    broken = sketch(examples, "io", "melodie")
     (broken / "FAIL").write_text("")
-    stale = tmp / "out" / "BUZZER" / "Melodie.bin"
+    stale = tmp / "out" / "io" / "melodie.bin"
     stale.parent.mkdir(parents=True)
     stale.write_text("old")
     assert run(env, examples, tmp / "out").returncode != 0
@@ -182,7 +212,7 @@ def test_lib_install_is_retried_after_updating_a_stale_index(env) -> None:
     environment, log, tmp = env
     environment["FAKE_STALE_INDEX"] = "1"
     examples = tmp / "examples"
-    sketch(examples, "BOUTONS", "LedsBoutons")
+    sketch(examples, "io", "leds-boutons")
     result = run(env, examples, tmp / "out")
     assert result.returncode == 0, result.stdout + result.stderr
     lines = [line for line in log.read_text().splitlines() if line.startswith("lib ")]
@@ -193,22 +223,22 @@ def test_lib_install_is_retried_after_updating_a_stale_index(env) -> None:
 def test_only_compiles_the_listed_sketches(env) -> None:
     _, _, tmp = env
     examples = tmp / "examples"
-    sketch(examples, "BOUTONS", "LedsBoutons")
-    sketch(examples, "BUZZER", "Melodie")
+    sketch(examples, "io", "leds-boutons")
+    sketch(examples, "io", "melodie")
     out = tmp / "out"
-    result = run(env, examples, out, "--only", "BUZZER/Melodie")
+    result = run(env, examples, out, "--only", "io/melodie")
     assert result.returncode == 0, result.stdout + result.stderr
-    assert (out / "BUZZER" / "Melodie.bin").is_file()
-    assert not (out / "BOUTONS" / "LedsBoutons.bin").exists()
+    assert (out / "io" / "melodie.bin").is_file()
+    assert not (out / "io" / "leds-boutons.bin").exists()
     assert "Total: 1 | Passed: 1 | Failed: 0" in result.stdout
 
 
 def test_only_is_repeatable(env) -> None:
     _, _, tmp = env
     examples = tmp / "examples"
-    sketch(examples, "BOUTONS", "LedsBoutons")
-    sketch(examples, "BUZZER", "Melodie")
-    result = run(env, examples, tmp / "out", "--only", "BUZZER/Melodie", "--only", "BOUTONS/LedsBoutons")
+    sketch(examples, "io", "leds-boutons")
+    sketch(examples, "io", "melodie")
+    result = run(env, examples, tmp / "out", "--only", "io/melodie", "--only", "io/leds-boutons")
     assert result.returncode == 0, result.stdout + result.stderr
     assert "Total: 2 | Passed: 2 | Failed: 0" in result.stdout
 
@@ -216,7 +246,7 @@ def test_only_is_repeatable(env) -> None:
 def test_only_unknown_sketch_fails(env) -> None:
     _, _, tmp = env
     examples = tmp / "examples"
-    sketch(examples, "BUZZER", "Melodie")
+    sketch(examples, "io", "melodie")
     result = run(env, examples, tmp / "out", "--only", "NOPE/Rien")
     assert result.returncode != 0
     assert "FAIL NOPE/Rien" in result.stdout

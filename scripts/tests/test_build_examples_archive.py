@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts" / "build-examples-archive.py"
 VERSIONS = json.loads((ROOT / "versions.json").read_text(encoding="utf-8"))
 
-EXAMPLES = ("CAPTEURS/Distance", "BUZZER/Melodie")
+EXAMPLES = ("distance/mesure", "io/melodie")
 
 
 def load_module():
@@ -110,22 +110,22 @@ class BuildExamplesArchiveTest(unittest.TestCase):
         self.assertEqual(index["version"], "v1.0.0")
         self.assertEqual(
             [e["id"] for e in index["exemples"]],
-            ["BUZZER/Melodie", "CAPTEURS/Distance"],
+            ["distance/mesure", "io/melodie"],
         )
-        entry = index["exemples"][1]
-        data = (self.bins / "CAPTEURS/Distance.bin").read_bytes()
-        self.assertEqual(entry["composant"], "CAPTEURS")
-        self.assertEqual(entry["nom"], "Distance")
-        self.assertEqual(entry["source"], "examples/CAPTEURS/Distance/Distance.ino")
-        self.assertEqual(entry["bin"], "CAPTEURS/Distance.bin")
+        entry = index["exemples"][0]
+        data = (self.bins / "distance/mesure.bin").read_bytes()
+        self.assertEqual(entry["composant"], "distance")
+        self.assertEqual(entry["nom"], "mesure")
+        self.assertEqual(entry["source"], "examples/distance/mesure/mesure.ino")
+        self.assertEqual(entry["bin"], "distance/mesure.bin")
         self.assertEqual(entry["taille"], len(data))
         self.assertEqual(entry["sha256"], hashlib.sha256(data).hexdigest())
 
     def test_missing_bin_fails(self) -> None:
-        (self.bins / "BUZZER/Melodie.bin").unlink()
+        (self.bins / "io/melodie.bin").unlink()
         with self.assertRaises(SystemExit) as ctx:
             self.mod.construire_index(self.repo, self.bins, "v1.0.0")
-        self.assertIn("BUZZER/Melodie", str(ctx.exception))
+        self.assertIn("io/melodie", str(ctx.exception))
 
     def test_archive_layout(self) -> None:
         index = self.mod.construire_index(self.repo, self.bins, "v1.0.0")
@@ -133,16 +133,16 @@ class BuildExamplesArchiveTest(unittest.TestCase):
         with zipfile.ZipFile(self.out) as zf:
             self.assertEqual(
                 sorted(zf.namelist()),
-                ["BUZZER/Melodie.bin", "CAPTEURS/Distance.bin", "index.json"],
+                ["distance/mesure.bin", "index.json", "io/melodie.bin"],
             )
             self.assertEqual(json.loads(zf.read("index.json")), index)
 
     def test_stray_bin_is_not_archived(self) -> None:
-        write(self.bins / "CAPTEURS/Inconnu.bin", b"stray")
+        write(self.bins / "distance/inconnu.bin", b"stray")
         index = self.mod.construire_index(self.repo, self.bins, "v1.0.0")
         self.mod.ecrire_archive(index, self.bins, self.out)
         with zipfile.ZipFile(self.out) as zf:
-            self.assertNotIn("CAPTEURS/Inconnu.bin", zf.namelist())
+            self.assertNotIn("distance/inconnu.bin", zf.namelist())
 
     def test_rejects_bad_tag(self) -> None:
         for tag in ("1.0.0", "v1.0", "v1.0.0-rc1"):

@@ -7,21 +7,21 @@
 # and the STeaMi library are installed at the versions of versions.json (the
 # only place that names them) when they are missing.
 #
-# The binary of each sketch is copied to DIR/<GROUP>/<Name>.bin (input of
+# The binary of each sketch is copied to DIR/<page>/<example>.bin (input of
 # scripts/build-examples-archive.py). Every sketch is compiled, or only the
 # ones given with --only (repeatable); each one that does not compile, or that
-# does not exist, is named as "FAIL GROUP/Name" with the end of its log, and
+# does not exist, is named as "FAIL page/example" with the end of its log, and
 # the script then exits with a non-zero code.
 #
 # Usage:
-#   scripts/compile-examples.sh DIR [--examples EXAMPLES_DIR] [--only GROUP/Name]...
+#   scripts/compile-examples.sh DIR [--examples EXAMPLES_DIR] [--only page/example]...
 
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 examples_dir="$script_dir/../examples"
 
-usage="Usage: $0 DIR [--examples EXAMPLES_DIR] [--only GROUP/Name]..."
+usage="Usage: $0 DIR [--examples EXAMPLES_DIR] [--only page/example]..."
 if [ "$#" -lt 1 ]; then
     echo "$usage" >&2
     exit 2
@@ -96,14 +96,14 @@ log="$(mktemp)"
 build_dir="$(mktemp -d)"
 trap 'rm -rf "$log" "$build_dir"' EXIT
 
-# Compile one sketch (id = GROUP/Name) and keep its binary as
-# $out_dir/GROUP/Name.bin.
+# Compile one sketch (id = page/example) and keep its binary as
+# $out_dir/page/example.bin.
 compile_sketch() {
     local id="$1"
     local name="${id#*/}"
     rm -f "$out_dir/$id.bin" # never keep a binary from an earlier run
-    if [[ ! "$id" =~ ^[A-Z0-9_-]+/[A-Za-z0-9_]+$ ]]; then
-        echo "error: $id is not a valid id (GROUP/Name, GROUP in upper case, Name in letters, digits, _)" >"$log"
+    if [[ ! "$id" =~ ^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+        echo "error: $id is not a valid id (page/example, both in lower case kebab case: letters, digits, single -)" >"$log"
         return 1
     fi
     if [ ! -f "$examples_dir/$id/$name.ino" ]; then

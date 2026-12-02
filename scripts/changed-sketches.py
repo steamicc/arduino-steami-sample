@@ -14,7 +14,7 @@ working tree to know which sketch folders still exist.
 
 It prints one line of JSON on the standard output:
 
-    {"all": false, "sketches": ["GROUP/Name", ...]}
+    {"all": false, "sketches": ["page/example", ...]}
 
 "all" is true when the change may affect every sketch (shared file, unknown
 file): the caller then compiles everything. Otherwise "sketches" lists, sorted
@@ -62,7 +62,7 @@ SANS_EFFET = (
 
 
 def select(changed: list[str], root: Path) -> dict:
-    """Return {"all": bool, "sketches": [GROUP/Name, ...]} for the changed paths.
+    """Return {"all": bool, "sketches": [page/example, ...]} for the changed paths.
 
     root is the working tree checked out at the head of the change.
     """
@@ -75,7 +75,7 @@ def select(changed: list[str], root: Path) -> dict:
             if len(parts) < 4:
                 return {"all": True, "sketches": []}
             # A folder that still exists is compiled by the release even
-            # without its <Name>.ino: --only then fails in the pull request.
+            # without its <example>.ino: --only then fails in the pull request.
             if (root / "examples" / parts[1] / parts[2]).is_dir():
                 sketches.add(f"{parts[1]}/{parts[2]}")
             continue

@@ -13,7 +13,7 @@ indent_style = space
 indent_size = 2
 
 # These two sketches use 4 spaces.
-[{examples/BOUTONS/LedsBoutons/LedsBoutons.ino,examples/BUZZER/Melodie/Melodie.ino}]
+[{examples/io/leds-boutons/leds-boutons.ino,examples/io/melodie/melodie.ino}]
 indent_size = 4
 
 [*.py]
