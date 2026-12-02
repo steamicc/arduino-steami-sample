@@ -2,7 +2,7 @@
 
 // Driver partagé du microphone : chaque seconde, le croquis écrit combien
 // d'échantillons attendent dans l'anneau du driver et combien se sont perdus.
-// Le moniteur série est réglé sur 115200 bauds. Ni LED ni buzzer.
+// Le moniteur série est réglé sur 115200 bauds.
 
 #include <SteamiMicrophone.h>
 
