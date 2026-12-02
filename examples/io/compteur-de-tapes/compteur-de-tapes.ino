@@ -53,7 +53,7 @@ void compteARebours() {
     ecran.title("Compteur");
     ligne("Prêt ?", 36);
     ecran.value(n, nullptr, SteamiAt::CENTER, nullptr, STEAMI_YELLOW, 3);  // grand, au centre
-    ecran.subtitle("Tapez sur", "les 7 boutons", STEAMI_LIGHT);
+    ecran.subtitle("Taper sur", "les 7 boutons", STEAMI_LIGHT);
     ecran.show();
     while (millis() - debut < 1000) {  // un chiffre par seconde, dessin compris
       delay(10);
