@@ -32,9 +32,9 @@ def _load() -> None:
 
 @pytest.fixture
 def root(tmp_path: Path) -> Path:
-    folder = tmp_path / "examples" / "PREMIERS" / "ClignoterLed"
+    folder = tmp_path / "examples" / "premiers-programmes" / "clignoter-led"
     folder.mkdir(parents=True)
-    (folder / "ClignoterLed.ino").write_text("void setup() {}\nvoid loop() {}\n")
+    (folder / "clignoter-led.ino").write_text("void setup() {}\nvoid loop() {}\n")
     return tmp_path
 
 
@@ -43,29 +43,29 @@ def test_documentation_changes_nothing(root: Path) -> None:
 
 
 def test_changed_sketch_is_selected(root: Path) -> None:
-    assert select(["examples/PREMIERS/ClignoterLed/ClignoterLed.ino"], root) == {
+    assert select(["examples/premiers-programmes/clignoter-led/clignoter-led.ino"], root) == {
         "all": False,
-        "sketches": ["PREMIERS/ClignoterLed"],
+        "sketches": ["premiers-programmes/clignoter-led"],
     }
 
 
 def test_sketches_are_sorted_without_duplicates(root: Path) -> None:
-    other = root / "examples" / "BUZZER" / "Melodie"
+    other = root / "examples" / "io" / "melodie"
     other.mkdir(parents=True)
-    (other / "Melodie.ino").write_text("")
+    (other / "melodie.ino").write_text("")
     changed = [
-        "examples/PREMIERS/ClignoterLed/ClignoterLed.ino",
-        "examples/BUZZER/Melodie/Melodie.ino",
-        "examples/PREMIERS/ClignoterLed/notes.h",
+        "examples/premiers-programmes/clignoter-led/clignoter-led.ino",
+        "examples/io/melodie/melodie.ino",
+        "examples/premiers-programmes/clignoter-led/notes.h",
     ]
     assert select(changed, root) == {
         "all": False,
-        "sketches": ["BUZZER/Melodie", "PREMIERS/ClignoterLed"],
+        "sketches": ["io/melodie", "premiers-programmes/clignoter-led"],
     }
 
 
 def test_deleted_sketch_is_ignored(root: Path) -> None:
-    assert select(["examples/BUZZER/Melodie/Melodie.ino"], root) == {
+    assert select(["examples/io/melodie/melodie.ino"], root) == {
         "all": False,
         "sketches": [],
     }
@@ -73,10 +73,10 @@ def test_deleted_sketch_is_ignored(root: Path) -> None:
 
 def test_folder_without_its_ino_is_still_selected(root: Path) -> None:
     """The release compiles the folder: --only must fail in the PR."""
-    folder = root / "examples" / "PREMIERS" / "X"
+    folder = root / "examples" / "premiers-programmes" / "x"
     folder.mkdir()
     (folder / "autre.h").write_text("")
-    assert select(["examples/PREMIERS/X/X.ino"], root)["sketches"] == ["PREMIERS/X"]
+    assert select(["examples/premiers-programmes/x/x.ino"], root)["sketches"] == ["premiers-programmes/x"]
 
 
 def test_other_path_under_examples_compiles_all(root: Path) -> None:
@@ -136,7 +136,7 @@ def test_cli_on_a_git_repo(tmp_path: Path) -> None:
             check=True,
         ).stdout.strip()
 
-    ino = tmp_path / "examples" / "PREMIERS" / "ClignoterLed" / "ClignoterLed.ino"
+    ino = tmp_path / "examples" / "premiers-programmes" / "clignoter-led" / "clignoter-led.ino"
     ino.parent.mkdir(parents=True)
     ino.write_text("void setup() {}\nvoid loop() {}\n")
     git("init", "-q")
@@ -153,4 +153,4 @@ def test_cli_on_a_git_repo(tmp_path: Path) -> None:
         text=True,
         check=True,
     )
-    assert result.stdout.strip() == '{"all": false, "sketches": ["PREMIERS/ClignoterLed"]}'
+    assert result.stdout.strip() == '{"all": false, "sketches": ["premiers-programmes/clignoter-led"]}'

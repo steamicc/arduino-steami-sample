@@ -3,7 +3,7 @@
 """Bundle the compiled sketches into a zip with an index.json.
 
 The .bin files come from `scripts/compile-examples.sh BIN_DIR` (layout
-BIN_DIR/<GROUP>/<Name>.bin). The archive holds index.json and the .bin files
+BIN_DIR/<page>/<example>.bin). The archive holds index.json and the .bin files
 at the paths listed in the index. The format is the one of the examples
 archive of arduino-steami-lib, which the STeaMi wiki reads. The core version
 and the board (FQBN) come from versions.json.

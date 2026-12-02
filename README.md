@@ -11,16 +11,18 @@ button.
 
 ```text
 examples/
-  <GROUP>/
-    <Name>/
-      <Name>.ino
+  <page>/
+    <example>/
+      <example>.ino
 ```
 
 - One folder per sketch; the `.ino` file has the name of its folder (an
   Arduino requirement).
-- The wiki identifies a sketch as `GROUP/Name` (for example
-  `BOUTONS/LedsBoutons`): the group is in upper case, the name is CamelCase.
-- Groups: `CAPTEURS`, `ECRAN`, `PREMIERS`, `CARTE`, `BOUTONS`, `BUZZER`, `BLE`.
+- The wiki identifies a sketch as `page/example` (for example
+  `io/leds-boutons`): both parts are in lower case kebab case, matching
+  `^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$`. `page` is the last
+  segment of the path of the wiki page that includes the sketch, `example` a
+  short name that does not repeat the page.
 - `versions.json` is the single place that names the toolchain: STM32 core,
   board (FQBN), STM32duinoBLE, arduino-cli and STeaMi library versions.
   Nothing else in the repository repeats them. The core, STM32duinoBLE and
@@ -50,8 +52,8 @@ scripts/compile-examples.sh build/bins
 
 The script installs the core and the libraries at the versions of
 `versions.json` if needed, compiles every sketch and copies each binary to
-`build/bins/<GROUP>/<Name>.bin`. It does not stop at a failure: it names
-each failing sketch (`FAIL GROUP/Name`) and exits non-zero at the end if any
+`build/bins/<page>/<example>.bin`. It does not stop at a failure: it names
+each failing sketch (`FAIL page/example`) and exits non-zero at the end if any
 of them failed.
 
 To run the checks of the scripts:
@@ -67,7 +69,7 @@ Each merge to `main` is released by
 [Conventional Commits](https://www.conventionalcommits.org/) messages
 (`feat` gives a minor version, `fix` a patch). The release `vX.Y.Z` carries
 the asset `steami-exemples-vX.Y.Z.zip`: an `index.json` and one
-`<GROUP>/<Name>.bin` per sketch, in the format of the
+`<page>/<example>.bin` per sketch, in the format of the
 [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) examples
 archive. Releases are immutable: the archive is attached to a draft release,
 checked, then the release is published.
@@ -85,5 +87,5 @@ republished here under the same license.
 
 ## Credits
 
-The `BOUTONS/LedsBoutons` and `BUZZER/Melodie` sketches come from the pull
+The `io/leds-boutons` and `io/melodie` sketches come from the pull
 requests #3 and #4 by Aline Dumont.
