@@ -165,6 +165,7 @@ def test_kebab_case_id_is_accepted(env) -> None:
     assert (tmp / "out" / "ecran" / "jauge.bin").is_file()
 
 
+# ECRAN/EcranJauge is a deliberately old-format id (the format that was removed).
 def test_old_format_id_is_refused_by_only(env) -> None:
     _, _, tmp = env
     examples = tmp / "examples"
