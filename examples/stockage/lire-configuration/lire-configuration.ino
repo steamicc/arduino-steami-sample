@@ -7,7 +7,7 @@ void setup() {
   Serial.begin(115200);
   Steami.begin();  // reconnaît la release, au besoin par la zone de configuration
 
-  SteamiConfig* config = Steami.loadConfig();
+  SteamiConfig* config = Steami.config();
   if (config == nullptr) {
     Serial.println("Pas de zone de configuration : mettre à jour le DAPLINK");
     return;
