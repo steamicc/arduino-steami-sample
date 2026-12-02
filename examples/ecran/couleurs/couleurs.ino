@@ -6,7 +6,7 @@
 
 SteamiScreen ecran;
 
-const SteamiRgb ORANGE(255, 165, 0);   // une couleur de la palette de la V1c
+const SteamiRgb ORANGE(255, 165, 0);   // sans constante dans la bibliothèque
 const SteamiRgb COULEURS[] = {STEAMI_WHITE, STEAMI_LIGHT, STEAMI_GRAY,
                               STEAMI_DARK,  STEAMI_RED,   STEAMI_GREEN,
                               STEAMI_BLUE,  STEAMI_YELLOW, ORANGE};
