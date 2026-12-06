@@ -7,9 +7,10 @@
 //
 // Au démarrage, le croquis lance runAllTests(), puis attend un choix sur le
 // port série : un chiffre lance un test ou une démo (dans l'original, on
-// appelait les fonctions depuis le REPL). Comme dans l'original, seul le test
-// du servo est actif dans runAllTests() : les autres y sont en commentaire,
-// et les touches 1 à 6 du menu les lancent un par un.
+// appelait les fonctions depuis le REPL). runAllTests() enchaîne les six tests
+// (moteurs, mouvements, LED, servo, capteurs de ligne, ultrason), environ
+// 45 secondes en tout, sans les démos ; les touches 1 à 6 du menu les lancent
+// un par un.
 // Le bouton MENU de la carte arrête le test ou la démo en cours (Ctrl+C dans
 // l'original).
 
@@ -223,12 +224,18 @@ void demoLineFollowing() {
 
 // Exécute tous les tests (sans les démos)
 void runAllTests() {
-  // testMotors();
-  // testMovements();
-  // testLeds();
-  testServo();
-  // testLineTracking();
-  // testUltrasonic();
+  // Chaque test arrête les moteurs avant de rendre la main ; on vérifie en
+  // plus entre deux tests que MENU n'a pas demandé l'arrêt.
+  void (*const tests[])() = {
+    testMotors, testMovements, testLeds, testServo, testLineTracking, testUltrasonic,
+  };
+  for (auto test : tests) {
+    if (stopRequested) {
+      break;
+    }
+    test();
+    robot.stop();
+  }
 }
 
 // Termine un test ou une démo : message si MENU l'a interrompu, puis
