@@ -3,7 +3,7 @@
 // son adresse MAC), écoute les autres cartes STeaMi et affiche sa distance et
 // celles des 4 cartes entendues le plus récemment.
 //
-// Portage du programme ble/STeaMi_adv de micropython-steami-sample. La carte
+// Portage du programme activites/ble-steami-adv de micropython-steami-sample. La carte
 // alterne, comme l'original : 200 ms d'écoute, 250 ms de pause, 200 ms
 // d'annonce (non connectable), 200 ms de pause. La trame est la même pour que
 // les cartes MicroPython et Arduino se comprennent : le nom complet, puis des

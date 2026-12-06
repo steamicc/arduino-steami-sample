@@ -6,7 +6,7 @@
 // carte, la distance et la liste des clients connectés (A et B pour la parcourir).
 // À utiliser avec l'activité ble-steami-talk-central sur une autre carte.
 //
-// Portage du programme ble/STeaMi_talk/peripheral de micropython-steami-sample,
+// Portage du programme activites/ble-steami-talk-peripheral de micropython-steami-sample,
 // avec les mêmes UUID et la même annonce, pour qu'un central MicroPython parle
 // à un périphérique Arduino, et l'inverse :
 //   - service 0x181A (Environmental Sensing), apparence 768 (thermomètre) ;

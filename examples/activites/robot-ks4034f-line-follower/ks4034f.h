@@ -1,6 +1,6 @@
 // Pilote du robot Keyestudio KS4034F (voiture 4 roues pour micro:bit) branché
 // sur le connecteur de la carte STeaMi.
-// Portage du module robot/KS4034F/ks4034f.py de micropython-steami-sample,
+// Portage du module modules/ks4034f.py de micropython-steami-sample,
 // écrit en s'inspirant de la bibliothèque MakeCode de Keyestudio, citée en
 // référence (ce n'en est pas un portage). Le même fichier
 // est recopié dans le dossier de chaque croquis du robot (un croquis Arduino

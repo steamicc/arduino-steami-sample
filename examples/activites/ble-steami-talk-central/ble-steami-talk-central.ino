@@ -5,7 +5,7 @@
 // mesure et l'affiche ; MENU se déconnecte et relance la recherche.
 // À utiliser avec l'activité ble-steami-talk-peripheral sur une autre carte.
 //
-// Portage du programme ble/STeaMi_talk/central de micropython-steami-sample,
+// Portage du programme activites/ble-steami-talk-central de micropython-steami-sample,
 // avec les mêmes UUID : un central Arduino parle à un périphérique MicroPython,
 // et l'inverse. Comme l'original, la liste est refaite à chaque recherche
 // d'une seconde et retient toute carte dont le nom commence par « STeaMi » ;

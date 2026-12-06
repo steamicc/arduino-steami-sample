@@ -1,5 +1,5 @@
 // Activité « Consommation du capteur de distance » : portage du programme MicroPython
-// battery/print_distance_consumption de micropython-steami-sample.
+// activites/battery-distance de micropython-steami-sample.
 //
 // Compare le courant moyen de la batterie capteur de distance VL53L1X arrêté (OFF) et
 // en mesure (ON), 10 mesures chacune, une par seconde. Affiche les deux moyennes,

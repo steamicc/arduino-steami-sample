@@ -1,5 +1,5 @@
 // Activité « Consommation du capteur de température et d'humidité » : portage du
-// programme MicroPython battery/print_temp_humidity_consumption de
+// programme MicroPython activites/battery-temp-humidity de
 // micropython-steami-sample.
 //
 // Mesure le courant moyen de la batterie (5 mesures, une toutes les 0,5 s) capteur au

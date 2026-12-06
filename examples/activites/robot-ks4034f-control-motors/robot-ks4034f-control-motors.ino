@@ -1,6 +1,6 @@
 // Robot KS4034F : teste les 4 moteurs un par un. Chaque moteur tourne 1 s en
 // avant puis 1 s en arrière à 25 %, puis le robot s'arrête.
-// Portage du programme robot/KS4034F/control_motors/main.py de
+// Portage du programme activites/robot-ks4034f-control-motors/main.py de
 // micropython-steami-sample. Le pilote du robot (ks4034f.h, ks4034f.cpp) est
 // recopié dans le dossier de chaque croquis du robot.
 //

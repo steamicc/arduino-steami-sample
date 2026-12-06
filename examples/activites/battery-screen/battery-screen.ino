@@ -1,5 +1,5 @@
 // Activité « Consommation de l'écran » : portage du programme MicroPython
-// battery/print_screen_consumption de micropython-steami-sample.
+// activites/battery-screen de micropython-steami-sample.
 //
 // Mesure le courant moyen de la batterie avec l'écran vide (noir), avec un texte
 // centré, puis tout blanc (10 mesures chacune, une par seconde, après 2 s de

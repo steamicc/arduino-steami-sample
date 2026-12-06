@@ -1,5 +1,5 @@
 // Activité « Consommation du buzzer » : portage du programme MicroPython
-// battery/print_buzzer_consumption de micropython-steami-sample.
+// activites/battery-buzzer de micropython-steami-sample.
 //
 // Mesure un témoin (buzzer muet), puis, pour 5 fréquences (200 à 4000 Hz) et 3 durées
 // (200, 500 et 1000 ms), le courant moyen de la batterie et l'écart au témoin

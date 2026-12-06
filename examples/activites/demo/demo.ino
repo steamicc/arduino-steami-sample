@@ -1,6 +1,6 @@
 // Démo à menus qui fait le tour de la carte : LED, boutons, mélodies, capteurs,
 // gestes, démos graphiques, et échange BLE de distance entre cartes STeaMi.
-// Portage du programme demo/main.py de micropython-steami-sample (et de ses
+// Portage du programme activites/demo/main.py de micropython-steami-sample (et de ses
 // modules pins, led, button, buzzer, sensors, gesture, screen, ble et
 // advertizing, un fichier .cpp chacun ici).
 //

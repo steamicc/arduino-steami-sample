@@ -1,5 +1,5 @@
-// Activité « Faire clignoter les LED », portée du programme MicroPython led/blink :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/led/blink/main.py
+// Activité « Faire clignoter les LED », portée du programme MicroPython activites/led-blink :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/examples/activites/led-blink/main.py
 //
 // Fait clignoter en boucle les LED de la carte : chaque LED seule (rouge,
 // verte, bleue), puis chaque paire (rouge et verte, rouge et bleue, verte et

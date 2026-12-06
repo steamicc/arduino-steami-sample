@@ -1,5 +1,5 @@
 // Activité « Consommation des annonces BLE » : portage du programme MicroPython
-// battery/print_BLE_Mode_consumption de micropython-steami-sample.
+// activites/battery-ble-mode de micropython-steami-sample.
 //
 // Mesure en boucle le courant moyen de la batterie (10 mesures, une toutes les 0,5 s,
 // après 1 s de stabilisation) :

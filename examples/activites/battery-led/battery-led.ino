@@ -1,5 +1,5 @@
 // Activité « Consommation des LED » : portage du programme MicroPython
-// battery/print_LED_consumption de micropython-steami-sample.
+// activites/battery-led de micropython-steami-sample.
 //
 // Mesure le courant moyen de la batterie (10 mesures, une par seconde, après 2 s de
 // stabilisation) LED éteintes (témoin), puis avec la LED rouge, verte, bleue, les

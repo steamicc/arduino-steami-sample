@@ -3,7 +3,7 @@
 // balise « Beacon_M1 ». Sinon elle devient le scanner, qui moyenne le RSSI de
 // la balise (2 mesures) et l'affiche en jauge de proximité de 0 à 100 %.
 //
-// Portage du programme ble/rssi_proximity de micropython-steami-sample. La
+// Portage du programme activites/ble-rssi-proximity de micropython-steami-sample. La
 // balise annonce la même trame (le nom seul, non connectable) : une balise
 // MicroPython et un scanner Arduino se comprennent, et l'inverse. Beacon_M1
 // est aussi la première balise des activités ble-hot-cold, ble-room-mapper et

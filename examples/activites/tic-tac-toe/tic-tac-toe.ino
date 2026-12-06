@@ -4,8 +4,8 @@
 // qui aligne 4 jetons (ligne, colonne ou diagonale) gagne. MENU démarre la
 // partie et la relance.
 //
-// Portage Arduino du programme MicroPython game/ticTacToe de
-// steamicc/micropython-steami-sample (main.py et pins.py) : malgré son nom,
+// Portage Arduino du programme MicroPython activites/tic-tac-toe de
+// steamicc/micropython-steami-sample (main.py) : malgré son nom,
 // c'est un Puissance 4, et le croquis garde le nom du programme d'origine.
 // Différences avec l'original :
 // - MENU sur une colonne pleine ne pose rien et laisse la main au même

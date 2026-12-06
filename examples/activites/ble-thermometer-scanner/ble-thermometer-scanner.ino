@@ -8,7 +8,7 @@
 // dans l'un de ses formats : « custom » (pvvx), « atc1441 » ou BTHome v2 non chiffré.
 // Le micrologiciel Xiaomi d'origine chiffre ses données : il est ignoré.
 //
-// Portage du programme ble/Thermometer_Scanner de micropython-steami-sample et
+// Portage du programme activites/ble-thermometer-scanner de micropython-steami-sample et
 // de son module xiaomi_ble.py (ici xiaomi_ble.h et xiaomi_ble.cpp). Les mesures
 // sont gardées en entiers (centièmes de degré et de %, mV, %) : 6,4 ko pour les
 // 8 x 100 mesures, sans perte. Corrections de l'original : un appui tenu sur A

@@ -1,5 +1,5 @@
-// Activité « Test de servo moteur : balayage », portée du programme MicroPython basic/PWM/Servo_Sweep :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/basic/PWM/Servo_Sweep/main.py
+// Activité « Test de servo moteur : balayage », portée du programme MicroPython activites/pwm-servo-sweep :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/examples/activites/pwm-servo-sweep/main.py
 //
 // Balaie un servomoteur de -90° à +90° par pas de 10°, revient à -90°, puis
 // le ramène au centre (0°). Chaque angle et son rapport cyclique partent sur

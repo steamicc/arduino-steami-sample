@@ -22,7 +22,7 @@
 // Positions des balises (cm, mesurées sur place, à adapter à la salle) :
 //   M1 = (0, 0), M2 = (420, 0), M3 = (330, 278)
 //
-// Portage du programme ble/trilateration de micropython-steami-sample. Les
+// Portage du programme activites/ble-trilateration de micropython-steami-sample. Les
 // balises annoncent la même trame (le nom seul, non connectable) : des balises
 // MicroPython servent une carte mobile Arduino, et l'inverse.
 
