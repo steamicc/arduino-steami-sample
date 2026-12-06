@@ -9,6 +9,9 @@
 // Mesures valables sur batterie, USB débranché : avec l'USB, la jauge voit la charge
 // (courant positif). Le courant est négatif en décharge et la jauge donne un entier en
 // mA, moyenné sur environ une seconde : l'écart dû à une LED reste près du bruit.
+//
+// Sans jauge de batterie (BQ27441 absente, erreur E10), le croquis le dit sur le port série et
+// à l'écran au lieu de mesurer 0 mA, puis attend sans rien faire (RESET le relance).
 
 #include <SteamiBattery.h>
 #include <SteamiScreen.h>
@@ -93,7 +96,17 @@ void afficherEcart(const char* nom, float courant, float temoin) {
 void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image prend beaucoup de mémoire
-  batterie.begin();
+  if (!batterie.begin()) {
+    Serial.print("No battery gauge: ");
+    Serial.println(batterie.error());
+    ecran.clear();
+    ecran.title("BATTERY");
+    ecran.subtitle("No battery gauge", batterie.error());
+    ecran.show();
+    while (true) {
+      delay(1000);
+    }
+  }
   pinMode(LED_RED, OUTPUT);
   pinMode(LED_GREEN, OUTPUT);
   pinMode(LED_BLUE, OUTPUT);
