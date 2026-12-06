@@ -4,8 +4,10 @@
 //   - SCANNER : la carte affiche le RSSI de chaque balise (--- si elle n'est plus
 //     entendue depuis 3 s). On se déplace dans la salle et RIGHT enregistre un
 //     point ; LEFT arrête. Les mesures vont dans le fichier RSSI_MAP.CSV de la
-//     clé USB de la carte (DAPLink), au format point_id,beacon_name,rssi. Chaque
-//     entrée dans le mode SCANNER efface le relevé précédent.
+//     clé USB de la carte (DAPLink), au format point_id,beacon_name,rssi. Entrer
+//     dans le mode SCANNER efface le relevé précédent ; quand la flash contient
+//     déjà un fichier, le croquis demande avant (KEEP FILE ou ERASE IT) : copier
+//     RSSI_MAP.CSV depuis la clé USB avant de commencer un nouveau relevé.
 //
 // Portage du programme activites/ble-room-mapper de micropython-steami-sample. Les balises
 // annoncent la même trame (le nom seul, non connectable) : des balises
@@ -34,6 +36,7 @@ SteamiScreen ecran;
 SteamiButtons boutons;
 SteamiDaplinkBridge pont(Steami.wire());
 SteamiDaplinkFlash fichier(pont);
+bool daplinkPresent = false;              // le pont DAPLink répond
 
 int rssiBalise[NB_BALISES];
 uint32_t vueBalise[NB_BALISES];
@@ -205,6 +208,14 @@ void dessinerScanner() {
   ecran.show();
 }
 
+// Vrai quand la flash contient déjà un fichier. Une flash effacée se lit 0xFF :
+// read() s'arrête au premier 0xFF et renvoie 0 octet ; tout autre contenu est un
+// fichier (un relevé précédent ou un autre) que la nouvelle session détruirait.
+bool flashNonVide() {
+  uint8_t premier;
+  return daplinkPresent && fichier.read(&premier, 1) > 0;
+}
+
 void scanner() {
   fichier.setFilename("RSSI_MAP", "CSV");
   fichier.clearFlash();
@@ -243,7 +254,8 @@ void setup() {
   Serial.begin(115200);
   ecran.begin();                          // en premier : l'image de l'écran demande beaucoup de RAM
   boutons.begin();
-  if (!fichier.begin()) {
+  daplinkPresent = fichier.begin();
+  if (!daplinkPresent) {
     Serial.println("DAPLink not detected: the points will not be saved");
   }
   if (!BLE.begin()) {
@@ -272,6 +284,11 @@ void loop() {
     ecran.show();
     delay(1000);
   } else {
+    // L'entrée dans le mode scanner efface le relevé précédent, après confirmation.
+    const char* const CHOIX_FLASH[] = {"KEEP FILE", "ERASE IT"};
+    if (flashNonVide() && choisir("FLASH NOT EMPTY", CHOIX_FLASH, 2) == 0) {
+      return;                             // fichier gardé : retour au menu
+    }
     scanner();
 
     char points[16];                      // résumé, puis retour au menu
