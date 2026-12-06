@@ -20,7 +20,8 @@
 // série « Connecte » partait chaque seconde avant la fin de la précédente.
 //
 // Mesures valables sur batterie, USB débranché : avec l'USB, la jauge voit la charge
-// (courant positif). Le courant est négatif en décharge.
+// (courant positif). Le courant est négatif en décharge, le croquis change son signe
+// pour afficher une consommation positive.
 //
 // Sans jauge de batterie (BQ27441 absente, erreur E10), le croquis le dit sur le port série et
 // à l'écran au lieu de mesurer 0 mA, puis attend sans rien faire (RESET le relance).
@@ -82,7 +83,7 @@ void suivreMesure(Mesure& m) {
     Serial.print(m.n > 0 ? (float)m.somme / m.n : 0.0f, 2);
     Serial.println(" mA");
   } else if ((long)(maintenant - m.prochaine) >= 0) {
-    m.somme += batterie.current();
+    m.somme += -batterie.current();  // négatif en décharge : consommation positive
     m.n++;
     m.prochaine += 250;
   }
