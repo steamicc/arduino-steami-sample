@@ -90,9 +90,10 @@ jobs:
             exit 1
           fi
 
-      # The App token is needed early: the default token cannot publish a
-      # release that other workflows will see. It lasts one hour, longer than
-      # the compilation.
+      # The App token is needed early to check the draft: the default token
+      # cannot publish a release that other workflows will see. It lasts one
+      # hour, less than the compilation: the steps that write use a second
+      # token generated after it (publication_token).
       - name: Generate token
         id: generate_token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -160,10 +161,24 @@ jobs:
           path: steami-exemples-${{ inputs.tag }}.zip
           if-no-files-found: error
 
+      # Generated after the compilation, which lasts more than the one hour
+      # of an App token (v1.16.0 stayed a draft on an expired token).
+      - name: Generate the publication token
+        id: publication_token
+        if: ${{ !inputs.dry_run }}
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_SECRET }}
+          owner: steamicc
+          repositories: arduino-steami-sample
+          # Attaches the archive and publishes the release.
+          permission-contents: write
+
       - name: Attach the archive to the release
         if: ${{ !inputs.dry_run }}
         env:
-          GH_TOKEN: ${{ steps.generate_token.outputs.token }}
+          GH_TOKEN: ${{ steps.publication_token.outputs.token }}
         run: |
           set -euo pipefail
           export ASSET="steami-exemples-${TAG}.zip"
@@ -207,7 +222,7 @@ jobs:
       - name: Publish the release
         if: ${{ !inputs.dry_run }}
         env:
-          GH_TOKEN: ${{ steps.generate_token.outputs.token }}
+          GH_TOKEN: ${{ steps.publication_token.outputs.token }}
         run: |
           set -euo pipefail
           export ASSET="steami-exemples-${TAG}.zip"
