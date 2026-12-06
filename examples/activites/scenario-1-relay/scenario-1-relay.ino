@@ -7,7 +7,7 @@
 // « STeaMi-A » (croquis scenario-1-peripheral-2). Il écoute 500 ms les
 // annonces des cartes « STeaMi… » qui portent une distance (2 octets) et
 // retient la dernière reçue d'un « STeaMi-S… ». Il en tire une commande d'un
-// octet : 0 au-delà de 300 mm (LED rouge), 1 sinon (LED verte), qu'il
+// octet : 0 au-delà de 300 mm ou sans cible (LED rouge), 1 sinon (LED verte), qu'il
 // annonce 500 ms sous son nom. L'écran montre les 3 dernières cartes
 // entendues et le courant de la batterie ; le moniteur série (115200 bauds)
 // suit le scan et les annonces.
@@ -15,8 +15,8 @@
 // Les trames sont octet pour octet celles du programme MicroPython (ni Flags
 // ni réponse de scan) : les cartes des deux langages se comprennent.
 // Comme dans l'original, le relais attend encore 550 ms après la fin du scan
-// avant d'annoncer, et une distance de -1 (le capteur ne voit rien) donne la
-// commande 1 « proche ».
+// avant d'annoncer. Une distance de -1 (le capteur ne voit rien) donne la
+// commande 0 « loin », comme dans le programme MicroPython.
 
 #include <STM32duinoBLE.h>
 #include <SteamiScreen.h>
@@ -163,7 +163,7 @@ void bleTask() {
       }
       {
         uint8_t command;
-        if (forwardedDistance > THRESHOLD_MM) {
+        if (forwardedDistance < 0 || forwardedDistance > THRESHOLD_MM) {  // -1 : rien à portée, « loin »
           command = 0;
           digitalWrite(LED_RED, HIGH);
         } else {

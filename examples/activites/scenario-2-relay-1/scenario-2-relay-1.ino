@@ -18,8 +18,9 @@
 // Attention : le code 0 veut dire « proche » ici, et « loin » dans le
 // scénario 1 ; ne pas faire tourner les deux scénarios à portée l'un de
 // l'autre. Comme dans l'original, le relais attend encore 550 ms après la fin
-// du scan avant d'annoncer, puis 200 ms à chaque tour, et une distance de -1
-// (le capteur ne voit rien) donne le code 0.
+// du scan avant d'annoncer, puis 200 ms à chaque tour. Une distance de -1
+// (le capteur ne voit rien) donne le code 2 « loin », comme dans le programme
+// MicroPython.
 
 #include <STM32duinoBLE.h>
 #include <SteamiScreen.h>
@@ -171,10 +172,10 @@ void bleTask() {
       Serial.println(" mm");
       {
         uint8_t code;
-        if (forwardedDistance < NEAR_MM) {
+        if (forwardedDistance >= 0 && forwardedDistance < NEAR_MM) {  // -1 : rien à portée, « loin »
           code = 0;
           digitalWrite(LED_RED, HIGH);
-        } else if (forwardedDistance < MIDDLE_MM) {
+        } else if (forwardedDistance >= 0 && forwardedDistance < MIDDLE_MM) {
           code = 1;
           digitalWrite(LED_GREEN, HIGH);
         } else {
