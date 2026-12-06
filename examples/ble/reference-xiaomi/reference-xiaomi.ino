@@ -266,20 +266,20 @@ void loop() {
   int i = choisir();
   ecran.clear();
   ecran.title("Référence BLE");
-  ligne("Carte", 30, STEAMI_GRAY);
-  ligne(nombre(tCarte, "C") + " " + nombre(hCarte, "%"), 39);
+  ligne("Carte", 38, STEAMI_GRAY);
+  ligne(nombre(tCarte, "C") + " " + nombre(hCarte, "%"), 47);
   if (i < 0) {
     ligne("Xiaomi ?", 60, STEAMI_GRAY);
     ligne("recherche...", 70, STEAMI_DARK);
   } else {
     Capteur& c = capteurs[i];
     float hRamenee = humiditeRamenee(c.temperature, c.humidite, tCarte);
-    ligne(c.nom[0] ? c.nom : c.adresse + 9, 52, STEAMI_GRAY);
-    ligne(nombre(c.temperature, "C") + " " + nombre(c.humidite, "%"), 61);
-    ligne("HR à Tc " + nombre(hRamenee, "%"), 70, STEAMI_GRAY);
-    ligne("Ecart", 82, STEAMI_GRAY);
-    ligne(ecart(tCarte, c.temperature, "C") + " " + ecart(hCarte, hRamenee, "%"), 91);
-    ligne(String(c.rssi) + "dB " + String((millis() - c.vu) / 1000) + "s", 104, STEAMI_DARK);
+    ligne(c.nom[0] ? c.nom : c.adresse + 9, 58, STEAMI_GRAY);
+    ligne(nombre(c.temperature, "C") + " " + nombre(c.humidite, "%"), 67);
+    ligne("HR à Tc " + nombre(hRamenee, "%"), 76, STEAMI_GRAY);
+    ligne("Ecart", 87, STEAMI_GRAY);
+    ligne(ecart(tCarte, c.temperature, "C") + " " + ecart(hCarte, hRamenee, "%"), 96);
+    ligne(String(c.rssi) + "dB " + String((millis() - c.vu) / 1000) + "s", 107, STEAMI_DARK);
     if (millis() - dernierCsv >= PERIODE_CSV_MS) {
       dernierCsv = millis();
       Serial.print(millis() / 1000);
