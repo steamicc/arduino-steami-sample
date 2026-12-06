@@ -256,7 +256,7 @@ bool sortieDemandee() {
 void lancerTresor() {
   ecran.clear();
   ecran.title("TREASURE");
-  ecran.face(SteamiFace::LOVE);
+  ecran.face(SteamiFace::LOVE, true);
   ecran.subtitle("Starting...");
   ecran.show();
   delay(800);
@@ -284,7 +284,7 @@ bool tresor() {
     dernierEcran = millis();
     ecran.clear();
     ecran.title("TREASURE");
-    ecran.face(SteamiFace::LOVE);
+    ecran.face(SteamiFace::LOVE, true);
     ecran.subtitle("Find me!", NOM_BALISE, "LEFT: menu");
     ecran.show();
   }
@@ -312,7 +312,7 @@ void lancerChercheur() {
 
   ecran.clear();
   ecran.title("SEEKER");
-  ecran.face(SteamiFace::SURPRISED);
+  ecran.face(SteamiFace::SURPRISED, true);
   ecran.subtitle("Starting...", "LEFT: menu");
   ecran.show();
   delay(800);
@@ -362,7 +362,7 @@ void dessinerChercheur() {
     ecran.subtitle(ligne1, ligne2);
   } else {
     ecran.title("SEARCHING...");
-    ecran.face(SteamiFace::SURPRISED);
+    ecran.face(SteamiFace::SURPRISED, true);
     ecran.subtitle("Looking for", NOM_BALISE);
   }
   ecran.show();
