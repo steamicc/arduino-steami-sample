@@ -3,8 +3,8 @@
 //
 // Mesure en boucle le courant moyen de la batterie (10 mesures, une toutes les 0,5 s) :
 //   T : témoin, radio au repos ;
-//   S : pendant un scan actif de 20 s, qui affiche sur le port série la valeur reçue
-//       des autres cartes STeaMi-xxxx ;
+//   S : pendant un scan actif, arrêté à la fin de la série (environ 7 s), qui affiche
+//       sur le port série la valeur reçue des autres cartes STeaMi-xxxx ;
 //   A : pendant une annonce non connectable (toutes les 150 ms) qui envoie une valeur
 //       aléatoire de 0 à 100.
 // S et A commencent par 2 s de stabilisation. L'écran affiche le nom de la carte,
@@ -16,7 +16,8 @@
 //
 // Le programme MicroPython faisait ses mesures avant de lancer le scan et l'annonce :
 // ses colonnes S et A mesuraient le repos. Ici, elles sont prises pendant le scan et
-// pendant l'annonce, qui dure donc jusqu'à la fin de sa série (7 s au lieu de 5 s).
+// pendant l'annonce ; le scan et l'annonce durent donc jusqu'à la fin de leur série
+// (7 s environ), comme en MicroPython.
 // STM32duinoBLE ne permet pas de régler l'intervalle et la fenêtre du scan (30 ms en
 // MicroPython) : le scan garde ceux de la bibliothèque.
 //
@@ -31,7 +32,6 @@
 #include <SteamiBattery.h>
 #include <SteamiScreen.h>
 
-const unsigned long DUREE_SCAN_MS = 20000;
 const unsigned long DUREE_ANNONCE_MS = 5000;  // durée minimale de l'annonce
 const int N_MESURES = 10;
 
@@ -99,7 +99,6 @@ void preparerAnnonce(const char* nom, int16_t valeur) {
 }
 
 bool scanEnCours = false;
-unsigned long debutScan = 0;
 
 // Lit les annonces reçues : celles des autres cartes STeaMi-xxxx qui portent une
 // donnée constructeur de 2 octets.
@@ -120,19 +119,13 @@ void ecouter() {
   }
 }
 
-// Attend ms millisecondes en lisant les annonces reçues ; arrête le scan au bout de
-// DUREE_SCAN_MS.
+// Attend ms millisecondes en lisant les annonces reçues pendant le scan.
 void attendre(unsigned long ms) {
   unsigned long debut = millis();
   while (millis() - debut < ms) {
     BLE.poll();
     if (scanEnCours) {
       ecouter();
-      if (millis() - debutScan >= DUREE_SCAN_MS) {
-        BLE.stopScan();
-        scanEnCours = false;
-        Serial.println(">> SCAN stop");
-      }
     }
   }
 }
@@ -202,12 +195,11 @@ void loop() {
   // Réception : scan actif, avec les doublons pour recevoir chaque nouvelle valeur
   Serial.println(">> SCAN start");
   BLE.scan(true);
-  debutScan = millis();
   scanEnCours = true;
   float scan = mesurerMoyenne(true);
-  while (scanEnCours) {
-    attendre(10);  // le scan continue jusqu'à DUREE_SCAN_MS
-  }
+  BLE.stopScan();  // le scan s'arrête à la fin de la série, comme en MicroPython
+  scanEnCours = false;
+  Serial.println(">> SCAN stop");
   afficherEcart("[Conso SCAN] ", scan, temoin);
   attendre(1000);
 
