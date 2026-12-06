@@ -64,7 +64,7 @@ void setup() {
   }
 
   Serial.println("=================================");
-  Serial.println("Piano D-PAD");
+  Serial.println("Piano du D-PAD");
   Serial.println("=================================");
   Serial.println();
   Serial.println("HAUT    -> do");
@@ -82,7 +82,7 @@ void loop() {
   }
 
   if (digitalRead(MENU_BUTTON) == LOW) {
-    Serial.println("Bouton MENU appuyé, fin du piano.");
+    Serial.println("Bouton MENU appuyé, arrêt du piano.");
     wait_menu_release();
     noTone(SPEAKER);
     running = false;

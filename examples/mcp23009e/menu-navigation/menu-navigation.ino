@@ -6,7 +6,7 @@
 //   GAUCHE     -> revenir au menu
 //
 // Le menu liste trois éléments, chacun avec une valeur fixe : Batterie
-// 4.01 V, Pression 1013 hPa et Hum. 48.6 %. Ouvrir un élément affiche sa
+// 4.01 V, Pression 1013 hPa et Humidité 48.6 %. Ouvrir un élément affiche sa
 // valeur et son unité ; aucun capteur n'est lu. Un appui compte quand il est
 // relâché.
 //
@@ -42,7 +42,7 @@ static const DpadButton kButtons[] = {
 };
 
 // Les valeurs sont du texte : l'écran les montre telles quelles (« 4.01 », pas « 4.0 »).
-const char* const LABELS[] = {"Batterie", "Pression", "Hum."};
+const char* const LABELS[] = {"Batterie", "Pression", "Humidité"};
 const char* const VALUES[] = {"4.01", "1013", "48.6"};
 const char* const UNITS[] = {"V", "hPa", "%"};
 const int ITEM_COUNT = sizeof(LABELS) / sizeof(LABELS[0]);

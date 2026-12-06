@@ -1,8 +1,8 @@
-// Cadenas à code sur le D-PAD : saisir la suite HAUT HAUT BAS GAUCHE DROITE
-// pour le déverrouiller. Chaque flèche compte quand elle est relâchée, et le
+// Serrure à combinaison sur le D-PAD : saisir la suite HAUT HAUT BAS GAUCHE DROITE
+// pour la déverrouiller. Chaque flèche compte quand elle est relâchée, et le
 // moniteur série (115200 bauds) affiche la saisie en cours. Une mauvaise
-// flèche écrit ERREUR et la saisie recommence ; la suite complète écrit
-// DÉVERROUILLÉ, puis le cadenas attend un nouvel essai.
+// flèche écrit FAUX et la saisie recommence ; la suite complète écrit
+// OUVERT, puis la serrure attend un nouvel essai.
 //
 // Les quatre flèches du D-PAD sont des entrées de l'extenseur MCP23009E, sur
 // le bus I2C interne de la carte (Steami.wire()). Aucun branchement externe.
@@ -79,10 +79,10 @@ void setup() {
   }
 
   Serial.println("=================================");
-  Serial.println("Cadenas à code");
+  Serial.println("Serrure à combinaison");
   Serial.println("=================================");
   Serial.println();
-  Serial.println("Saisir la suite secrète sur le D-PAD.");
+  Serial.println("Saisir la séquence secrète du D-PAD.");
   Serial.println();
 }
 
@@ -101,14 +101,14 @@ void loop() {
 
   // Les noms viennent de kButtons et kSecret : comparer le texte, pas les pointeurs.
   if (strcmp(button, kSecret[enteredCount - 1]) != 0) {
-    Serial.println("ERREUR");
+    Serial.println("FAUX");
     enteredCount = 0;
     Serial.println();
     return;
   }
 
   if (enteredCount == kSecretLength) {
-    Serial.println("DÉVERROUILLÉ");
+    Serial.println("OUVERT");
     enteredCount = 0;
     Serial.println();
   }

@@ -57,7 +57,7 @@ void scanBus(const I2cBus& bus) {
   }
 
   if (count == 0) {
-    Serial.print("  ✗ Aucun périphérique sur le bus ");
+    Serial.print("  ✗ Aucun composant trouvé sur le bus ");
     Serial.println(bus.name);
     Serial.println();
     return;
@@ -65,7 +65,7 @@ void scanBus(const I2cBus& bus) {
 
   Serial.print("  ✓ ");
   Serial.print(count);
-  Serial.println(" périphérique(s) trouvé(s) :");
+  Serial.println(" composant(s) trouvé(s) :");
   for (uint8_t i = 0; i < count; i++) {
     uint8_t address = found[i];
     Serial.print("    - ");
@@ -95,7 +95,7 @@ void setup() {
   digitalWrite(RST_EXPANDER, HIGH);
 
   printRule();
-  Serial.println("Scanner I2C : recherche de périphériques");
+  Serial.println("Scanner I2C - recherche de composants");
   printRule();
   Serial.println();
 
@@ -113,7 +113,7 @@ void setup() {
   Serial.println();
   Serial.println("Remarques :");
   Serial.println("  - L'adresse par défaut du MCP23009E est 0x20 (décimal 32)");
-  Serial.println("  - Les puces MCP23xxx standard utilisent 0x20-0x27");
+  Serial.println("  - Les MCP23xxx standard utilisent 0x20 à 0x27");
   Serial.println("  - Vérifier l'adresse sur le schéma de la carte");
   printRule();
 }
