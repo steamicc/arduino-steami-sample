@@ -13,7 +13,8 @@
 // humidité viennent de la même puce (WSEN-HIDS sur V1a et V1b, BME280 sur V1c).
 //
 // Mesures valables sur batterie, USB débranché : avec l'USB, la jauge voit la charge
-// (courant positif). Le courant est négatif en décharge.
+// (courant positif). Le courant est négatif en décharge, le croquis change son signe
+// pour afficher une consommation positive.
 //
 // Sans jauge de batterie (BQ27441 absente, erreur E10), le croquis le dit sur le port série et
 // à l'écran au lieu de mesurer 0 mA, puis attend sans rien faire (RESET le relance).
@@ -92,7 +93,7 @@ float mesurerMoyenne(bool lireTemp, bool lireHum) {
   }
   long somme = 0;
   for (int i = 0; i < N_MESURES; i++) {
-    somme += batterie.current();
+    somme += -batterie.current();  // négatif en décharge : consommation positive
     attendre(500, lireTemp, lireHum);
   }
   return (float)somme / N_MESURES;

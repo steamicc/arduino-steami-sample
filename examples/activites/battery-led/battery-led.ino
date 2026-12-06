@@ -7,8 +7,9 @@
 // témoin sur le port série, puis recommence 10 s plus tard.
 //
 // Mesures valables sur batterie, USB débranché : avec l'USB, la jauge voit la charge
-// (courant positif). Le courant est négatif en décharge et la jauge donne un entier en
-// mA, moyenné sur environ une seconde : l'écart dû à une LED reste près du bruit.
+// (courant positif). Le courant est négatif en décharge, le croquis change son signe
+// pour afficher une consommation positive. La jauge donne un entier en mA, moyenné sur
+// environ une seconde : l'écart dû à une LED reste près du bruit.
 //
 // Sans jauge de batterie (BQ27441 absente, erreur E10), le croquis le dit sur le port série et
 // à l'écran au lieu de mesurer 0 mA, puis attend sans rien faire (RESET le relance).
@@ -70,7 +71,7 @@ void allumer(bool rouge, bool verte, bool bleue) {
 float mesurerMoyenne() {
   long somme = 0;
   for (int i = 0; i < N_MESURES; i++) {
-    somme += batterie.current();
+    somme += -batterie.current();  // négatif en décharge : consommation positive
     delay(1000);
   }
   return (float)somme / N_MESURES;

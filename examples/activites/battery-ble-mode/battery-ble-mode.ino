@@ -3,26 +3,19 @@
 //
 // Mesure en boucle le courant moyen de la batterie (10 mesures, une toutes les 0,5 s,
 // après 1 s de stabilisation) :
-//   T     : témoin, radio au repos ;
+//   T     : témoin, radio allumée mais sans annonce ;
 //   ADV R : annonce BLE rapide (toutes les 100 ms, nom STM32WB55_FAST) ;
-//   ADV L : annonce BLE lente (toutes les 1 s, nom STM32WB55_SLOW), suivie de 1 s de
-//           sommeil léger.
-// Chaque annonce, non connectable, dure 5 s et porte une valeur aléatoire (0 à 255) en
+//   ADV L : annonce BLE lente (toutes les 1 s, nom STM32WB55_SLOW).
+// Chaque annonce, non connectable, dure 10 s, plus longtemps que la série (environ 6 s),
+// et s'arrête à la fin de la série. Elle porte une valeur aléatoire (0 à 255) en
 // donnée constructeur : 2 octets petit-boutistes sans identifiant de fabricant, comme
 // struct.pack("h", ...) en MicroPython. Les 3 moyennes s'affichent à l'écran.
 //
-// Le programme MicroPython lançait ses annonces dans des tâches asyncio qui ne
-// tournaient jamais (pas de boucle asyncio) : ses séries ADV ne mesuraient que la radio
-// allumée. Ici, l'annonce est émise pendant la série.
-//
-// Sommeil léger : machine.lightsleep() n'a pas d'équivalent sans la bibliothèque
-// STM32LowPower. Le croquis met le cœur du processeur en mode Sleep du STM32 (fonction
-// HAL du cœur Arduino) jusqu'à la prochaine interruption ; celle du SysTick le réveille
-// chaque milliseconde. C'est moins profond que le mode Stop de machine.lightsleep().
-// Comme en MicroPython, les mesures attendent la fin du sommeil.
+// Comme dans le programme MicroPython, l'annonce est émise pendant la série.
 //
 // Mesures valables sur batterie, USB débranché : avec l'USB, la jauge voit la charge
-// (courant positif). Le courant est négatif en décharge.
+// (courant positif). Le courant est négatif en décharge, le croquis change son signe
+// pour afficher une consommation positive.
 //
 // Sans jauge de batterie (BQ27441 absente, erreur E10), le croquis le dit sur le port série et
 // à l'écran au lieu de mesurer 0 mA, puis attend sans rien faire (RESET le relance).
@@ -32,7 +25,7 @@
 #include <SteamiScreen.h>
 
 const int N_MESURES = 10;
-const unsigned long DUREE_ANNONCE_MS = 5000;  // timeout_ms de l'annonce MicroPython
+const unsigned long DUREE_ANNONCE_MS = 10000;  // couvre la fenêtre de mesure (~6 s)
 
 SteamiScreen ecran;
 SteamiBattery batterie;
@@ -103,22 +96,12 @@ void annoncer(const char* nom, uint16_t intervalle) {
   BLE.advertise();
 }
 
-// Sommeil léger du cœur du processeur pendant ms millisecondes.
-void sommeilLeger(unsigned long ms) {
-  unsigned long debut = millis();
-  while (millis() - debut < ms) {
-    HAL_PWR_EnterSLEEPMode(PWR_MAINREGULATOR_ON, PWR_SLEEPENTRY_WFI);
-  }
-}
-
 // --- Mesure ------------------------------------------------------------------
 
 bool annonceEnCours = false;
-bool sommeilApres = false;
 unsigned long debutAnnonce = 0;
 
-// Attend ms millisecondes ; arrête l'annonce au bout de DUREE_ANNONCE_MS, puis dort
-// 1 s si sommeilApres.
+// Attend ms millisecondes ; arrête l'annonce au bout de DUREE_ANNONCE_MS.
 void attendre(unsigned long ms) {
   unsigned long debut = millis();
   while (millis() - debut < ms) {
@@ -126,9 +109,6 @@ void attendre(unsigned long ms) {
     if (annonceEnCours && millis() - debutAnnonce >= DUREE_ANNONCE_MS) {
       BLE.stopAdvertise();
       annonceEnCours = false;
-      if (sommeilApres) {
-        sommeilLeger(1000);  // mettre en sommeil pendant l'attente
-      }
     }
   }
 }
@@ -139,7 +119,7 @@ float mesurerMoyenne() {
   attendre(1000);  // stabilisation
   long somme = 0;
   for (int i = 0; i < N_MESURES; i++) {
-    somme += batterie.current();
+    somme += -batterie.current();  // négatif en décharge : consommation positive
     attendre(500);
   }
   if (annonceEnCours) {
@@ -150,11 +130,10 @@ float mesurerMoyenne() {
 }
 
 // Mesure pendant une annonce.
-float mesurerAnnonce(const char* nom, uint16_t intervalle, bool sommeil) {
+float mesurerAnnonce(const char* nom, uint16_t intervalle) {
   annoncer(nom, intervalle);
   debutAnnonce = millis();
   annonceEnCours = true;
-  sommeilApres = sommeil;
   return mesurerMoyenne();
 }
 
@@ -195,13 +174,13 @@ void loop() {
 
   // Test 2 : annonce rapide
   Serial.println(">> Advertising rapide (100ms interval)");
-  float rapide = mesurerAnnonce("STM32WB55_FAST", 160, false);  // 160 x 0,625 ms = 100 ms
+  float rapide = mesurerAnnonce("STM32WB55_FAST", 160);  // 160 x 0,625 ms = 100 ms
   afficherEcart("[ADV RAPIDE] Consommation : ", rapide, temoin);
 
-  // Test 3 : annonce lente et sommeil léger
-  Serial.println(">> Advertising lent (1s interval) + lightsleep");
-  float lente = mesurerAnnonce("STM32WB55_SLOW", 1600, true);  // 1600 x 0,625 ms = 1 s
-  afficherEcart("[ADV LENT + SLEEP] Consommation : ", lente, temoin);
+  // Test 3 : annonce lente
+  Serial.println(">> Advertising lent (1s interval)");
+  float lente = mesurerAnnonce("STM32WB55_SLOW", 1600);  // 1600 x 0,625 ms = 1 s
+  afficherEcart("[ADV LENT] Consommation : ", lente, temoin);
 
   ecran.clear();
   String lignes[] = {

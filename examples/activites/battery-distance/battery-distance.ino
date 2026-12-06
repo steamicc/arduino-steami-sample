@@ -11,7 +11,8 @@
 // deux séries mesuraient le même état.
 //
 // Mesures valables sur batterie, USB débranché : avec l'USB, la jauge voit la charge
-// (courant positif). Le courant est négatif en décharge.
+// (courant positif). Le courant est négatif en décharge, le croquis change son signe
+// pour afficher une consommation positive.
 //
 // Sans jauge de batterie (BQ27441 absente, erreur E10), le croquis le dit sur le port série et
 // à l'écran au lieu de mesurer 0 mA, puis attend sans rien faire (RESET le relance).
@@ -76,7 +77,7 @@ float mesurerMoyenne(bool lireDistance) {
     if (lireDistance) {
       dist = distance.read();  // relance la mesure continue si elle est arrêtée
     }
-    somme += batterie.current();
+    somme += -batterie.current();  // négatif en décharge : consommation positive
     delay(1000);
   }
   return (float)somme / N_MESURES;
