@@ -1,5 +1,5 @@
-// Activité « Allumer les LED une fois », portée du programme MicroPython led/basic_toggle :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/led/basic_toggle/main.py
+// Activité « Allumer les LED une fois », portée du programme MicroPython activites/led-basic-toggle :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/examples/activites/led-basic-toggle/main.py
 //
 // Allume les trois LED de la carte l'une après l'autre, une seule fois :
 // bleue, rouge puis verte, une demi-seconde chacune. Tout se passe dans

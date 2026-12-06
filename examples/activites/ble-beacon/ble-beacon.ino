@@ -2,7 +2,7 @@
 // et sa température dans les données fabricant de son annonce. L'écran montre
 // la température et le nom annoncé. Une application comme nRF Connect lit la trame.
 //
-// Portage du programme ble/beacon de micropython-steami-sample. La trame est
+// Portage du programme activites/ble-beacon de micropython-steami-sample. La trame est
 // la même octet pour octet, pour qu'un scanner lise de la même façon une carte
 // programmée en MicroPython ou en Arduino :
 //   - drapeaux 0x06 (LE General Discoverable, BR/EDR non pris en charge) ;

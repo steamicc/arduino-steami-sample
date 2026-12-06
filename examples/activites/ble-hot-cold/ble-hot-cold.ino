@@ -11,7 +11,7 @@
 // Le RSSI est lissé par une moyenne exponentielle (EMA) ; une hystérésis de
 // 8 % évite de changer de zone sans cesse près d'un seuil.
 //
-// Portage du programme ble/hot_cold de micropython-steami-sample. Les tâches
+// Portage du programme activites/ble-hot-cold de micropython-steami-sample. Les tâches
 // asyncio deviennent des étapes rythmées par millis() dans loop(), et le
 // buzzer du timer PWM devient tone()/noTone() sur SPEAKER. La balise annonce
 // la même trame que la version MicroPython (le nom seul, non connectable) :

@@ -2,7 +2,7 @@
 // (7 angles) ; le port série montre un histogramme des distances. Le robot
 // pivote vers l'angle le plus dégagé puis avance 2 s ; si tout est à moins de
 // 30 cm, il recule et tourne. Les LED du robot montrent la direction choisie.
-// Portage du programme robot/KS4034F/example_servo_scanner.py de
+// Portage du programme activites/robot-ks4034f-servo-scanner/main.py de
 // micropython-steami-sample. Le pilote du robot (ks4034f.h, ks4034f.cpp) est
 // recopié dans le dossier de chaque croquis du robot.
 //

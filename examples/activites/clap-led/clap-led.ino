@@ -1,5 +1,5 @@
-// Activité « Interrupteur à claquement », portée du programme MicroPython sound/clap_led :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/sound/clap_led/main.py
+// Activité « Interrupteur à claquement », portée du programme MicroPython activites/clap-led :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/examples/activites/clap-led/main.py
 //
 // Chaque claquement de mains allume ou éteint la LED bleue. Le microphone
 // mesure le son sur des fenêtres courtes de 10 ms : un claquement (un son

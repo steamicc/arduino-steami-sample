@@ -1,6 +1,6 @@
 // Activité « Scénario 3 : relais R1 », portée du programme MicroPython
-// scenario/scenario_3/relay_1 (avec relay_base.py et mesh.py) :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/scenario/scenario_3/relay_1/main.py
+// activites/scenario-3-relay-1 (avec relay_base.py et mesh.py) :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/examples/activites/scenario-3-relay-1/main.py
 //
 // Maillage BLE du scénario 3 : trois périphériques « STeaMi-P1 » à « P3 »
 // (croquis scenario-3-peripheral-1 à 3) et trois relais « STeaMi-R1 » à

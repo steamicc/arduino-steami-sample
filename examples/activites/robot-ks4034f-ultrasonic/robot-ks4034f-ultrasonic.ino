@@ -2,7 +2,7 @@
 // avance à 35 % ; sous 20 cm, il allume ses LED, s'arrête, recule 0,5 s puis
 // tourne à droite 0,7 s. La distance s'affiche sur le port série toutes les
 // 200 ms.
-// Portage du programme robot/KS4034F/example_ultrasonic.py de
+// Portage du programme activites/robot-ks4034f-ultrasonic/main.py de
 // micropython-steami-sample. Le pilote du robot (ks4034f.h, ks4034f.cpp) est
 // recopié dans le dossier de chaque croquis du robot.
 //

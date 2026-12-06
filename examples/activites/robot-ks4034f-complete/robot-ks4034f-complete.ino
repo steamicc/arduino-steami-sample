@@ -1,7 +1,7 @@
 // Robot KS4034F : banc de test complet (moteurs, mouvements, LED, servo,
 // capteurs de ligne, ultrason) et deux démonstrations (évitement d'obstacles,
 // suivi de ligne), 20 s chacune.
-// Portage du programme robot/KS4034F/example_complete.py de
+// Portage du programme activites/robot-ks4034f-complete/main.py de
 // micropython-steami-sample. Le pilote du robot (ks4034f.h, ks4034f.cpp) est
 // recopié dans le dossier de chaque croquis du robot.
 //

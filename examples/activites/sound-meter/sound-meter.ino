@@ -1,5 +1,5 @@
-// Activité « Sonomètre », portée du programme MicroPython sound/sound_meter :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/sound/sound_meter/main.py
+// Activité « Sonomètre », portée du programme MicroPython activites/sound-meter :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/examples/activites/sound-meter/main.py
 //
 // Le microphone mesure le son sur des fenêtres de 200 ms. À chaque fenêtre
 // finie, l'écran montre son niveau sur une jauge de 30 à 100 dB SPL, en

@@ -1,6 +1,6 @@
 // Activité « Scénario 1 : relais », portée du programme MicroPython
-// scenario/scenario_1/relay :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/scenario/scenario_1/relay/main.py
+// activites/scenario-1-relay :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/examples/activites/scenario-1-relay/main.py
 //
 // Relais « STeaMi-R » du scénario à un relais : capteur « STeaMi-S »
 // (croquis scenario-1-peripheral-1), relais « STeaMi-R », actionneur

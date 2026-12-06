@@ -1,6 +1,6 @@
 // Activité « Scénario 2 : actionneur », portée du programme MicroPython
-// scenario/scenario_2/peripheral_2 :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/scenario/scenario_2/peripheral_2/main.py
+// activites/scenario-2-peripheral-2 :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/examples/activites/scenario-2-peripheral-2/main.py
 //
 // Actionneur « STeaMi-A » du scénario à deux relais : capteur « STeaMi-S »
 // (croquis scenario-2-peripheral-1), relais « STeaMi-R1 » (croquis

@@ -3,8 +3,8 @@
 // petit saut, B un grand saut. Chaque cactus passé donne un point. MENU
 // démarre la partie, la met en pause et la relance après le game over.
 //
-// Portage Arduino du programme MicroPython game/dinoSteam de
-// steamicc/micropython-steami-sample (main.py et pins.py).
+// Portage Arduino du programme MicroPython activites/dino-steam de
+// steamicc/micropython-steami-sample (main.py).
 // Différences avec l'original :
 // - « Pause » s'affiche dès l'appui sur MENU, et la partie reprend à l'appui
 //   suivant (l'original attendait le relâchement du bouton) ;

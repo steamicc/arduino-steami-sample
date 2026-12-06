@@ -1,6 +1,6 @@
 // Format des messages partagé par les périphériques et les relais du
-// scénario 3, porté du module MicroPython scenario/scenario_3/mesh.py :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/scenario/scenario_3/mesh.py
+// scénario 3, porté du module MicroPython modules/mesh.py :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/modules/mesh.py
 // Ce fichier est le même dans les six croquis scenario-3-… : le modifier
 // partout à la fois.
 //

@@ -7,7 +7,7 @@
 //     clé USB de la carte (DAPLink), au format point_id,beacon_name,rssi. Chaque
 //     entrée dans le mode SCANNER efface le relevé précédent.
 //
-// Portage du programme ble/room_mapper de micropython-steami-sample. Les balises
+// Portage du programme activites/ble-room-mapper de micropython-steami-sample. Les balises
 // annoncent la même trame (le nom seul, non connectable) : des balises
 // MicroPython servent un scanner Arduino, et l'inverse.
 

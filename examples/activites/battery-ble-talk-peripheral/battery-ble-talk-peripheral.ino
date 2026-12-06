@@ -1,5 +1,5 @@
 // Activité « Consommation d'une connexion BLE, côté périphérique » : portage du
-// programme MicroPython battery/print_BLE_talk_consumption/peripheral de
+// programme MicroPython activites/battery-ble-talk-peripheral de
 // micropython-steami-sample. L'autre carte fait tourner battery-ble-talk-central (ou
 // le programme MicroPython central).
 //

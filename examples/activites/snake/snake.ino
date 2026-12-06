@@ -3,8 +3,8 @@
 // Il mange les pommes rouges et grandit ; il perd s'il touche son corps ou
 // le bord du cercle. MENU démarre la partie et la relance après le game over.
 //
-// Portage Arduino du programme MicroPython game/snake de
-// steamicc/micropython-steami-sample (main.py et pins.py).
+// Portage Arduino du programme MicroPython activites/snake de
+// steamicc/micropython-steami-sample (main.py).
 // Différences avec l'original :
 // - un appui sur A ou B tourne une seule fois, même si le bouton reste
 //   enfoncé (l'original tournait à chaque image tant que le bouton était tenu) ;

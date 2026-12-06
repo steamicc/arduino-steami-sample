@@ -3,7 +3,7 @@
 // droite sinon, et s'arrête en faisant clignoter ses LED s'il perd la ligne.
 // Les LED du robot montrent le sens de la correction ; l'état des capteurs
 // s'affiche sur le port série toutes les 50 ms.
-// Portage du programme robot/KS4034F/example_line_follower.py de
+// Portage du programme activites/robot-ks4034f-line-follower/main.py de
 // micropython-steami-sample. Le pilote du robot (ks4034f.h, ks4034f.cpp) est
 // recopié dans le dossier de chaque croquis du robot.
 //

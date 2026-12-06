@@ -1,5 +1,5 @@
-// Activité « Auto-test du buzzer », portée du programme MicroPython sound/buzzer_self_test :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/sound/buzzer_self_test/main.py
+// Activité « Auto-test du buzzer », portée du programme MicroPython activites/buzzer-self-test :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/examples/activites/buzzer-self-test/main.py
 //
 // La carte écoute son propre buzzer. Le croquis joue 2000, 3000 et 4000 Hz
 // avec tone(), et pour chaque son mesure la fréquence la plus forte entendue

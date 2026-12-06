@@ -1,6 +1,6 @@
 // Activité « Scénario 1 : capteur », portée du programme MicroPython
-// scenario/scenario_1/peripheral_1 :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/scenario/scenario_1/peripheral_1/main.py
+// activites/scenario-1-peripheral-1 :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/examples/activites/scenario-1-peripheral-1/main.py
 //
 // Nœud capteur « STeaMi-S » du scénario à un relais : capteur « STeaMi-S »,
 // relais « STeaMi-R » (croquis scenario-1-relay), actionneur « STeaMi-A »

@@ -1,5 +1,5 @@
-// Activité « Accordeur », portée du programme MicroPython sound/tuner :
-// https://github.com/steamicc/micropython-steami-sample/blob/main/sound/tuner/main.py
+// Activité « Accordeur », portée du programme MicroPython activites/tuner :
+// https://github.com/steamicc/micropython-steami-sample/blob/v1.0.0/examples/activites/tuner/main.py
 //
 // frequency() enregistre 512 échantillons (32 ms) et trouve leur fréquence
 // la plus forte avec une FFT. Le croquis la convertit en la note la plus

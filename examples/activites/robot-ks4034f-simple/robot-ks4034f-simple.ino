@@ -1,7 +1,7 @@
 // Robot KS4034F : déplacements de base à 50 %. Le robot avance 2 s, recule
 // 2 s, tourne à gauche 1 s puis à droite 1 s, avec un arrêt de 1 s entre
 // chaque mouvement.
-// Portage du programme robot/KS4034F/example_simple.py de
+// Portage du programme activites/robot-ks4034f-simple/main.py de
 // micropython-steami-sample. Le pilote du robot (ks4034f.h, ks4034f.cpp) est
 // recopié dans le dossier de chaque croquis du robot.
 //
