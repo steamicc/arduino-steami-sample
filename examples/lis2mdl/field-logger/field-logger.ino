@@ -79,7 +79,7 @@ void loop() {
 
   uint32_t elapsedS = (millis() - startMs) / 1000UL;
   MagneticFieldUt field = magnetometer.magneticFieldUt();
-  float magnitude = magnetometer.magnitudeUt();
+  float magnitude = sqrtf(field.x * field.x + field.y * field.y + field.z * field.z);
   float temperatureC = magnetometer.temperature();
 
   // Avec la bibliothèque C par défaut (Newlib Nano), snprintf() n'écrit pas les flottants :
