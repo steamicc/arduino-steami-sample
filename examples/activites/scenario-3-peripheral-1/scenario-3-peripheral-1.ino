@@ -16,7 +16,8 @@
 //
 // La trame est octet pour octet celle du programme MicroPython : les cartes
 // des deux langages se comprennent. Comme dans l'original, la distance vaut
-// -1 quand le capteur ne voit rien, ce qui allume la LED du destinataire.
+// -1 quand le capteur ne voit rien ; le destinataire la traite comme « loin »
+// et éteint sa LED, comme le programme MicroPython.
 
 #include <STM32duinoBLE.h>
 #include <utility/HCI.h>
@@ -92,7 +93,7 @@ void listen() {
       int n = d.advertisementData(adv, sizeof adv);
       MeshMessage m;
       if (meshDecode(adv, n, m) && m.dst == self && isNew(lastSeq, m.src, m.seq)) {
-        digitalWrite(LED, m.value < THRESHOLD_MM ? HIGH : LOW);
+        digitalWrite(LED, (m.value >= 0 && m.value < THRESHOLD_MM) ? HIGH : LOW);  // -1 : « loin »
         Serial.print(DEVICE_NAME);
         Serial.print(" received ");
         Serial.print(m.value);
