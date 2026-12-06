@@ -8,13 +8,21 @@
 // carte. Moniteur série à 115200 bauds.
 //
 // Sous MIN_DB dB SPL, frequency() rend NAN : la fréquence la plus forte d'un
-// son faible n'est que du bruit, et l'écran montre « -- ».
+// son faible n'est que du bruit, et l'écran montre « -- ». Dans une pièce un peu bruyante
+// (environ 52 dB SPL), le bruit passe ce seuil et sa composante la plus forte est un
+// grondement grave, de 20 à 100 Hz : le croquis ignore toute fréquence sous MIN_HZ (100 Hz)
+// et affiche « -- ». Le choix de 100 Hz : la fenêtre de 512 échantillons à 16 kHz donne des
+// cases de 31 Hz, soit presque une quarte à 100 Hz, donc aucune note plus grave ne se lit
+// juste ; les voix et les instruments courants (sifflet, flûte, ukulélé, guitare à partir de
+// la corde de la, 110 Hz) restent au-dessus. Le mi grave de la guitare (82 Hz) n'est donc pas
+// affiché.
 
 #include <SteamiScreen.h>
 #include <SteamiMicrophone.h>
 #include <math.h>
 
 const float MIN_DB = 50;       // dB SPL : les sons plus faibles ne sont pas mesurés
+const float MIN_HZ = 100;      // Hz : le grondement d'une pièce passe MIN_DB, mais pas cette limite
 const float A4_HZ = 440.0f;
 const long IN_TUNE_CENTS = 5;  // la note passe au vert dans cet écart
 const uint32_t PERIOD_MS = 100;
@@ -82,6 +90,9 @@ void setup() {
 
 void loop() {
   float hz = micro.frequency(MIN_DB);
+  if (!(hz >= MIN_HZ)) {  // NAN, ou un grondement sous la plus basse note lisible
+    hz = NAN;
+  }
   if (hz > 0) {
     char name[8];
     long cents = noteOf(hz, name, sizeof(name));
