@@ -184,6 +184,8 @@ void loop() {
     float x, y;
     if (!centre(minimum[0], maximum[0], ETENDUE_MIN_UT, x) ||
         !centre(minimum[1], maximum[1], ETENDUE_MIN_UT, y)) {
+      // L'ancienne correction est abandonnée : le message reste à l'écran jusqu'à A.
+      centreConnu = false;
       Serial.println("Pas assez tourné : faire au moins un tour complet, à plat, puis A.");
       String l[] = {"Tourner", "davantage", "A : recommencer"};
       afficher(l, 3);

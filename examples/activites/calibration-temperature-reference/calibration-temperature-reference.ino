@@ -9,8 +9,9 @@
 // carte, révision, autres calibrations) sont gardés. La bibliothèque applique ensuite
 // cette correction d'elle-même : SteamiTemperature donne la valeur corrigée.
 //
-// Le croquis mesure le capteur seul pendant 10 secondes (moyenne), puis A et B règlent la
-// valeur d'un thermomètre posé à côté de la carte (pas de 0,1 °C), MENU la valide. Il
+// Le croquis affiche en continu la mesure du capteur seul (moyenne des 10 dernières
+// secondes). Quand elle ne bouge plus, MENU la retient ; A et B règlent alors la valeur
+// d'un thermomètre posé à côté de la carte (pas de 0,1 °C), MENU la valide. Il
 // affiche la correction, valeur corrigée = mesure + décalage avec décalage = référence -
 // mesure (gain 1). A l'enregistre, B annule sans rien écrire. Il relit ensuite la zone
 // et affiche la correction relue.
@@ -20,7 +21,7 @@
 // remet la correction de ce dernier à gain 1 et décalage 0, ce qui effacerait celle de ce
 // croquis.
 //
-// Attendre une dizaine de minutes avant de mesurer, carte et thermomètre loin d'une
+// Attendre une dizaine de minutes avant d'appuyer sur MENU, carte et thermomètre loin d'une
 // main, d'une lampe ou d'un ordinateur. La carte chauffe : la correction contient cet
 // échauffement et ne vaut que pour la même utilisation de la carte.
 //
@@ -41,7 +42,8 @@
 #include <SteamiWsenHids.h>
 #include <math.h>
 
-const int NB_MESURES = 10;  // une par seconde
+const int NB_MESURES = 10;  // moyenne glissante, une mesure par seconde
+const uint32_t PERIODE_MS = 1000;
 const float PAS_C = 0.1f;
 
 SteamiScreen ecran;
@@ -247,25 +249,46 @@ void setup() {
   }
 
   // Mesurer le capteur seul (setTemperatureOffset(0) remet aussi le gain à 1).
-  float mesures[NB_MESURES];
-  for (int i = 0; i < NB_MESURES; i++) {
-    String l[] = {"Mesure", String(NB_MESURES - i) + " s"};
-    afficher(l, 2);
-    if (bme != nullptr) {
-      bme->setTemperatureOffset(0.0f);
-      mesures[i] = bme->temperature();
-    } else {
-      hids->setTemperatureOffset(0.0f);
-      mesures[i] = hids->temperature();
-    }
-    delay(1000);
+  if (bme != nullptr) {
+    bme->setTemperatureOffset(0.0f);
+  } else {
+    hids->setTemperatureOffset(0.0f);
   }
-  float mesure = moyenne(mesures, NB_MESURES);
-  if (isnan(mesure)) {
-    String l[] = {"Mesure", "impossible"};
-    Serial.print("The reference sensor ");
-    Serial.print(nom);
-    arreter(" does not answer.", l, 2);
+
+  // Comme le croquis des élèves : moyenne des 10 dernières secondes, affichée en continu,
+  // jusqu'à MENU. Attendre qu'elle ne bouge plus avant d'appuyer.
+  Serial.println("Attendre que la mesure soit stable (une dizaine de minutes), puis MENU.");
+  float mesures[NB_MESURES];
+  int nbMesures = 0;
+  float mesure = NAN;
+  uint32_t dernier = millis() - PERIODE_MS;
+  while (true) {
+    if (millis() - dernier >= PERIODE_MS) {
+      dernier = millis();
+      if (nbMesures == NB_MESURES) {
+        memmove(mesures, mesures + 1, (NB_MESURES - 1) * sizeof(float));
+        nbMesures--;
+      }
+      mesures[nbMesures++] = bme != nullptr ? bme->temperature() : hids->temperature();
+      mesure = moyenne(mesures, nbMesures);
+      if (isnan(mesure)) {
+        String l[] = {"Mesure", "impossible"};
+        afficher(l, 2);
+      } else {
+        String l[] = {"Carte (C)", String(mesure, 1), "MENU : reference"};
+        afficher(l, 3);
+      }
+    }
+    if (boutons.wasPressed(SteamiButton::MENU)) {
+      mesure = moyenne(mesures, nbMesures);
+      if (nbMesures == NB_MESURES && !isnan(mesure)) {
+        break;
+      }
+      Serial.print("Pas encore ");
+      Serial.print(NB_MESURES);
+      Serial.println(" mesures valides : attendre, puis MENU.");
+    }
+    delay(50);
   }
   Serial.print("Capteur ");
   Serial.print(nom);
