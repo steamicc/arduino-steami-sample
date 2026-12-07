@@ -96,6 +96,16 @@ void afficher(const String lignes[], int n) {
   ecran.show();
 }
 
+// Texte de v avec `decimales` décimales, précédé de son signe si `avecSigne`. Une valeur
+// qui s'arrondit à zéro s'écrit « 0.000 » ou « +0.000 », jamais « -0.000 ».
+String nombre(float v, int decimales, bool avecSigne = false) {
+  String texte = String(v, decimales);
+  if (texte.startsWith("-") && texte.toFloat() == 0) {
+    texte.remove(0, 1);
+  }
+  return (avecSigne && !isnan(v) && !texte.startsWith("-") ? "+" : "") + texte;
+}
+
 // --- Calculs (module calibration.py du programme MicroPython) ---------------
 
 // Moyenne des valeurs qui ne sont pas NAN ; NAN s'il n'y en a aucune.
@@ -275,7 +285,7 @@ void loop() {
       Serial.print(" °C : écart = ");
       Serial.print(ecart, 2);
       Serial.println(" °C.");
-      String l[] = {"Ecart (C)", String(ecart, 2)};
+      String l[] = {"Ecart (C)", nombre(ecart, 2)};
       afficher(l, 2);
     } else {
       float g, d;
@@ -293,7 +303,7 @@ void loop() {
         Serial.print(" décalage=");
         Serial.print(decalage, 2);
         Serial.println(" °C.");
-        String l[] = {"Gain " + String(gain, 4), "Dec. " + String(decalage, 2)};
+        String l[] = {"Gain " + String(gain, 4), "Dec. " + nombre(decalage, 2)};
         afficher(l, 2);
       }
     }

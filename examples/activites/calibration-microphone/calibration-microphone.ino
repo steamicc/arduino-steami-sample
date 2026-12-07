@@ -85,6 +85,16 @@ void afficher(const String lignes[], int n) {
   ecran.show();
 }
 
+// Texte de v avec `decimales` décimales, précédé de son signe si `avecSigne`. Une valeur
+// qui s'arrondit à zéro s'écrit « 0.000 » ou « +0.000 », jamais « -0.000 ».
+String nombre(float v, int decimales, bool avecSigne = false) {
+  String texte = String(v, decimales);
+  if (texte.startsWith("-") && texte.toFloat() == 0) {
+    texte.remove(0, 1);
+  }
+  return (avecSigne && !isnan(v) && !texte.startsWith("-") ? "+" : "") + texte;
+}
+
 // Texte d'une valeur de nbPas pas, avec son unité.
 String texteValeur(long nbPas, float pas, const char* unite, int decimales) {
   float valeur = nbPas * pas;
@@ -174,7 +184,6 @@ void setup() {
   Serial.println("Jouer le son de référence, puis appuyer sur MENU.");
 }
 
-String signe(float v, int decimales) { return (v >= 0 ? "+" : "") + String(v, decimales); }
 
 void loop() {
   if (boutons.wasPressed(SteamiButton::MENU)) {
@@ -198,9 +207,9 @@ void loop() {
     Serial.print(" dB, référence ");
     Serial.print(lroundf(reference));
     Serial.print(" dB : écart = ");
-    Serial.print(signe(ecart, 1));
+    Serial.print(nombre(ecart, 1, true));
     Serial.println(" dB.");
-    String l[] = {"Ecart (dB)", signe(ecart, 1)};
+    String l[] = {"Ecart (dB)", nombre(ecart, 1, true)};
     afficher(l, 2);
     delay(3000);
   }
