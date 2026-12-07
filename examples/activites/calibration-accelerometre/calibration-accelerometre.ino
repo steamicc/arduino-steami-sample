@@ -186,6 +186,43 @@ void setup() {
   Serial.println("Poser la carte à plat, écran vers le haut, puis appuyer sur A.");
 }
 
+// Bouton B, pour le lycée : mesure de z écran vers le bas, puis gain et décalage de z.
+void mesurerEcranEnBas() {
+  String attente[] = {"Ecran en bas", "Mesure...", "ne pas bouger"};
+  afficher(attente, 3);
+  delay(2000);  // le temps de retourner la carte
+  float m[3];
+  mesurer(m);
+  float zBas = m[2];
+  if (!isnan(zBas)) {
+    Serial.print("Écran en bas : z=");
+    Serial.print(zBas, 3);
+    Serial.print(" g (référence ");
+    Serial.print(REFERENCE_Z_BAS, 1);
+    Serial.println(" g).");
+  }
+  float gain, decalage;
+  if (isnan(zBas)) {
+    Serial.println("Mesure impossible : l'accéléromètre ne répond plus.");
+    String l[] = {"Mesure", "impossible"};
+    afficher(l, 2);
+  } else if (!deuxPoints(zHaut, REFERENCE[2], zBas, REFERENCE_Z_BAS, ECART_MIN_Z, gain,
+                         decalage)) {
+    Serial.println("Mesures trop proches : la carte était-elle bien retournée ?");
+    String l[] = {"Mesures", "trop proches"};
+    afficher(l, 2);
+  } else {
+    Serial.print("Axe z : gain=");
+    Serial.print(gain, 4);
+    Serial.print(" décalage=");
+    Serial.print(decalage, 4);
+    Serial.println(" g.");
+    String l[] = {"Axe z", "gain " + String(gain, 4), "dec. " + String(decalage, 4)};
+    afficher(l, 3);
+  }
+  delay(4000);
+}
+
 void loop() {
   if (boutons.wasPressed(SteamiButton::A)) {
     String attente[] = {"Mesure...", "ne pas bouger"};
@@ -213,46 +250,15 @@ void loop() {
     delay(3000);
   }
 
-  // isnan d'abord : wasPressed() consomme l'appui, qui doit rester pour la branche suivante.
-  if (isnan(zHaut) && boutons.wasPressed(SteamiButton::B)) {
-    Serial.println("Mesurer d'abord la carte écran en haut (A).");
-    String l[] = {"Mesurer", "d'abord", "avec A"};
-    afficher(l, 3);
-    delay(3000);
-  } else if (boutons.wasPressed(SteamiButton::B)) {
-    String attente[] = {"Ecran en bas", "Mesure...", "ne pas bouger"};
-    afficher(attente, 3);
-    delay(2000);  // le temps de retourner la carte
-    float m[3];
-    mesurer(m);
-    float zBas = m[2];
-    if (!isnan(zBas)) {
-      Serial.print("Écran en bas : z=");
-      Serial.print(zBas, 3);
-      Serial.print(" g (référence ");
-      Serial.print(REFERENCE_Z_BAS, 1);
-      Serial.println(" g).");
-    }
-    float gain, decalage;
-    if (isnan(zBas)) {
-      Serial.println("Mesure impossible : l'accéléromètre ne répond plus.");
-      String l[] = {"Mesure", "impossible"};
-      afficher(l, 2);
-    } else if (!deuxPoints(zHaut, REFERENCE[2], zBas, REFERENCE_Z_BAS, ECART_MIN_Z, gain,
-                           decalage)) {
-      Serial.println("Mesures trop proches : la carte était-elle bien retournée ?");
-      String l[] = {"Mesures", "trop proches"};
-      afficher(l, 2);
-    } else {
-      Serial.print("Axe z : gain=");
-      Serial.print(gain, 4);
-      Serial.print(" décalage=");
-      Serial.print(decalage, 4);
-      Serial.println(" g.");
-      String l[] = {"Axe z", "gain " + String(gain, 4), "dec. " + String(decalage, 4)};
+  if (boutons.wasPressed(SteamiButton::B)) {
+    if (isnan(zHaut)) {
+      Serial.println("Mesurer d'abord la carte écran en haut (A).");
+      String l[] = {"Mesurer", "d'abord", "avec A"};
       afficher(l, 3);
+      delay(3000);
+    } else {
+      mesurerEcranEnBas();
     }
-    delay(4000);
   }
 
   if (ecartConnu) {

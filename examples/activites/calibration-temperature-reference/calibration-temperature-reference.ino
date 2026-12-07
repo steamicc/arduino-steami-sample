@@ -305,6 +305,9 @@ void setup() {
   if (fabsf(decalage) > DECALAGE_MAX_C) {
     String l[] = {"Decalage", "trop grand", "rien ecrit"};
     Serial.print("Décalage de ");
+    if (decalage >= 0) {
+      Serial.print("+");
+    }
     Serial.print(decalage, 2);
     Serial.print(" °C, au-delà de ");
     Serial.print(DECALAGE_MAX_C, 0);

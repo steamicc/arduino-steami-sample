@@ -189,10 +189,16 @@ void setup() {
   TemperatureCalibration enregistree;
   const char* cle = nom;
   bool trouvee = config != nullptr && config->getTemperatureCalibration(nom, enregistree);
-  if (!trouvee && config != nullptr && strcmp(nom, STEAMI_CONFIG_SENSOR_WSEN_HIDS) == 0) {
-    // Ancienne clé, que la carte applique encore au WSEN-HIDS.
-    cle = STEAMI_CONFIG_SENSOR_HTS221;
-    trouvee = config->getTemperatureCalibration(cle, enregistree);
+  bool neutre = !trouvee || (enregistree.gain == 1.0f && enregistree.offset == 0.0f);
+  if (neutre && config != nullptr && strcmp(nom, STEAMI_CONFIG_SENSOR_WSEN_HIDS) == 0) {
+    // Ancienne clé, que la carte applique encore au WSEN-HIDS quand l'entrée wsen_hids
+    // manque ou est neutre (gain 1, décalage 0).
+    TemperatureCalibration ancienne;
+    if (config->getTemperatureCalibration(STEAMI_CONFIG_SENSOR_HTS221, ancienne)) {
+      cle = STEAMI_CONFIG_SENSOR_HTS221;
+      enregistree = ancienne;
+      trouvee = true;
+    }
   }
   if (trouvee) {
     Serial.print("Calibration enregistrée (");

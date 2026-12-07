@@ -123,11 +123,10 @@ bool enregistrer(float minimum[3], float maximum[3]) {
       minimum[axe] = min(minimum[axe], v[axe]);
       maximum[axe] = max(maximum[axe], v[axe]);
     }
-    // En entier signé : la dernière lecture peut finir après DUREE_MS.
-    int32_t reste = ((int32_t)DUREE_MS - (int32_t)(millis() - debut)) / 1000 + 1;
-    if (reste < 0) {
-      reste = 0;
-    }
+    // En entier signé : la dernière lecture peut finir après DUREE_MS (0 s, comme en
+    // MicroPython).
+    int32_t restantMs = (int32_t)DUREE_MS - (int32_t)(millis() - debut);
+    int32_t reste = restantMs < 0 ? 0 : restantMs / 1000 + 1;
     String l[] = {"Tourner", "la carte", String(reste) + " s"};
     afficher(l, 3);
     delay(50);
