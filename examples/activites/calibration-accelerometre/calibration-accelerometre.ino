@@ -10,7 +10,7 @@
 // donner +1 ou -1 g, les deux autres 0.
 //
 // - A : mesurer, carte à plat, écran vers le haut (à refaire à volonté).
-// - B : pour le lycée, mesurer la carte retournée, écran vers le bas (référence +1 g
+// - B : pour le lycée, après A, mesurer la carte retournée, écran vers le bas (référence +1 g
 //   sur z). Avec les deux mesures de z, le croquis calcule un gain et un décalage :
 //   valeur corrigée = mesure x gain + décalage.
 //
@@ -174,6 +174,9 @@ void setup() {
     Serial.print(enregistree.offsetZ, 3);
     Serial.println(" g.");
     Serial.println("Ce programme ne l'applique pas : il mesure le capteur seul.");
+    String cal[] = {"Calibration", "enregistree", "non appliquee"};
+    afficher(cal, 3);
+    delay(2000);
   } else {
     Serial.println("Aucune calibration de l'accéléromètre n'est enregistrée sur la carte.");
   }
@@ -181,6 +184,43 @@ void setup() {
   String l[] = {"A plat", "ecran en haut", "A : mesurer"};
   afficher(l, 3);
   Serial.println("Poser la carte à plat, écran vers le haut, puis appuyer sur A.");
+}
+
+// Bouton B, pour le lycée : mesure de z écran vers le bas, puis gain et décalage de z.
+void mesurerEcranEnBas() {
+  String attente[] = {"Ecran en bas", "Mesure...", "ne pas bouger"};
+  afficher(attente, 3);
+  delay(2000);  // le temps de retourner la carte
+  float m[3];
+  mesurer(m);
+  float zBas = m[2];
+  if (!isnan(zBas)) {
+    Serial.print("Écran en bas : z=");
+    Serial.print(zBas, 3);
+    Serial.print(" g (référence ");
+    Serial.print(REFERENCE_Z_BAS, 1);
+    Serial.println(" g).");
+  }
+  float gain, decalage;
+  if (isnan(zBas)) {
+    Serial.println("Mesure impossible : l'accéléromètre ne répond plus.");
+    String l[] = {"Mesure", "impossible"};
+    afficher(l, 2);
+  } else if (!deuxPoints(zHaut, REFERENCE[2], zBas, REFERENCE_Z_BAS, ECART_MIN_Z, gain,
+                         decalage)) {
+    Serial.println("Mesures trop proches : la carte était-elle bien retournée ?");
+    String l[] = {"Mesures", "trop proches"};
+    afficher(l, 2);
+  } else {
+    Serial.print("Axe z : gain=");
+    Serial.print(gain, 4);
+    Serial.print(" décalage=");
+    Serial.print(decalage, 4);
+    Serial.println(" g.");
+    String l[] = {"Axe z", "gain " + String(gain, 4), "dec. " + String(decalage, 4)};
+    afficher(l, 3);
+  }
+  delay(4000);
 }
 
 void loop() {
@@ -211,37 +251,14 @@ void loop() {
   }
 
   if (boutons.wasPressed(SteamiButton::B)) {
-    String attente[] = {"Ecran en bas", "Mesure...", "ne pas bouger"};
-    afficher(attente, 3);
-    delay(2000);  // le temps de retourner la carte
-    float m[3];
-    mesurer(m);
-    float zBas = m[2];
-    Serial.print("Écran en bas : z=");
-    Serial.print(zBas, 3);
-    Serial.print(" g (référence ");
-    Serial.print(REFERENCE_Z_BAS, 1);
-    Serial.println(" g).");
-    float gain, decalage;
     if (isnan(zHaut)) {
       Serial.println("Mesurer d'abord la carte écran en haut (A).");
       String l[] = {"Mesurer", "d'abord", "avec A"};
       afficher(l, 3);
-    } else if (!deuxPoints(zHaut, REFERENCE[2], zBas, REFERENCE_Z_BAS, ECART_MIN_Z, gain,
-                           decalage)) {
-      Serial.println("Mesures trop proches : la carte était-elle bien retournée ?");
-      String l[] = {"Mesures", "trop proches"};
-      afficher(l, 2);
+      delay(3000);
     } else {
-      Serial.print("Axe z : gain=");
-      Serial.print(gain, 4);
-      Serial.print(" décalage=");
-      Serial.print(decalage, 4);
-      Serial.println(" g.");
-      String l[] = {"Axe z", "gain " + String(gain, 4), "dec. " + String(decalage, 4)};
-      afficher(l, 3);
+      mesurerEcranEnBas();
     }
-    delay(4000);
   }
 
   if (ecartConnu) {
