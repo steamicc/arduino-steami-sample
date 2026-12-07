@@ -287,7 +287,7 @@ void setup() {
         String l[] = {"Mesure", "impossible"};
         afficher(l, 2);
       } else {
-        String l[] = {"Carte (C)", String(mesure, 1), "MENU : reference"};
+        String l[] = {"Carte (C)", nombre(mesure, 1), "MENU : reference"};
         afficher(l, 3);
       }
     }
@@ -302,7 +302,7 @@ void setup() {
       if (nbMesures < NB_MESURES) {
         String l[] = {"Patienter", "encore " + String(NB_MESURES - nbMesures) + " s"};
         afficher(l, 2);
-        delay(2000);
+        delay(PERIODE_MS);
       }
     }
     delay(50);

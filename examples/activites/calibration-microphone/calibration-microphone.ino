@@ -184,7 +184,6 @@ void setup() {
   Serial.println("Jouer le son de référence, puis appuyer sur MENU.");
 }
 
-
 void loop() {
   if (boutons.wasPressed(SteamiButton::MENU)) {
     String attente[] = {"Mesure 5 s", "garder le son"};

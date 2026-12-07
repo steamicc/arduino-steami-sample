@@ -247,7 +247,7 @@ void loop() {
       Serial.print("Mesure : ");
       Serial.print(m, 2);
       Serial.println(" °C");
-      String l[] = {"Carte (C)", String(m, 1), "MENU : reference"};
+      String l[] = {"Carte (C)", nombre(m, 1), "MENU : reference"};
       afficher(l, 3);
     } else {
       Serial.print("Mesure : ");
@@ -255,7 +255,7 @@ void loop() {
       Serial.print(" °C, corrigée : ");
       Serial.print(corriger(m), 2);
       Serial.println(" °C");
-      String l[] = {"Carte " + String(m, 1), "Corrige (C)", String(corriger(m), 1),
+      String l[] = {"Carte " + nombre(m, 1), "Corrige (C)", nombre(corriger(m), 1),
                     "MENU : point"};
       afficher(l, 4);
     }
