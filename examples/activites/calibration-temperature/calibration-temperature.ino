@@ -32,6 +32,7 @@
 #include <SteamiScreen.h>
 #include <SteamiWsenHids.h>
 #include <math.h>
+#include <string.h>
 
 const int NB_MESURES = 10;        // mesures de la moyenne glissante, une par seconde
 const uint32_t PERIODE_MS = 1000;
@@ -137,7 +138,7 @@ float saisirValeur(const char* titre, float depart, float pas, const char* unite
                    int decimales) {
   long nbPas = lroundf(depart / pas);
   while (true) {
-    String lignes[] = {titre, texteValeur(nbPas, pas, unite, decimales), "A -   B +   MENU ok"};
+    String lignes[] = {titre, texteValeur(nbPas, pas, unite, decimales), "A- B+ MENU ok"};
     afficher(lignes, 3);
     SteamiButton touche = boutons.waitForPress();
     if (touche == SteamiButton::A) {
@@ -186,15 +187,25 @@ void setup() {
 
   SteamiConfig* config = Steami.config();
   TemperatureCalibration enregistree;
-  if (config != nullptr && config->getTemperatureCalibration(nom, enregistree)) {
-    Serial.print("Calibration enregistrée pour le ");
-    Serial.print(nom);
-    Serial.print(" : gain=");
+  const char* cle = nom;
+  bool trouvee = config != nullptr && config->getTemperatureCalibration(nom, enregistree);
+  if (!trouvee && config != nullptr && strcmp(nom, STEAMI_CONFIG_SENSOR_WSEN_HIDS) == 0) {
+    // Ancienne clé, que la carte applique encore au WSEN-HIDS.
+    cle = STEAMI_CONFIG_SENSOR_HTS221;
+    trouvee = config->getTemperatureCalibration(cle, enregistree);
+  }
+  if (trouvee) {
+    Serial.print("Calibration enregistrée (");
+    Serial.print(cle);
+    Serial.print(") : gain=");
     Serial.print(enregistree.gain, 4);
     Serial.print(" décalage=");
     Serial.print(enregistree.offset, 2);
     Serial.println(" °C.");
     Serial.println("Ce programme ne l'applique pas : il mesure le capteur seul.");
+    String cal[] = {"Calibration", "enregistree", "non appliquee"};
+    afficher(cal, 3);
+    delay(2000);
   } else {
     Serial.print("Aucune calibration de température n'est enregistrée pour le ");
     Serial.print(nom);

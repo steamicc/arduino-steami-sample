@@ -29,7 +29,8 @@
 // saveConfig() de l'exemple calibrate_temperature de la bibliothèque STeaMi (relecture
 // d'une zone vide, zone qui n'est pas du JSON, nouvel essai après un échec d'écriture),
 // avec leurs messages en anglais. Sans zone de configuration, avec une zone illisible,
-// sur une révision inconnue ou quand le capteur ne répond pas, rien n'est écrit.
+// sur une révision inconnue, quand le capteur ne répond pas ou quand le décalage dépasse
+// 15 °C (plus sûrement une erreur de saisie ou de thermomètre), rien n'est écrit.
 // Moniteur série à 115200 bauds.
 
 #include <Arduino.h>
@@ -45,6 +46,7 @@
 const int NB_MESURES = 10;  // moyenne glissante, une mesure par seconde
 const uint32_t PERIODE_MS = 1000;
 const float PAS_C = 0.1f;
+const float DECALAGE_MAX_C = 15.0f;  // au-delà, une erreur de saisie ou de thermomètre
 
 SteamiScreen ecran;
 SteamiButtons boutons;
@@ -192,7 +194,7 @@ float saisirValeur(const char* titre, float depart, float pas, const char* unite
                    int decimales) {
   long nbPas = lroundf(depart / pas);
   while (true) {
-    String lignes[] = {titre, texteValeur(nbPas, pas, unite, decimales), "A -   B +   MENU ok"};
+    String lignes[] = {titre, texteValeur(nbPas, pas, unite, decimales), "A- B+ MENU ok"};
     afficher(lignes, 3);
     SteamiButton touche = boutons.waitForPress();
     if (touche == SteamiButton::A) {
@@ -300,6 +302,14 @@ void setup() {
 
   float reference = saisirValeur("Thermometre", roundf(mesure * 10) / 10, PAS_C, "C", 1);
   float decalage = reference - mesure;
+  if (fabsf(decalage) > DECALAGE_MAX_C) {
+    String l[] = {"Decalage", "trop grand", "rien ecrit"};
+    Serial.print("Décalage de ");
+    Serial.print(decalage, 2);
+    Serial.print(" °C, au-delà de ");
+    Serial.print(DECALAGE_MAX_C, 0);
+    arreter(" °C : rien n'a été écrit. Vérifier le thermomètre et la valeur saisie.", l, 3);
+  }
   String texte = (decalage >= 0 ? "+" : "") + String(decalage, 2);
   Serial.print("Référence ");
   Serial.print(reference, 1);

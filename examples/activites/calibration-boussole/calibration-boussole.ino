@@ -25,8 +25,8 @@
 // Le croquis lit le magnétomètre par son pilote, sans la calibration que la carte a
 // peut-être enregistrée (clé cm de la zone de configuration) : il dit au démarrage si
 // elle existe, et mesure quand même le capteur seul. Il ne modifie rien sur la carte.
-// Pour enregistrer une calibration, l'exemple de la bibliothèque STeaMi qui appelle
-// calibrate(12, true) le fait. Moniteur série à 115200 bauds.
+// Pour enregistrer une calibration, l'exemple CompassCalibration (steami_board) de la
+// bibliothèque STeaMi le fait, avec calibrate(12, true). Moniteur série à 115200 bauds.
 
 #include <SteamiBoard.h>
 #include <SteamiButtons.h>
@@ -123,7 +123,11 @@ bool enregistrer(float minimum[3], float maximum[3]) {
       minimum[axe] = min(minimum[axe], v[axe]);
       maximum[axe] = max(maximum[axe], v[axe]);
     }
-    uint32_t reste = (DUREE_MS - (millis() - debut)) / 1000 + 1;
+    // En entier signé : la dernière lecture peut finir après DUREE_MS.
+    int32_t reste = ((int32_t)DUREE_MS - (int32_t)(millis() - debut)) / 1000 + 1;
+    if (reste < 0) {
+      reste = 0;
+    }
     String l[] = {"Tourner", "la carte", String(reste) + " s"};
     afficher(l, 3);
     delay(50);
@@ -151,6 +155,9 @@ void setup() {
   if (config != nullptr && config->getMagnetometerCalibration(enregistree)) {
     Serial.println("Une calibration de la boussole est enregistrée sur la carte.");
     Serial.println("Ce programme ne l'applique pas : il mesure le capteur seul.");
+    String cal[] = {"Calibration", "enregistree", "non appliquee"};
+    afficher(cal, 3);
+    delay(2000);
   } else {
     Serial.println("Aucune calibration de la boussole n'est enregistrée sur la carte.");
   }
@@ -216,8 +223,8 @@ void loop() {
       }
       intensiteMin = min(intensiteMin, intensite);
       intensiteMax = max(intensiteMax, intensite);
-      String l[] = {"Brut " + String(lroundf(cap(champ.x, champ.y))),
-                    "Corrige " + String(lroundf(cap(x, y))), String(intensite, 1) + " uT",
+      String l[] = {"Brut " + String(lroundf(cap(champ.x, champ.y)) % 360),
+                    "Corrige " + String(lroundf(cap(x, y)) % 360), String(intensite, 1) + " uT",
                     String(lroundf(intensiteMin)) + " a " + String(lroundf(intensiteMax))};
       afficher(l, 4);
     }

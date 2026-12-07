@@ -99,7 +99,7 @@ float saisirValeur(const char* titre, float depart, float pas, const char* unite
                    int decimales) {
   long nbPas = lroundf(depart / pas);
   while (true) {
-    String lignes[] = {titre, texteValeur(nbPas, pas, unite, decimales), "A -   B +   MENU ok"};
+    String lignes[] = {titre, texteValeur(nbPas, pas, unite, decimales), "A- B+ MENU ok"};
     afficher(lignes, 3);
     SteamiButton touche = boutons.waitForPress();
     if (touche == SteamiButton::A) {
@@ -162,6 +162,9 @@ void setup() {
     Serial.print(decalageEnregistre, 1);
     Serial.println(" dB.");
     Serial.println("Ce programme la retire : il mesure le microphone seul.");
+    String cal[] = {"Calibration", "enregistree", "non appliquee"};
+    afficher(cal, 3);
+    delay(2000);
   } else {
     Serial.println("Aucune calibration du microphone n'est enregistrée sur la carte.");
   }
