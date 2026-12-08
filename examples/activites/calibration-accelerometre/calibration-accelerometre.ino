@@ -84,6 +84,16 @@ void afficher(const String lignes[], int n) {
   ecran.show();
 }
 
+// Texte de v avec `decimales` décimales, précédé de son signe si `avecSigne`. Une valeur
+// qui s'arrondit à zéro s'écrit « 0.000 » ou « +0.000 », jamais « -0.000 ».
+String nombre(float v, int decimales, bool avecSigne = false) {
+  String texte = String(v, decimales);
+  if (texte.startsWith("-") && texte.toFloat() == 0) {
+    texte.remove(0, 1);
+  }
+  return (avecSigne && !isnan(v) && !texte.startsWith("-") ? "+" : "") + texte;
+}
+
 // --- Calculs (module calibration.py du programme MicroPython) ---------------
 
 // Moyenne des valeurs qui ne sont pas NAN ; NAN s'il n'y en a aucune.
@@ -217,7 +227,7 @@ void mesurerEcranEnBas() {
     Serial.print(" décalage=");
     Serial.print(decalage, 4);
     Serial.println(" g.");
-    String l[] = {"Axe z", "gain " + String(gain, 4), "dec. " + String(decalage, 4)};
+    String l[] = {"Axe z", "gain " + String(gain, 4), "dec. " + nombre(decalage, 4)};
     afficher(l, 3);
   }
   delay(4000);
@@ -244,8 +254,8 @@ void loop() {
     imprimer("Mesure (g)   ", m);
     imprimer("Référence (g)", REFERENCE);
     imprimer("Écart (g)    ", ecart);
-    String l[] = {"Ecart (g)", "x " + String(ecart[0], 3), "y " + String(ecart[1], 3),
-                  "z " + String(ecart[2], 3)};
+    String l[] = {"Ecart (g)", "x " + nombre(ecart[0], 3), "y " + nombre(ecart[1], 3),
+                  "z " + nombre(ecart[2], 3)};
     afficher(l, 4);
     delay(3000);
   }
@@ -265,8 +275,8 @@ void loop() {
     SteamiISM330DL::Vector3 v = lire();
     float c[3] = {v.x - ecart[0], v.y - ecart[1], v.z - ecart[2]};
     if (!isnan(c[0]) && !isnan(c[1]) && !isnan(c[2])) {
-      String l[] = {"Corrige (g)", "x " + String(c[0], 3), "y " + String(c[1], 3),
-                    "z " + String(c[2], 3), "A : refaire"};
+      String l[] = {"Corrige (g)", "x " + nombre(c[0], 3), "y " + nombre(c[1], 3),
+                    "z " + nombre(c[2], 3), "A : refaire"};
       afficher(l, 5);
     }
   }

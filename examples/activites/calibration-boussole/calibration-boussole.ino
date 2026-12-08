@@ -89,6 +89,16 @@ void afficher(const String lignes[], int n) {
   ecran.show();
 }
 
+// Texte de v avec `decimales` décimales, précédé de son signe si `avecSigne`. Une valeur
+// qui s'arrondit à zéro s'écrit « 0.000 » ou « +0.000 », jamais « -0.000 ».
+String nombre(float v, int decimales, bool avecSigne = false) {
+  String texte = String(v, decimales);
+  if (texte.startsWith("-") && texte.toFloat() == 0) {
+    texte.remove(0, 1);
+  }
+  return (avecSigne && !isnan(v) && !texte.startsWith("-") ? "+" : "") + texte;
+}
+
 // Milieu de [minimum, maximum] dans milieu ; faux si l'étendue est inférieure à etendueMin.
 bool centre(float minimum, float maximum, float etendueMin, float& milieu) {
   if (maximum - minimum < etendueMin) {
@@ -206,7 +216,7 @@ void loop() {
     Serial.print(" y=");
     Serial.print(cy, 1);
     Serial.println(" µT");
-    String l[] = {"Centre (uT)", "x " + String(cx, 1), "y " + String(cy, 1)};
+    String l[] = {"Centre (uT)", "x " + nombre(cx, 1), "y " + nombre(cy, 1)};
     afficher(l, 3);
     delay(3000);
   }

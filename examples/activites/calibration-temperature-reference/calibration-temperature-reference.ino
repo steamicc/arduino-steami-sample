@@ -165,6 +165,16 @@ void afficher(const String lignes[], int n) {
   ecran.show();
 }
 
+// Texte de v avec `decimales` décimales, précédé de son signe si `avecSigne`. Une valeur
+// qui s'arrondit à zéro s'écrit « 0.000 » ou « +0.000 », jamais « -0.000 ».
+String nombre(float v, int decimales, bool avecSigne = false) {
+  String texte = String(v, decimales);
+  if (texte.startsWith("-") && texte.toFloat() == 0) {
+    texte.remove(0, 1);
+  }
+  return (avecSigne && !isnan(v) && !texte.startsWith("-") ? "+" : "") + texte;
+}
+
 // --- Calculs (module calibration.py du programme MicroPython) ---------------
 
 // Moyenne des valeurs qui ne sont pas NAN ; NAN s'il n'y en a aucune.
@@ -277,7 +287,7 @@ void setup() {
         String l[] = {"Mesure", "impossible"};
         afficher(l, 2);
       } else {
-        String l[] = {"Carte (C)", String(mesure, 1), "MENU : reference"};
+        String l[] = {"Carte (C)", nombre(mesure, 1), "MENU : reference"};
         afficher(l, 3);
       }
     }
@@ -289,6 +299,11 @@ void setup() {
       Serial.print("Pas encore ");
       Serial.print(NB_MESURES);
       Serial.println(" mesures valides : attendre, puis MENU.");
+      if (nbMesures < NB_MESURES) {
+        String l[] = {"Patienter", "encore " + String(NB_MESURES - nbMesures) + " s"};
+        afficher(l, 2);
+        delay(PERIODE_MS);
+      }
     }
     delay(50);
   }
@@ -313,7 +328,7 @@ void setup() {
     Serial.print(DECALAGE_MAX_C, 0);
     arreter(" °C : rien n'a été écrit. Vérifier le thermomètre et la valeur saisie.", l, 3);
   }
-  String texte = (decalage >= 0 ? "+" : "") + String(decalage, 2);
+  String texte = nombre(decalage, 2, true);
   Serial.print("Référence ");
   Serial.print(reference, 1);
   Serial.print(" °C : décalage à enregistrer = ");
@@ -349,7 +364,7 @@ void setup() {
     String l[] = {"Relecture", "impossible"};
     arreter("The config zone could not be read back.", l, 2);
   }
-  String relu = (relue.offset >= 0 ? "+" : "") + String(relue.offset, 2);
+  String relu = nombre(relue.offset, 2, true);
   Serial.print("Enregistré et relu : ");
   Serial.print(nom);
   Serial.print(" gain=");
