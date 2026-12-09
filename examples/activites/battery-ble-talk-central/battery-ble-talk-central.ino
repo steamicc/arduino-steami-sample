@@ -107,7 +107,7 @@ unsigned long debutScan = 0;
 unsigned long finScan = 0;
 
 void lancerScan() {
-  Serial.println("--- Scanning ---");
+  Serial.println("--- Scan en cours ---");
   if (!mesureCourante.active) {
     demarrerMesure(mesureCourante, "Scan", DUREE_SCAN_MS);
   }
@@ -127,7 +127,7 @@ void ecouter() {
       connu = connu || trouves[i].address() == appareil.address();
     }
     if (nom.startsWith("STeaMi") && !connu && nTrouves < MAX_APPAREILS) {
-      Serial.print("Found: ");
+      Serial.print("Trouvé : ");
       Serial.println(nom);
       trouves[nTrouves] = appareil;
       strncpy(nomsTrouves[nTrouves], nom.c_str(), 20);
@@ -172,14 +172,14 @@ void connecter() {
   }
   peripherique = appareils[choix];
   strcpy(nomPeripherique, nomsAppareils[choix]);
-  Serial.print("Connecting to ");
+  Serial.print("Connexion à ");
   Serial.print(nomPeripherique);
   Serial.print(" @ ");
   Serial.println(peripherique.address());
 
   demarrerMesure(mesureConnexion, "Connexion", 5000);
   if (!peripherique.connect()) {  // 5 s au plus
-    Serial.println("Connection timeout");
+    Serial.println("Délai de connexion écoulé");
     revenirAuScan();
     return;
   }
@@ -191,7 +191,7 @@ void connecter() {
     nomCar = service.characteristic(UUID_NOM);
   }
   if (!distanceCar || !nomCar || !nomCar.writeValue(nomCarte)) {
-    Serial.println("Service discovery failed");
+    Serial.println("Échec de la découverte du service");
     peripherique.disconnect();
     revenirAuScan();
     return;
@@ -203,7 +203,7 @@ void connecter() {
 }
 
 void deconnecte() {
-  Serial.println("Disconnected");
+  Serial.println("Déconnecté");
   revenirAuScan();
 }
 
@@ -213,7 +213,7 @@ void lireDistance() {
     demarrerMesure(mesureCourante, "Connecte", 1000);
   }
   if (!distanceCar.read() || distanceCar.valueLength() < 2) {
-    Serial.println("Read error");
+    Serial.println("Erreur de lecture");
     peripherique.disconnect();
     deconnecte();
     return;
@@ -235,11 +235,11 @@ void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image prend beaucoup de mémoire
   if (!batterie.begin()) {
-    Serial.print("No battery gauge: ");
+    Serial.print("Pas de jauge : ");
     Serial.println(batterie.error());
     ecran.clear();
-    ecran.title("BATTERY");
-    ecran.subtitle("No battery gauge", batterie.error());
+    ecran.title("BATTERIE");
+    ecran.subtitle("Pas de jauge", batterie.error());
     ecran.show();
     while (true) {
       delay(1000);
@@ -253,7 +253,7 @@ void setup() {
   String suffixe = adresse.substring(12, 14) + adresse.substring(15, 17);
   suffixe.toUpperCase();
   snprintf(nomCarte, sizeof nomCarte, "Client-%s", suffixe.c_str());
-  Serial.print("Central device name: ");
+  Serial.print("Nom du central : ");
   Serial.println(nomCarte);
 }
 
@@ -269,7 +269,7 @@ void loop() {
 
   if (connecte) {
     if (menu) {
-      Serial.println("Disconnecting...");
+      Serial.println("Déconnexion...");
       peripherique.disconnect();
       deconnecte();
     } else if (!peripherique.connected()) {
@@ -299,7 +299,7 @@ void loop() {
   }
   if (menu) {
     if (nAppareils == 0) {
-      Serial.println("No devices found.");
+      Serial.println("Aucun appareil trouvé.");
     } else {
       connecter();
       return;
@@ -312,7 +312,7 @@ void loop() {
     ecran.clear();
     ecran.title(nomCarte);
     if (nAppareils == 0) {
-      ecran.text("No device", SteamiAt::CENTER);
+      ecran.text("Aucun appareil", SteamiAt::CENTER);
     } else {
       choix = ecran.menu(menuNoms, nAppareils, choix);
     }

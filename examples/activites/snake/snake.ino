@@ -94,8 +94,8 @@ void waitForMenu() {
 // Ecran de menu
 void menuScreen() {
   ecran.clear();
-  ecran.text("SNAKE CIRCLE", SteamiAt::CENTER, STEAMI_WHITE);
-  ecran.subtitle("Menu to start", "A/B to move", STEAMI_LIGHT);
+  ecran.text("SERPENT ROND", SteamiAt::CENTER, STEAMI_WHITE);
+  ecran.subtitle("MENU : jouer", "A/B : tourner", STEAMI_LIGHT);
   ecran.show();
   waitForMenu();
 }
@@ -145,7 +145,7 @@ int gameScreen() {
     // pas, sa queue libère sa case à ce tour : elle ne compte pas.
     int corps = mange ? longueur : longueur - 1;
     if (!inCircle(teteX, teteY) || dansSerpent(teteX, teteY, corps)) {
-      return score;                     // game over
+      return score;                     // partie perdue
     }
 
     // Ajout de la nouvelle tête ; sans pomme, la queue s'en va
@@ -183,11 +183,11 @@ int gameScreen() {
 void gameOverScreen(int score) {
   char texte[20];
   ecran.clear();
-  ecran.text("GAME OVER", SteamiAt::N, STEAMI_WHITE);
-  snprintf(texte, sizeof(texte), "Score: %d", score);
+  ecran.text("PERDU !", SteamiAt::N, STEAMI_WHITE);
+  snprintf(texte, sizeof(texte), "Score : %d", score);
   ecran.text(texte, SteamiAt::CENTER, STEAMI_WHITE);
   // 15 caractères ne tiennent pas sur une ligne de l'écran rond de 240 px
-  ecran.subtitle("Menu to", "restart", STEAMI_LIGHT);
+  ecran.subtitle("MENU pour", "rejouer", STEAMI_LIGHT);
   ecran.show();
   waitForMenu();
 }

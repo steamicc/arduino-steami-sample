@@ -98,11 +98,11 @@ void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image prend beaucoup de mémoire
   if (!batterie.begin()) {
-    Serial.print("No battery gauge: ");
+    Serial.print("Pas de jauge : ");
     Serial.println(batterie.error());
     ecran.clear();
-    ecran.title("BATTERY");
-    ecran.subtitle("No battery gauge", batterie.error());
+    ecran.title("BATTERIE");
+    ecran.subtitle("Pas de jauge", batterie.error());
     ecran.show();
     while (true) {
       delay(1000);
@@ -137,7 +137,7 @@ void loop() {
       "R+V : " + String(rv, 1) + " mA",
       "R+B : " + String(rb, 1) + " mA",
       "V+B : " + String(vb, 1) + " mA",
-      "All : " + String(toutes, 1) + " mA",
+      "RVB : " + String(toutes, 1) + " mA",
   };
   afficherLignes(lignes, 8);
   ecran.show();

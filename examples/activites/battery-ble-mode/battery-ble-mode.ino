@@ -149,11 +149,11 @@ void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image prend beaucoup de mémoire
   if (!batterie.begin()) {
-    Serial.print("No battery gauge: ");
+    Serial.print("Pas de jauge : ");
     Serial.println(batterie.error());
     ecran.clear();
-    ecran.title("BATTERY");
-    ecran.subtitle("No battery gauge", batterie.error());
+    ecran.title("BATTERIE");
+    ecran.subtitle("Pas de jauge", batterie.error());
     ecran.show();
     while (true) {
       delay(1000);
@@ -173,12 +173,12 @@ void loop() {
   Serial.println(" mA");
 
   // Test 2 : annonce rapide
-  Serial.println(">> Advertising rapide (100ms interval)");
+  Serial.println(">> Annonce rapide (intervalle 100 ms)");
   float rapide = mesurerAnnonce("STM32WB55_FAST", 160);  // 160 x 0,625 ms = 100 ms
   afficherEcart("[ADV RAPIDE] Consommation : ", rapide, temoin);
 
   // Test 3 : annonce lente
-  Serial.println(">> Advertising lent (1s interval)");
+  Serial.println(">> Annonce lente (intervalle 1 s)");
   float lente = mesurerAnnonce("STM32WB55_SLOW", 1600);  // 1600 x 0,625 ms = 1 s
   afficherEcart("[ADV LENT] Consommation : ", lente, temoin);
 

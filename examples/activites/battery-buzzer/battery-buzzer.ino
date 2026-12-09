@@ -120,11 +120,11 @@ void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image prend beaucoup de mémoire
   if (!batterie.begin()) {
-    Serial.print("No battery gauge: ");
+    Serial.print("Pas de jauge : ");
     Serial.println(batterie.error());
     ecran.clear();
-    ecran.title("BATTERY");
-    ecran.subtitle("No battery gauge", batterie.error());
+    ecran.title("BATTERIE");
+    ecran.subtitle("Pas de jauge", batterie.error());
     ecran.show();
     while (true) {
       delay(1000);
@@ -142,7 +142,7 @@ void setup() {
   for (unsigned int f : FREQUENCES) {
     for (unsigned long d : DUREES) {
       float courant = mesurerMoyenne(f, d);
-      Serial.print("Freq: ");
+      Serial.print("Fréq : ");
       Serial.print(f);
       Serial.print(" Hz | Duree: ");
       Serial.print(d);
@@ -154,7 +154,7 @@ void setup() {
 
       ecran.clear();
       String lignes[] = {
-          "Freq : " + String(f) + "Hz",
+          "Fréq : " + String(f) + "Hz",
           "Duree: " + String(d) + "ms",
           "Conso: " + String(courant, 1) + "mA",
           "Diff : " + String(courant - temoin, 1) + "mA",

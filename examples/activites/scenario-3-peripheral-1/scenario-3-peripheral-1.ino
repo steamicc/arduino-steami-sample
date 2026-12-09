@@ -11,7 +11,7 @@
 // Ce périphérique mesure la distance et l'annonce 500 ms pour le suivant de
 // la chaîne, puis écoute les relais 1 s. Il allume sa LED quand la distance
 // reçue du précédent est sous 300 mm, et l'éteint sinon. L'écran montre
-// « Peripheral node » et son nom ; le moniteur série (115200 bauds) suit les
+// « Périphérique » et son nom ; le moniteur série (115200 bauds) suit les
 // envois et les réceptions. Le format des messages est dans mesh.h.
 //
 // La trame est octet pour octet celle du programme MicroPython : les cartes
@@ -95,15 +95,15 @@ void listen() {
       if (meshDecode(adv, n, m) && m.dst == self && isNew(lastSeq, m.src, m.seq)) {
         digitalWrite(LED, (m.value >= 0 && m.value < THRESHOLD_MM) ? HIGH : LOW);  // -1 : « loin »
         Serial.print(DEVICE_NAME);
-        Serial.print(" received ");
+        Serial.print(" a reçu ");
         Serial.print(m.value);
-        Serial.print(" mm from ");
+        Serial.print(" mm de ");
         Serial.print(NODES[m.src]);
         Serial.print(" via ");
         Serial.print(name);
         Serial.print(" (");
         Serial.print(m.hop);
-        Serial.println(" hops)");
+        Serial.println(" sauts)");
       }
     }
     d = BLE.available();
@@ -116,11 +116,11 @@ void bleTask() {
     if (now - phaseStart < ADV_MS) return;
     BLE.stopAdvertise();             // fin normale d'une annonce sans connexion
     Serial.print(DEVICE_NAME);
-    Serial.print(" sent ");
+    Serial.print(" a envoyé ");
     Serial.print(sent.value);
-    Serial.print(" mm to ");
+    Serial.print(" mm à ");
     Serial.print(NODES[dst]);
-    Serial.print(" (seq ");
+    Serial.print(" (séq. ");
     Serial.print(seq);
     Serial.println(")");
     BLE.scan(true);                  // scan actif, avec les doublons
@@ -137,7 +137,7 @@ void bleTask() {
 void draw() {
   screen.clear();
   // Deux lignes centrées, espacées d'une hauteur de texte plus une marge
-  const char label[] = "Peripheral node";
+  const char label[] = "Périphérique";
   int step = screen.textHeight() + screen.width() * 2 / 128;
   int y = (screen.height() - step - screen.textHeight()) / 2;
   screen.text(label, (screen.width() - screen.textWidth(label)) / 2, y);
@@ -155,13 +155,13 @@ void setup() {
   self = nodeIndex(DEVICE_NAME);
   dst = nextPeripheral(self);
   if (!BLE.begin()) {
-    Serial.println("BLE init failed: check the radio stack of the board");
+    Serial.println("Échec de l'initialisation BLE : vérifier la pile radio de la carte");
   }
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(ADV_INTERVAL);
-  Serial.print("Peripheral ");
+  Serial.print("Périphérique ");
   Serial.print(DEVICE_NAME);
-  Serial.print(" active, sends to ");
+  Serial.print(" actif, envoie à ");
   Serial.println(NODES[dst]);
   // Départ au hasard : après un redémarrage, les relais ignoreraient une
   // reprise à 0 jusqu'à ce qu'elle rattrape le dernier numéro qu'ils ont vu.

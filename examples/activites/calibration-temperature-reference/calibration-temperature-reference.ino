@@ -234,7 +234,7 @@ void setup() {
 
   if (!Steami.begin()) {
     String l[] = {"Revision", "inconnue"};
-    arreter("Unknown board release: call Steami.begin(SteamiRelease::V1C) (or V1B, V1A).", l,
+    arreter("Révision de carte inconnue : appeler Steami.begin(SteamiRelease::V1C) (ou V1B, V1A).", l,
             2);
   }
 
@@ -249,9 +249,9 @@ void setup() {
   }
   if (bme == nullptr && hids == nullptr) {
     String l[] = {"Pas de capteur"};
-    Serial.print("The reference sensor ");
+    Serial.print("Le capteur de référence ");
     Serial.print(nom);
-    arreter(" does not answer.", l, 1);
+    arreter(" ne répond pas.", l, 1);
   }
 
   SteamiConfig* config = openConfig();
@@ -362,7 +362,7 @@ void setup() {
   TemperatureCalibration relue;
   if (!config->load() || !config->getTemperatureCalibration(nom, relue)) {
     String l[] = {"Relecture", "impossible"};
-    arreter("The config zone could not be read back.", l, 2);
+    arreter("La zone de configuration ne se relit pas.", l, 2);
   }
   String relu = nombre(relue.offset, 2, true);
   Serial.print("Enregistré et relu : ");

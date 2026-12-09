@@ -57,7 +57,7 @@ static const Note UNDERSEA_SONG[] = {
     {330, 300}, {392, 300}, {440, 300}, {494, 300},
     {523, 500}, {494, 250}, {440, 250}, {392, 500}};
 
-static const char* const SOUNDS[] = {"HAPPY", "SAD", "EPIC", "PIRATES", "UNDERSEA", "EXIT"};
+static const char* const SOUNDS[] = {"JOYEUX", "TRISTE", "ÉPIQUE", "PIRATES", "OCÉAN", "QUITTER"};
 static const int SOUND_COUNT = sizeof SOUNDS / sizeof SOUNDS[0];
 
 // Anneau de 2 px (en unités de 128 px) qui part de 3 h et tourne dans le sens
@@ -116,7 +116,7 @@ static void playSound(int soundIndex) {
 
 void buzzerMenu() {
   Serial.println("--- BUZZER ---");
-  Serial.println("A/B : naviguate | Menu : select");
+  Serial.println("A/B : naviguer | MENU : choisir");
 
   int soundsIndex = 0;
   displayMenu("BUZZER", SOUNDS, SOUND_COUNT, soundsIndex);
@@ -130,7 +130,7 @@ void buzzerMenu() {
     } else if (btn == SteamiButton::B) {
       soundsIndex++;
     } else if (btn == SteamiButton::MENU) {
-      if (soundsIndex == SOUND_COUNT - 1) break;  // EXIT
+      if (soundsIndex == SOUND_COUNT - 1) break;  // QUITTER
       playSound(soundsIndex);
     }
     soundsIndex = wrapIndex(soundsIndex, SOUND_COUNT);

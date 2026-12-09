@@ -1,18 +1,18 @@
-// Sous-menu SCREEN : quatre démos graphiques, TEXT (les caractères ASCII en
-// couleurs), GRAY (bandes de gris), ANIM (cube 3D qui tourne) et STEAMI (un
+// Sous-menu ÉCRAN : quatre démos graphiques, TEXTE (les caractères ASCII en
+// couleurs), GRIS (bandes de gris), ANIM (cube 3D qui tourne) et STEAMI (un
 // visage qui cligne de l'œil) ; MENU quitte une démo (screen.py).
 //
 // Corrections : l'original attendait MENU en boucle active sans anti-rebond,
 // ne voyait MENU qu'une fois par seconde dans STEAMI, et pouvait quitter une
 // démo aussitôt entrée si MENU restait appuyé. Ici, chaque démo surveille
 // SteamiButtons::wasPressed(MENU), qui ne compte qu'un nouvel appui.
-// Dans la police Arduino, le caractère 127 de TEXT est le signe degré « ° ».
+// Dans la police Arduino, le caractère 127 de TEXTE est le signe degré « ° ».
 
 #include "demo.h"
 
 #include <math.h>
 
-static const char* const SCREENS[] = {"TEXT", "GRAY", "ANIM", "STEAMI", "EXIT"};
+static const char* const SCREENS[] = {"TEXTE", "GRIS", "ANIM", "STEAMI", "QUITTER"};
 static const int SCREEN_COUNT = sizeof SCREENS / sizeof SCREENS[0];
 
 static bool menuPressed() {
@@ -178,10 +178,10 @@ static void showScreens(int index) {
 }
 
 void screenMenu() {
-  Serial.println("--- SCREEN ---");
+  Serial.println("--- ÉCRAN ---");
   int screenIndex = 0;
   for (;;) {
-    displayMenu("SCREEN", SCREENS, SCREEN_COUNT, screenIndex);
+    displayMenu("ÉCRAN", SCREENS, SCREEN_COUNT, screenIndex);
     SteamiButton btn = waitForButton();
     if (btn == SteamiButton::A) {
       Serial.println("A");
@@ -190,7 +190,7 @@ void screenMenu() {
       Serial.println("B");
       screenIndex++;
     } else if (btn == SteamiButton::MENU) {
-      if (screenIndex == SCREEN_COUNT - 1) break;  // EXIT
+      if (screenIndex == SCREEN_COUNT - 1) break;  // QUITTER
       showScreens(screenIndex);
     }
     screenIndex = wrapIndex(screenIndex, SCREEN_COUNT);

@@ -64,7 +64,7 @@ void copier(char* destination, size_t taille, const char* source) {
 // =============================================================================
 
 void lancerRecherche() {
-  Serial.println("--- Scanning ---");
+  Serial.println("--- Scan en cours ---");
   nbTrouves = 0;
   BLE.scan(true);
   recherche = true;
@@ -85,7 +85,7 @@ void rechercher() {
         if (trouves[i] == d) deja = true;
       }
       if (!deja && nbTrouves < MAX_APPAREILS) {
-        Serial.print("Found: ");
+        Serial.print("Trouvé : ");
         Serial.println(n);
         trouves[nbTrouves] = d;
         copier(nomsTrouves[nbTrouves], sizeof nomsTrouves[0], n.c_str());
@@ -112,7 +112,7 @@ void dessinerListe() {
   ecran.clear();
   ecran.text(nom, SteamiAt::N);
   if (nbAppareils == 0) {
-    ecran.text("No device", SteamiAt::CENTER);
+    ecran.text("Aucun appareil", SteamiAt::CENTER);
   } else {
     const char* noms[MAX_APPAREILS];
     for (int i = 0; i < nbAppareils; i++) {
@@ -130,28 +130,28 @@ void dessinerListe() {
 
 // Se connecte, écrit le nom de la carte ; faux en cas d'échec.
 bool connecter(BLEDevice& appareil, const char* nomAppareil) {
-  Serial.print("Connecting to ");
+  Serial.print("Connexion à ");
   Serial.print(nomAppareil);
   Serial.print(" @ ");
   Serial.println(appareil.address());
   if (!appareil.connect()) {              // 5 s au plus
-    Serial.println("Connection timeout");
+    Serial.println("Délai de connexion écoulé");
     return false;
   }
   if (!appareil.discoverService(UUID_SERVICE)) {
-    Serial.println("Service discovery failed: service not found");
+    Serial.println("Échec de la découverte du service : service introuvable");
     appareil.disconnect();
     return false;
   }
   BLECharacteristic distance = appareil.characteristic(UUID_DISTANCE);
   BLECharacteristic caracNom = appareil.characteristic(UUID_NOM);
   if (!distance || !caracNom) {
-    Serial.println("Service discovery failed: characteristic not found");
+    Serial.println("Échec de la découverte du service : caractéristique introuvable");
     appareil.disconnect();
     return false;
   }
   if (!caracNom.writeValue(nom)) {        // écrit notre nom dans la caractéristique
-    Serial.println("Service discovery failed: write refused");
+    Serial.println("Échec de la découverte du service : écriture refusée");
     appareil.disconnect();
     return false;
   }
@@ -171,7 +171,7 @@ bool suivre() {
   // Cherchée à chaque lecture : une BLECharacteristic ne se recopie pas sans risque (operator=).
   BLECharacteristic caracDistance = connecte.characteristic(UUID_DISTANCE);
   if (!caracDistance || !caracDistance.read() || caracDistance.valueLength() < 2) {
-    Serial.println("Read error");
+    Serial.println("Erreur de lecture");
     return false;
   }
   const uint8_t* v = caracDistance.value();
@@ -191,7 +191,7 @@ bool suivre() {
 void finConnexion() {
   if (connecte.connected()) connecte.disconnect();
   connecte = BLEDevice();
-  Serial.println("Disconnected");
+  Serial.println("Déconnecté");
 }
 
 // =============================================================================
@@ -203,10 +203,10 @@ void setup() {
   ecran.begin();                          // en premier : l'image de l'écran demande beaucoup de RAM
   boutons.begin();
   if (!BLE.begin()) {
-    Serial.println("BLE unavailable: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   nomDepuisMac("Client", nom, sizeof nom);
-  Serial.print("Central device name: ");
+  Serial.print("Nom du central : ");
   Serial.println(nom);
 }
 
@@ -215,7 +215,7 @@ void loop() {
 
   if (connecte) {
     if (boutons.wasPressed(SteamiButton::MENU)) {
-      Serial.println("Disconnecting...");
+      Serial.println("Déconnexion...");
       finConnexion();
     } else if (!suivre()) {
       finConnexion();
@@ -235,7 +235,7 @@ void loop() {
 
   if (boutons.wasPressed(SteamiButton::MENU)) {
     if (nbAppareils == 0) {
-      Serial.println("No devices found.");
+      Serial.println("Aucun appareil trouvé.");
     } else {
       if (recherche) {
         BLE.stopScan();

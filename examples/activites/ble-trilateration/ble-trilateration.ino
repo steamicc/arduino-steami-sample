@@ -1,7 +1,7 @@
 // Positionnement en intérieur par trilatération BLE : 3 cartes balises fixes
 // et une carte mobile, toutes avec le même croquis. UP/DOWN parcourt le menu,
 // RIGHT valide.
-//   - BEACON : choisir Beacon_M1, M2 ou M3, puis la carte l'annonce ; LEFT revient au menu.
+//   - BALISE : choisir Beacon_M1, M2 ou M3, puis la carte l'annonce ; LEFT revient au menu.
 //   - MOBILE : la carte écoute les 3 balises, moyenne leur RSSI (8 mesures), le
 //     convertit en distance, calcule sa position et la dessine sur un plan
 //     (balises en carrés, position en point, distances en bas) ; LEFT revient au menu.
@@ -112,7 +112,7 @@ int choisir(const char* titre, const char* const* elements, int n) {
     ecran.clear();
     ecran.title(titre);
     ecran.menu(elements, n, choix);
-    ecran.subtitle("UP/DOWN: nav", "RIGHT: OK");
+    ecran.subtitle("HAUT/BAS : choix", "DROITE : OK");
     ecran.show();
 
     delay(150);
@@ -215,7 +215,7 @@ void balise(const char* nom) {
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(INTERVALLE_ANNONCE);
   BLE.advertise();
-  Serial.print("Beacon mode: advertising as ");
+  Serial.print("Mode balise : annonce sous le nom ");
   Serial.println(nom);
 
   uint32_t dernierEcran = 0;
@@ -226,8 +226,8 @@ void balise(const char* nom) {
       premier = false;
       dernierEcran = millis();
       ecran.clear();
-      ecran.title("BEACON");
-      ecran.subtitle(nom, "Broadcasting", "LEFT: menu");
+      ecran.title("BALISE");
+      ecran.subtitle(nom, "En émission", "GAUCHE : menu");
       ecran.show();
     }
     if (appuye(SteamiButton::LEFT)) {
@@ -316,7 +316,7 @@ void dessinerPlan(const bool connue[NB_BALISES], const double distance[NB_BALISE
     }
     ecran.subtitle(parts[0], parts[1], parts[2]);
   } else {
-    ecran.subtitle("Scanning...", "LEFT: menu");
+    ecran.subtitle("Recherche...", "GAUCHE : menu");
   }
   ecran.show();
 }
@@ -367,7 +367,7 @@ void setup() {
   ecran.begin();                          // en premier : l'image de l'écran demande beaucoup de RAM
   boutons.begin();
   if (!BLE.begin()) {
-    Serial.println("BLE unavailable: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   mapX = u(28);
   mapY = u(14);
@@ -383,20 +383,20 @@ void loop() {
   positionAffichee = false;
   positionFiltree = false;
 
-  const char* const MODES[] = {"MOBILE", "BEACON"};
-  if (choisir("SELECT MODE", MODES, 2) == 1) {
-    const char* nom = NOMS_BALISES[choisir("PICK BEACON", NOMS_BALISES, NB_BALISES)];
+  const char* const MODES[] = {"MOBILE", "BALISE"};
+  if (choisir("CHOIX MODE", MODES, 2) == 1) {
+    const char* nom = NOMS_BALISES[choisir("CHOIX BALISE", NOMS_BALISES, NB_BALISES)];
     ecran.clear();
-    ecran.title("BEACON");
-    ecran.subtitle(nom, "Starting...");
+    ecran.title("BALISE");
+    ecran.subtitle(nom, "Démarrage...");
     ecran.show();
     delay(500);
 
     balise(nom);
   } else {
     ecran.clear();
-    ecran.title("TRILATERATION");
-    ecran.subtitle("Scanning...", "LEFT: menu");
+    ecran.title("TRILATÉRATION");
+    ecran.subtitle("Recherche...", "GAUCHE : menu");
     ecran.show();
     delay(500);
 
@@ -404,8 +404,8 @@ void loop() {
   }
 
   ecran.clear();                          // retour au menu après LEFT
-  ecran.title("STOPPED");
-  ecran.subtitle("Back to menu");
+  ecran.title("ARRÊTÉ");
+  ecran.subtitle("Retour au menu");
   ecran.show();
   delay(1000);
 }

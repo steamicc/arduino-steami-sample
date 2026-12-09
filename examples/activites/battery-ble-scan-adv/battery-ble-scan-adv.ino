@@ -110,9 +110,9 @@ void ecouter() {
       uint8_t d[2];
       appareil.manufacturerData(d, 2);
       int16_t valeur = (int16_t)(d[0] | (d[1] << 8));
-      Serial.print("Received from ");
+      Serial.print("Reçu de ");
       Serial.print(nom);
-      Serial.print(": ");
+      Serial.print(" : ");
       Serial.println(valeur);
     }
     appareil = BLE.available();
@@ -158,11 +158,11 @@ void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image prend beaucoup de mémoire
   if (!batterie.begin()) {
-    Serial.print("No battery gauge: ");
+    Serial.print("Pas de jauge : ");
     Serial.println(batterie.error());
     ecran.clear();
-    ecran.title("BATTERY");
-    ecran.subtitle("No battery gauge", batterie.error());
+    ecran.title("BATTERIE");
+    ecran.subtitle("Pas de jauge", batterie.error());
     ecran.show();
     while (true) {
       delay(1000);
@@ -175,12 +175,12 @@ void setup() {
   String suffixe = adresse.substring(12, 14) + adresse.substring(15, 17);
   suffixe.toUpperCase();
   snprintf(nomCarte, sizeof nomCarte, "STeaMi-%s", suffixe.c_str());
-  Serial.print("Device name: ");
+  Serial.print("Nom de la carte : ");
   Serial.println(nomCarte);
 }
 
 void loop() {
-  Serial.println("BLE Task: Starting scan...");
+  Serial.println("Tâche BLE : début du scan...");
 
   // Témoin
   ecran.clear();
@@ -193,18 +193,18 @@ void loop() {
   Serial.println(" mA");
 
   // Réception : scan actif, avec les doublons pour recevoir chaque nouvelle valeur
-  Serial.println(">> SCAN start");
+  Serial.println(">> SCAN : début");
   BLE.scan(true);
   scanEnCours = true;
   float scan = mesurerMoyenne(true);
   BLE.stopScan();  // le scan s'arrête à la fin de la série, comme en MicroPython
   scanEnCours = false;
-  Serial.println(">> SCAN stop");
+  Serial.println(">> SCAN : fin");
   afficherEcart("[Conso SCAN] ", scan, temoin);
   attendre(1000);
 
   // Émission : annonce non connectable, toutes les 150 ms
-  Serial.println(">> ADV start");
+  Serial.println(">> ADV : début");
   int16_t valeur = random(101);  // 0 à 100
   preparerAnnonce(nomCarte, valeur);
   BLE.setAdvertisingInterval(240);  // 240 x 0,625 ms = 150 ms
@@ -216,8 +216,8 @@ void loop() {
     attendre(10);
   }
   BLE.stopAdvertise();
-  Serial.println(">> ADV stop");
-  Serial.print("Advertisement done. Sent random value: ");
+  Serial.println(">> ADV : fin");
+  Serial.print("Annonce terminée. Valeur aléatoire envoyée : ");
   Serial.println(valeur);
   afficherEcart("[Conso ADV] ", annonce, temoin);
   attendre(2000);

@@ -1,4 +1,4 @@
-// BLE EMIT : chaque carte annonce sa distance mesurée et affiche celles des
+// BLE ÉMETTRE : chaque carte annonce sa distance mesurée et affiche celles des
 // autres cartes STeaMi proches ; MENU revient au menu BLE (advertizing.py).
 //
 // Format sur l'air, le même que l'original pour qu'une carte Arduino et une
@@ -53,7 +53,7 @@ void advBegin() {
                address.substring(15, 17).c_str());
     }
   }
-  Serial.print("Device name: ");
+  Serial.print("Nom de la carte : ");
   Serial.println(deviceName);
 }
 
@@ -97,9 +97,9 @@ static void readScan() {
     if (device.manufacturerDataLength() != 2 || device.manufacturerData(data, 2) != 2) continue;
     int16_t distance = (int16_t)(data[0] | (data[1] << 8));
     noteDevice(name.c_str(), distance);
-    Serial.print("Received from ");
+    Serial.print("Reçu de ");
     Serial.print(name);
-    Serial.print(": ");
+    Serial.print(" : ");
     Serial.print(distance);
     Serial.println(" mm");
   }
@@ -120,8 +120,8 @@ static void displayDevices() {
   char line[40];
   screen.clear();
   screen.title(deviceName, STEAMI_WHITE);
-  snprintf(line, sizeof line, "Me: %d", localDistance);
-  textAt(line, textXCenter("Me: XXX"), u(32));
+  snprintf(line, sizeof line, "Moi : %d", localDistance);
+  textAt(line, textXCenter("Moi : XXX"), u(32));
 
   // Les 4 appareils vus le plus récemment, du plus récent au plus ancien.
   // Une ligne toutes les hauteurs de cellule + 2k px (10 sur 128 px, 20 sur
@@ -156,23 +156,23 @@ void runBleAdv() {
   uint32_t lastDisplay = 0;
   bool firstPass = true;
 
-  Serial.println("BLE Task: Starting scan...");
+  Serial.println("Tâche BLE : début du scan...");
   if (bleReady) BLE.scan(true);  // avec les doublons : chaque nouvelle distance arrive
-  Serial.println("BLE Task: Scanning...");
+  Serial.println("Tâche BLE : scan en cours...");
 
   for (;;) {
     uint32_t now = millis();
 
     // Bouton : MENU arrête tout
     if (buttons.wasPressed(SteamiButton::MENU)) {
-      Serial.println("Menu button pressed. Cancelling tasks...");
+      Serial.println("Bouton MENU appuyé. Annulation des tâches...");
       if (bleReady) {
         BLE.stopScan();
         BLE.stopAdvertise();
       }
-      Serial.println("Sensor task cancelled.");
-      Serial.println("BLE task cancelled.");
-      Serial.println("Display task cancelled.");
+      Serial.println("Tâche capteur annulée.");
+      Serial.println("Tâche BLE annulée.");
+      Serial.println("Tâche affichage annulée.");
       return;
     }
 
@@ -195,7 +195,7 @@ void runBleAdv() {
           break;
         case Phase::AFTER_SCAN:
           if (now - phaseStart >= SCAN_DURATION + 50) {
-            Serial.println("BLE Task: Advertising...");
+            Serial.println("Tâche BLE : annonce en cours...");
             startAdvertising();
             phase = Phase::ADVERTISE;
             phaseStart = now;
@@ -204,16 +204,16 @@ void runBleAdv() {
         case Phase::ADVERTISE:
           if (now - phaseStart >= ADV_TIMEOUT) {
             BLE.stopAdvertise();
-            Serial.println("Advertisement timeout.");
+            Serial.println("Annonce expirée.");
             phase = Phase::AFTER_ADVERTISE;
             phaseStart = now;
           }
           break;
         case Phase::AFTER_ADVERTISE:
           if (now - phaseStart >= 200) {
-            Serial.println("BLE Task: Starting scan...");
+            Serial.println("Tâche BLE : début du scan...");
             BLE.scan(true);
-            Serial.println("BLE Task: Scanning...");
+            Serial.println("Tâche BLE : scan en cours...");
             phase = Phase::SCAN;
             phaseStart = now;
           }

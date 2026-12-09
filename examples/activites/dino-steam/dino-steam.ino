@@ -106,7 +106,7 @@ void waitForMenu() {
 void menuScreen() {
   ecran.clear();
   ecran.text("Dino Steam", SteamiAt::CENTER, STEAMI_WHITE);
-  ecran.subtitle("Menu to start", "A/B to jump", STEAMI_DARK);
+  ecran.subtitle("MENU : jouer", "A/B : sauter", STEAMI_DARK);
   ecran.show();
   waitForMenu();
 }
@@ -192,11 +192,11 @@ int gameScreen() {
 void gameOverScreen(int points) {
   char texte[20];
   ecran.clear();
-  ecran.text("GAME OVER!", SteamiAt::N, STEAMI_WHITE);
-  snprintf(texte, sizeof(texte), "Score: %d", points);
+  ecran.text("PERDU !", SteamiAt::N, STEAMI_WHITE);
+  snprintf(texte, sizeof(texte), "Score : %d", points);
   ecran.text(texte, SteamiAt::CENTER, STEAMI_WHITE);
   // 15 caractères ne tiennent pas sur une ligne de l'écran rond de 240 px
-  ecran.subtitle("Menu to", "restart", STEAMI_DARK);
+  ecran.subtitle("MENU pour", "rejouer", STEAMI_DARK);
   ecran.show();
   waitForMenu();
 }

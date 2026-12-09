@@ -10,7 +10,7 @@
 // Différences avec l'original :
 // - MENU sur une colonne pleine ne pose rien et laisse la main au même
 //   joueur (l'original passait le tour) ;
-// - un plateau plein sans vainqueur finit la partie sur « Draw! »
+// - un plateau plein sans vainqueur finit la partie sur « Égalité ! »
 //   (l'original restait bloqué) ;
 // - un appui compte une fois, même si le bouton reste enfoncé : l'appui qui
 //   démarre la partie ne lâche plus de jeton, et celui du coup gagnant ne
@@ -230,14 +230,14 @@ int gameScreen() {
 void gameOverScreen(int winner) {
   ecran.clear();
   if (winner == PLAYER_CROSS) {
-    ecran.text("Cross Wins!", SteamiAt::CENTER, STEAMI_WHITE);
+    ecran.text("Croix gagne !", SteamiAt::CENTER, STEAMI_WHITE);
   } else if (winner == PLAYER_CIRCLE) {
-    ecran.text("Circle Wins!", SteamiAt::CENTER, STEAMI_WHITE);
+    ecran.text("Rond gagne !", SteamiAt::CENTER, STEAMI_WHITE);
   } else {
-    ecran.text("Draw!", SteamiAt::CENTER, STEAMI_WHITE);
+    ecran.text("Égalité !", SteamiAt::CENTER, STEAMI_WHITE);
   }
   // 15 caractères ne tiennent pas sur une ligne de l'écran rond de 240 px
-  ecran.subtitle("MENU to", "restart", STEAMI_LIGHT);
+  ecran.subtitle("MENU pour", "rejouer", STEAMI_LIGHT);
   ecran.show();
   waitForMenu();
 }
@@ -245,7 +245,7 @@ void gameOverScreen(int winner) {
 void menuScreen() {
   ecran.clear();
   ecran.text("Puissance 4", SteamiAt::CENTER, STEAMI_WHITE);
-  ecran.subtitle("MENU to start", STEAMI_LIGHT);
+  ecran.subtitle("MENU : jouer", STEAMI_LIGHT);
   ecran.show();
   waitForMenu();
 }

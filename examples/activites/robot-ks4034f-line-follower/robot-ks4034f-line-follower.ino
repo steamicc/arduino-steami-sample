@@ -76,11 +76,11 @@ void loop() {
   int right = robot.readLineSensor(LineTrackingSensor::RIGHT);
 
   // Afficher l'état des capteurs (0 = noir, 1 = blanc)
-  Serial.print("L:");
+  Serial.print("G:");
   Serial.print(left);
   Serial.print(" C:");
   Serial.print(center);
-  Serial.print(" R:");
+  Serial.print(" D:");
   Serial.print(right);
   Serial.print(" -> ");
 

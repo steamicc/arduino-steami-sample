@@ -105,9 +105,9 @@ void remember(const char* name, int value) {
 }
 
 void startScan() {
-  Serial.println("BLE Task: Starting scan...");
+  Serial.println("Tâche BLE : début du scan...");
   BLE.scan(true);                          // scan actif, avec les doublons
-  Serial.println("BLE Task: Scanning...");
+  Serial.println("Tâche BLE : scan en cours...");
   phase = SCANNING;
   phaseStart = millis();
 }
@@ -123,9 +123,9 @@ void listen() {
       if (extractManufacturerData(adv, n, &man) == 2) {
         int distance = (int16_t)(man[0] | (man[1] << 8));  // struct.unpack("h")
         remember(name.c_str(), distance);
-        Serial.print("Received from ");
+        Serial.print("Reçu de ");
         Serial.print(name);
-        Serial.print(": ");
+        Serial.print(" : ");
         Serial.print(distance);
         Serial.println(" mm");
         if (name.startsWith("STeaMi-S")) {
@@ -156,7 +156,7 @@ void bleTask() {
       break;
     case AFTER_SCAN:
       if (now - phaseStart < AFTER_SCAN_MS) break;
-      Serial.println("BLE Task: Advertising...");
+      Serial.println("Tâche BLE : annonce en cours...");
       if (!hasForwarded) {
         startScan();
         break;
@@ -180,7 +180,7 @@ void bleTask() {
     case ADVERTISING:
       if (now - phaseStart < ADV_MS) break;
       BLE.stopAdvertise();
-      Serial.println("Advertisement timeout (non-connectable).");
+      Serial.println("Annonce expirée (non connectable).");
       ledsOff();
       hasForwarded = false;
       phase = ADV_PAUSE;
@@ -238,10 +238,10 @@ void setup() {
   pinMode(LED_RED, OUTPUT);
   pinMode(LED_GREEN, OUTPUT);
   ledsOff();
-  Serial.print("Device name: ");
+  Serial.print("Nom de la carte : ");
   Serial.println(DEVICE_NAME);
   if (!BLE.begin()) {
-    Serial.println("BLE init failed: check the radio stack of the board");
+    Serial.println("Échec de l'initialisation BLE : vérifier la pile radio de la carte");
   }
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(ADV_INTERVAL);

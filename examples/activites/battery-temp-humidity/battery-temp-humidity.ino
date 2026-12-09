@@ -4,10 +4,10 @@
 //
 // Mesure le courant moyen de la batterie (5 mesures, une toutes les 0,5 s) capteur au
 // repos (OFF), puis en lisant la température (TEMP), l'humidité (HUM) et les deux
-// (BOTH), après 2 s de stabilisation. Affiche les moyennes et les dernières valeurs,
+// (T+H), après 2 s de stabilisation. Affiche les moyennes et les dernières valeurs,
 // puis recommence. Un tour dure environ 25 s.
 //
-// Pendant les séries TEMP, HUM et BOTH, le capteur est lu en boucle, sans pause, de la
+// Pendant les séries TEMP, HUM et T+H, le capteur est lu en boucle, sans pause, de la
 // stabilisation à la dernière mesure. Le programme MicroPython le lisait une seule fois,
 // avant la stabilisation : ses quatre séries mesuraient le même repos. Température et
 // humidité viennent de la même puce (WSEN-HIDS sur V1a et V1b, BME280 sur V1c).
@@ -103,11 +103,11 @@ void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image prend beaucoup de mémoire
   if (!batterie.begin()) {
-    Serial.print("No battery gauge: ");
+    Serial.print("Pas de jauge : ");
     Serial.println(batterie.error());
     ecran.clear();
-    ecran.title("BATTERY");
-    ecran.subtitle("No battery gauge", batterie.error());
+    ecran.title("BATTERIE");
+    ecran.subtitle("Pas de jauge", batterie.error());
     ecran.show();
     while (true) {
       delay(1000);
@@ -151,7 +151,7 @@ void loop() {
   Serial.print(temp, 1);
   Serial.print("C, Hum: ");
   Serial.print(hum, 1);
-  Serial.print("%, consommation BOTH: ");
+  Serial.print("%, consommation T+H : ");
   Serial.print(consoBoth, 2);
   Serial.println(" mA");
 
@@ -161,7 +161,7 @@ void loop() {
       "OFF : " + String(repos, 1) + " mA",
       "TEMP: " + String(consoTemp, 1) + " mA",
       "HUM : " + String(consoHum, 1) + " mA",
-      "BOTH: " + String(consoBoth, 1) + " mA",
+      "T+H : " + String(consoBoth, 1) + " mA",
       "T:" + String(temp, 1) + "C",
       "H:" + String(hum, 1) + "%",
   };
