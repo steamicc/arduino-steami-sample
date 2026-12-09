@@ -254,7 +254,7 @@ void setup() {
   Serial.print("Nom de la carte : ");
   Serial.println(DEVICE_NAME);
   if (!BLE.begin()) {
-    Serial.println("Échec de l'initialisation BLE : vérifier la pile radio de la carte");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(ADV_INTERVAL);

@@ -155,7 +155,7 @@ void setup() {
   self = nodeIndex(DEVICE_NAME);
   dst = nextPeripheral(self);
   if (!BLE.begin()) {
-    Serial.println("Échec de l'initialisation BLE : vérifier la pile radio de la carte");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(ADV_INTERVAL);
