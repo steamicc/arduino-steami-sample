@@ -56,7 +56,7 @@ long noteOf(float hz, char* name, size_t size) {
 // Une note stable (name, cents), ou « -- » quand name est vide.
 void draw(float hz, const char* name, long cents) {
   ecran.clear();
-  ecran.title("TUNER");
+  ecran.title("ACCORDEUR");
   if (name[0] != '\0') {
     SteamiRgb color = labs(cents) <= IN_TUNE_CENTS ? STEAMI_GREEN : STEAMI_YELLOW;
     ecran.value(name, nullptr, color);
@@ -69,7 +69,7 @@ void draw(float hz, const char* name, long cents) {
     ecran.subtitle(ligne1, ligne2);
   } else {
     ecran.value("--", nullptr, STEAMI_GRAY);
-    ecran.subtitle("Play a note");
+    ecran.subtitle("Jouer une note");
   }
   ecran.show();
 }
@@ -80,18 +80,18 @@ void setup() {
   ecran.begin();
 
   if (!micro.begin()) {
-    Serial.print("No microphone: ");
+    Serial.print("Pas de microphone : ");
     Serial.println(micro.error());
     ecran.clear();
-    ecran.title("TUNER");
-    ecran.subtitle("No microphone", micro.error());
+    ecran.title("ACCORDEUR");
+    ecran.subtitle("Pas de micro", micro.error());
     ecran.show();
     while (true) {
       delay(1000);
     }
   }
 
-  Serial.println("Make a sound: whistle, sing or play a note.");
+  Serial.println("Faire un son : siffler, chanter ou jouer une note.");
 }
 
 void loop() {

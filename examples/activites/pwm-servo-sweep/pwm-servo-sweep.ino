@@ -47,7 +47,7 @@ void allerA(int angle) {
   servo.writeMicroseconds(impulsion);
   const int dixiemes = (impulsion * 1000 + PERIODE_US / 2) / PERIODE_US;  // en 0,1 %
   char s[48];
-  snprintf(s, sizeof s, "  Angle: %4d° (duty: %d.%d%%)", angle, dixiemes / 10, dixiemes % 10);
+  snprintf(s, sizeof s, "  Angle : %4d° (rapport cyclique : %d.%d %%)", angle, dixiemes / 10, dixiemes % 10);
   Serial.println(s);
 }
 
@@ -67,7 +67,7 @@ void setup() {
   ligneEgal(60);
   Serial.println();
   Serial.println("Configuration:");
-  Serial.print("  Pin: ");
+  Serial.print("  Broche : ");
   Serial.println(SERVO_PIN_NAME);
 
   // Les écritures sont limitées à 1000-2000 µs : le servo ne force jamais en

@@ -38,7 +38,7 @@ SteamiMicrophone micro;
 void show(const char* l1, const char* l2 = nullptr, const char* text = nullptr,
           SteamiRgb color = STEAMI_WHITE, const char* unit = nullptr) {
   ecran.clear();
-  ecran.title("BUZZER TEST");
+  ecran.title("TEST BUZZER");
   if (text != nullptr) {
     ecran.value(text, unit, color);
   }
@@ -83,7 +83,7 @@ long heardHarmonic(float played, float heard) {
 bool testTone(uint16_t played) {
   char texte[8];
   snprintf(texte, sizeof(texte), "%u", (unsigned)played);
-  show("Playing", nullptr, texte, STEAMI_WHITE, "Hz");
+  show("Son joué", nullptr, texte, STEAMI_WHITE, "Hz");
   tone(SPEAKER, played);
   delay(SETTLE_MS);
   float measures[MEASURES];
@@ -97,24 +97,24 @@ bool testTone(uint16_t played) {
   bool ok = fabsf(heard - played) <= TOLERANCE * played;  // faux pour NAN
   char verdict[32];
   if (ok) {
-    snprintf(verdict, sizeof(verdict), "PASS");
+    snprintf(verdict, sizeof(verdict), "OK");
   } else if (isnan(heard)) {
-    snprintf(verdict, sizeof(verdict), "FAIL (too quiet)");
+    snprintf(verdict, sizeof(verdict), "ÉCHEC (trop faible)");
   } else {
     long n = heardHarmonic(played, heard);
     if (n) {
-      snprintf(verdict, sizeof(verdict), "FAIL (harmonic x%ld)", n);
+      snprintf(verdict, sizeof(verdict), "ÉCHEC (harmonique x%ld)", n);
     } else {
-      snprintf(verdict, sizeof(verdict), "FAIL");
+      snprintf(verdict, sizeof(verdict), "ÉCHEC");
     }
   }
-  Serial.print("Played ");
+  Serial.print("Joué ");
   Serial.print(played);
-  Serial.print(" Hz, heard ");
+  Serial.print(" Hz, entendu ");
   Serial.print(heard, 1);
   Serial.print(" Hz (");
   Serial.print(db, 0);
-  Serial.print(" dB SPL): ");
+  Serial.print(" dB SPL) : ");
   Serial.println(verdict);
   delay(SILENCE_MS);
   return ok;
@@ -126,15 +126,15 @@ void setup() {
   ecran.begin();
 
   if (!micro.begin()) {
-    Serial.print("No microphone: ");
+    Serial.print("Pas de microphone : ");
     Serial.println(micro.error());
-    show("No microphone", micro.error());
+    show("Pas de micro", micro.error());
     return;
   }
 
   micro.setWindow(WINDOW_MS);
   delay(200);
-  Serial.print("Background level: ");
+  Serial.print("Niveau de fond : ");
   Serial.print(micro.read(), 1);
   Serial.println(" dB SPL");
 
@@ -146,18 +146,18 @@ void setup() {
   }
 
   bool all = passed == TONE_COUNT;
-  Serial.print("Result: ");
+  Serial.print("Bilan : ");
   Serial.print(passed);
   Serial.print("/");
   Serial.print(TONE_COUNT);
-  Serial.print(" tones recognised - SELF-TEST ");
-  Serial.println(all ? "PASSED" : "FAILED");
+  Serial.print(" sons reconnus - AUTO-TEST ");
+  Serial.println(all ? "RÉUSSI" : "ÉCHOUÉ");
   char ligne[16];
-  snprintf(ligne, sizeof(ligne), "%d/%d tones", passed, TONE_COUNT);
+  snprintf(ligne, sizeof(ligne), "%d/%d sons", passed, TONE_COUNT);
   if (all) {
-    show(ligne, "RESET: again", "PASS", STEAMI_GREEN);
+    show(ligne, "RESET : refaire", "OK", STEAMI_GREEN);
   } else {
-    show(ligne, "RESET: again", "FAIL", STEAMI_RED);
+    show(ligne, "RESET : refaire", "ÉCHEC", STEAMI_RED);
   }
 }
 

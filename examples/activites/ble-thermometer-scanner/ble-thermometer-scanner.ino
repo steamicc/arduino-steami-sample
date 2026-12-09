@@ -108,11 +108,11 @@ void ranger(const char* adresse, const char* nom, const MesureXiaomi& m) {
 
   Serial.print("-> ");
   Serial.print(c.nom[0] ? c.nom : c.adresse);
-  Serial.print(": ");
+  Serial.print(" : ");
   ecrireValeur(m.temperature, 2);
   Serial.print(" C, ");
   ecrireValeur(m.humidite, 2);
-  Serial.print(" %, battery ");
+  Serial.print(" %, pile ");
   ecrireValeur(m.batterie, 0);
   Serial.println(" %");
 }
@@ -169,7 +169,7 @@ void centrer(const char* s, int y) {
 uint32_t dessiner() {
   ecran.clear();
   if (nbCapteurs == 0) {
-    ecran.text("Scanning ...", SteamiAt::CENTER);
+    ecran.text("Recherche...", SteamiAt::CENTER);
     ecran.show();
     return 2000;
   }
@@ -259,9 +259,9 @@ void setup() {
   ecran.begin();                          // en premier : l'image de l'écran demande beaucoup de RAM
   boutons.begin();
   if (!BLE.begin()) {
-    Serial.println("BLE unavailable: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
-  Serial.println("---Starting Scan---");
+  Serial.println("---Début du scan---");
   debutProgramme = millis();
 }
 

@@ -142,18 +142,18 @@ void afficherEcart(const char* nom, float courant, float temoin) {
   Serial.print(courant, 2);
   Serial.print(" mA soit ");
   Serial.print(courant - temoin, 2);
-  Serial.println(" mA d'ecart du temoin");
+  Serial.println(" mA d'écart du témoin");
 }
 
 void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image prend beaucoup de mémoire
   if (!batterie.begin()) {
-    Serial.print("No battery gauge: ");
+    Serial.print("Pas de jauge : ");
     Serial.println(batterie.error());
     ecran.clear();
-    ecran.title("BATTERY");
-    ecran.subtitle("No battery gauge", batterie.error());
+    ecran.title("BATTERIE");
+    ecran.subtitle("Pas de jauge", batterie.error());
     ecran.show();
     while (true) {
       delay(1000);
@@ -166,19 +166,19 @@ void setup() {
 
 void loop() {
   // Test 1 : témoin
-  Serial.println(">> TEMOIN (repos)");
+  Serial.println(">> TÉMOIN (repos)");
   float temoin = mesurerMoyenne();
-  Serial.print("[TEMOIN] Consommation : ");
+  Serial.print("[TÉMOIN] Consommation : ");
   Serial.print(temoin, 2);
   Serial.println(" mA");
 
   // Test 2 : annonce rapide
-  Serial.println(">> Advertising rapide (100ms interval)");
+  Serial.println(">> Annonce rapide (intervalle 100 ms)");
   float rapide = mesurerAnnonce("STM32WB55_FAST", 160);  // 160 x 0,625 ms = 100 ms
   afficherEcart("[ADV RAPIDE] Consommation : ", rapide, temoin);
 
   // Test 3 : annonce lente
-  Serial.println(">> Advertising lent (1s interval)");
+  Serial.println(">> Annonce lente (intervalle 1 s)");
   float lente = mesurerAnnonce("STM32WB55_SLOW", 1600);  // 1600 x 0,625 ms = 1 s
   afficherEcart("[ADV LENT] Consommation : ", lente, temoin);
 

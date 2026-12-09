@@ -82,9 +82,9 @@ void remember(const char* name, int value) {
 }
 
 void startScan() {
-  Serial.println("BLE Task: Starting scan...");
+  Serial.println("Tâche BLE : début du scan...");
   BLE.scan(true);                          // scan actif, avec les doublons
-  Serial.println("BLE Task: Scanning...");
+  Serial.println("Tâche BLE : scan en cours...");
   phase = SCANNING;
   phaseStart = millis();
 }
@@ -101,9 +101,9 @@ void listen() {
       if (manLen == 2) {
         int distance = (int16_t)(man[0] | (man[1] << 8));  // struct.unpack("h")
         remember(name.c_str(), distance);
-        Serial.print("Received from ");
+        Serial.print("Reçu de ");
         Serial.print(name);
-        Serial.print(": ");
+        Serial.print(" : ");
         Serial.print(distance);
         Serial.println(" mm");
       } else if (manLen == 1 && name.startsWith("STeaMi-R2")) {
@@ -141,13 +141,13 @@ void bleTask() {
       }
       if (forwardedPresence == 0) {
         digitalWrite(LED_RED, HIGH);
-        Serial.println("Presence detected within 300 mm !");
+        Serial.println("Présence détectée à moins de 300 mm !");
       } else if (forwardedPresence == 1) {
         digitalWrite(LED_GREEN, HIGH);
-        Serial.println("Presence detected between 300 mm and 600 mm !");
+        Serial.println("Présence détectée entre 300 mm et 600 mm !");
       } else if (forwardedPresence == 2) {
         digitalWrite(LED_BLUE, HIGH);
-        Serial.println("Presence detected beyond 600 mm !");
+        Serial.println("Présence détectée au-delà de 600 mm !");
       }
       phase = BLINK;
       phaseStart = now;
@@ -208,10 +208,10 @@ void setup() {
   pinMode(LED_GREEN, OUTPUT);
   pinMode(LED_BLUE, OUTPUT);
   ledsOff();
-  Serial.print("Device name: ");
+  Serial.print("Nom de la carte : ");
   Serial.println(DEVICE_NAME);
   if (!BLE.begin()) {
-    Serial.println("BLE init failed: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   energyCurrent = battery.current();
   startScan();

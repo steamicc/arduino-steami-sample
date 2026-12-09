@@ -38,7 +38,7 @@ SteamiRgb colorOf(float db) {
 void draw(float db) {
   ecran.clear();
   ecran.gauge(db, GAUGE_MIN, GAUGE_MAX, colorOf(db));  // la jauge d'abord, le texte par-dessus
-  ecran.title("SOUND");
+  ecran.title("SON");
   ecran.value(db, "dB SPL");         // sans décimale (setDecimals(0)) ; NAN s'écrit --
   char ligne[16];
   snprintf(ligne, sizeof(ligne), "max %ld", lroundf(loudest));
@@ -53,11 +53,11 @@ void setup() {
   ecran.setDecimals(0);
 
   if (!micro.begin()) {
-    Serial.print("No microphone: ");
+    Serial.print("Pas de microphone : ");
     Serial.println(micro.error());
     ecran.clear();
-    ecran.title("SOUND METER");
-    ecran.subtitle("No microphone", micro.error());
+    ecran.title("SONOMÈTRE");
+    ecran.subtitle("Pas de micro", micro.error());
     ecran.show();
     while (true) {
       delay(1000);

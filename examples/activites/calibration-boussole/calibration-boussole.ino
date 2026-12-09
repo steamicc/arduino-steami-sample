@@ -152,7 +152,7 @@ void setup() {
   magneto = Steami.lis2mdl();
   if (magneto == nullptr) {
     Serial.println("Pas de magnétomètre : le LIS2MDL ne répond pas.");
-    String l[] = {"Pas de", "magnetometre"};
+    String l[] = {"Pas de", "magnétomètre"};
     afficher(l, 2);
     while (true) {
       delay(1000);
@@ -164,7 +164,7 @@ void setup() {
   if (config != nullptr && config->getMagnetometerCalibration(enregistree)) {
     Serial.println("Une calibration de la boussole est enregistrée sur la carte.");
     Serial.println("Ce programme ne l'applique pas : il mesure le capteur seul.");
-    String cal[] = {"Calibration", "enregistree", "non appliquee"};
+    String cal[] = {"Calibration", "enregistrée", "non appliquée"};
     afficher(cal, 3);
     delay(2000);
   } else {
@@ -233,8 +233,8 @@ void loop() {
       intensiteMin = min(intensiteMin, intensite);
       intensiteMax = max(intensiteMax, intensite);
       String l[] = {"Brut " + String(lroundf(cap(champ.x, champ.y)) % 360),
-                    "Corrige " + String(lroundf(cap(x, y)) % 360), String(intensite, 1) + " uT",
-                    String(lroundf(intensiteMin)) + " a " + String(lroundf(intensiteMax))};
+                    "Corrigé " + String(lroundf(cap(x, y)) % 360), String(intensite, 1) + " uT",
+                    String(lroundf(intensiteMin)) + " à " + String(lroundf(intensiteMax))};
       afficher(l, 4);
     }
   }

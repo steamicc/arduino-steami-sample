@@ -59,7 +59,7 @@ int buildPayload(uint8_t* out, const char* name, const uint8_t* data, int n) {
 }
 
 void startAdvertising() {
-  Serial.println("BLE Task: Advertising...");
+  Serial.println("Tâche BLE : annonce en cours...");
   uint8_t manData[2] = {(uint8_t)(localDistance & 0xFF), (uint8_t)((localDistance >> 8) & 0xFF)};
   advData.setRawData(advPayload, buildPayload(advPayload, DEVICE_NAME, manData, 2));
   BLE.setAdvertisingData(advData);
@@ -85,8 +85,8 @@ void draw() {
   char line[24];
   screen.clear();
   centered(DEVICE_NAME, DEVICE_NAME, y);
-  snprintf(line, sizeof line, "Me: %d", localDistance);
-  centered(line, "Me: XXX", y + step);
+  snprintf(line, sizeof line, "Moi : %d", localDistance);
+  centered(line, "Moi : XXX", y + step);
   snprintf(line, sizeof line, "I: %d.0 mA", energyCurrent);  // .1f d'un entier
   centered(line, "I: XX.X mA", y + 2 * step);
   screen.show();
@@ -97,10 +97,10 @@ void setup() {
   screen.begin();                    // en premier, comme pour SteamiDisplay
   distance.begin();
   battery.begin();
-  Serial.print("Device name: ");
+  Serial.print("Nom de la carte : ");
   Serial.println(DEVICE_NAME);
   if (!BLE.begin()) {
-    Serial.println("BLE init failed: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(ADV_INTERVAL);
@@ -116,7 +116,7 @@ void loop() {
 
   if (advertising && now - phaseStart >= ADV_MS) {
     BLE.stopAdvertise();
-    Serial.println("Advertisement timeout (non-connectable).");
+    Serial.println("Annonce expirée (non connectable).");
     advertising = false;
     phaseStart = now;
   } else if (!advertising && now - phaseStart >= ADV_PAUSE_MS) {

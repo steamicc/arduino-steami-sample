@@ -1,4 +1,4 @@
-// Sous-menu SENSORS : température, humidité, distance et lumière, mises à jour
+// Sous-menu CAPTEURS : température, humidité, distance et lumière, mises à jour
 // en continu ; MENU revient au menu (sensors.py).
 //
 // L'original attendait avec sleep() en bloquant la boucle ; ici, l'écran est
@@ -9,7 +9,7 @@
 static void displaySensor() {
   String lines[] = {
       "Temp: " + String(temperature.read(), 1) + " C",
-      "Humid: " + String(humidity.read(), 1) + " %",
+      "Hum: " + String(humidity.read(), 1) + " %",
       "Dist: " + String(distance.read()) + "mm",
       "Lum: " + String(light.read()),
   };
@@ -25,7 +25,7 @@ static void displaySensor() {
   int x = (screen.width() - widest) / 2;
   int y = screen.centerY() - (3 * step + h) / 2;
   screen.clear();
-  screen.title("SENSORS", STEAMI_WHITE);
+  screen.title("CAPTEURS", STEAMI_WHITE);
   for (int i = 0; i < 4; i++) {
     screen.text(lines[i].c_str(), x, y + i * step, STEAMI_WHITE);
   }
@@ -33,7 +33,7 @@ static void displaySensor() {
 }
 
 void sensorMenu() {
-  Serial.println("--- SENSORS ---");
+  Serial.println("--- CAPTEURS ---");
 
   displaySensor();
   uint32_t lastDisplay = millis();

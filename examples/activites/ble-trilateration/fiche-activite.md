@@ -30,7 +30,7 @@ Parcours de localisation BLE : dernière étape, après `ble-room-mapper`, dont 
 | 1 | Ordinateur avec un moniteur série (115200 bauds) et de quoi téléverser le croquis (voir « Téléverser le croquis ») |
 | 1 | Salle de classe ou couloir dégagé |
 
-Les quatre cartes (V1a, V1b ou V1c) ont la pile radio BLE installée sur le second cœur. Quand `BLE.begin()` échoue, le croquis écrit `BLE unavailable: check the radio stack of the board` sur le moniteur série : vérifier alors la pile radio (voir la page « Pile radio Bluetooth » du wiki).
+Les quatre cartes (V1a, V1b ou V1c) ont la pile radio BLE installée sur le second cœur. Quand `BLE.begin()` échoue, le croquis écrit `BLE indisponible : vérifier la pile radio de la carte` sur le moniteur série : vérifier alors la pile radio (voir la page « Pile radio Bluetooth » du wiki).
 
 ---
 
@@ -146,17 +146,17 @@ Brancher et téléverser **une carte à la fois**.
 
 ## Utiliser le programme
 
-Au démarrage, la carte affiche le menu **SELECT MODE** : UP et DOWN parcourent les choix, RIGHT valide, LEFT revient toujours au menu.
+Au démarrage, la carte affiche le menu **CHOIX MODE** : les boutons HAUT et BAS du D-PAD parcourent les choix, DROITE valide, GAUCHE revient toujours au menu.
 
 ### Les balises
 
-Sur chacune des trois cartes balises : choisir **BEACON**, puis **PICK BEACON** et le nom `Beacon_M1`, `Beacon_M2` ou `Beacon_M3` (un nom différent par carte). L'écran affiche `BEACON`, le nom choisi et `Broadcasting` : la carte annonce son nom seul, en annonce non connectable. La poser à la position de la balise correspondante.
+Sur chacune des trois cartes balises : choisir **BALISE**, puis **CHOIX BALISE** et le nom `Beacon_M1`, `Beacon_M2` ou `Beacon_M3` (un nom différent par carte). L'écran affiche `BALISE`, le nom choisi et `En émission` : la carte annonce son nom seul, en annonce non connectable. La poser à la position de la balise correspondante.
 
 Après un redémarrage, le menu revient : les balises sont à reconfigurer (mode et nom) à chaque mise sous tension.
 
 ### La carte mobile
 
-Sur la quatrième carte : choisir **MOBILE**. L'écran affiche `TRILATERATION` et `Scanning...`, puis le plan.
+Sur la quatrième carte : choisir **MOBILE**. L'écran affiche `TRILATÉRATION` et `Recherche...`, puis le plan.
 
 ---
 
@@ -169,7 +169,7 @@ Le plan est un cadre qui représente la salle (450 × 310 cm par défaut), l'ori
 | Petit carré clair, avec `M1`, `M2` ou `M3` | Position fixe de la balise correspondante |
 | Point blanc | Position estimée de la carte mobile |
 | Texte en bas, par exemple `M1:185cm` | Distance estimée à chaque balise entendue récemment, en cm |
-| `Scanning...` et `LEFT: menu` en bas | Aucune balise entendue pour l'instant |
+| `Recherche...` et `GAUCHE : menu` en bas | Aucune balise entendue pour l'instant |
 
 Points à connaître, tirés du programme :
 

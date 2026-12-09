@@ -73,28 +73,28 @@ int moyenneRssi(int rssi) {
 
 // Compte à rebours de 10 s : UP tenu à la fin d'une seconde choisit la balise.
 bool choisirMode() {
-  Serial.println("Hold UP button for BEACON mode, release for SCANNER mode.");
+  Serial.println("Tenir le bouton HAUT pour le mode BALISE, le relâcher pour le mode SCANNER.");
   for (int reste = MODE_SELECTION_S; reste > 0; reste--) {
     char ligne[8];
     snprintf(ligne, sizeof ligne, "%ds...", reste);
     ecran.clear();
-    ecran.title("SELECT MODE");
-    ecran.subtitle("UP: BEACON", "else: SCANNER", ligne);
+    ecran.title("CHOIX MODE");
+    ecran.subtitle("HAUT : BALISE", "sinon : SCANNER", ligne);
     ecran.show();
     delay(1000);
     if (boutons.isPressed(SteamiButton::UP)) {
-      Serial.println("Button UP held -> BEACON mode");
+      Serial.println("Bouton HAUT tenu -> mode BALISE");
       return true;
     }
   }
-  Serial.println("Button UP released -> SCANNER mode");
+  Serial.println("Bouton HAUT relâché -> mode SCANNER");
   return false;
 }
 
 void ecranDemarrage(const char* titre) {
   ecran.clear();
   ecran.title(titre);
-  ecran.subtitle("Starting...");
+  ecran.subtitle("Démarrage...");
   ecran.show();
   delay(1000);
 }
@@ -104,16 +104,16 @@ void setup() {
   ecran.begin();                          // en premier : l'image de l'écran demande beaucoup de RAM
   boutons.begin();
   if (!BLE.begin()) {
-    Serial.println("BLE unavailable: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   balise = choisirMode();
   if (balise) {
-    ecranDemarrage("BEACON MODE");
-    Serial.print("Beacon mode: advertising as ");
+    ecranDemarrage("MODE BALISE");
+    Serial.print("Mode balise : annonce sous le nom ");
     Serial.println(NOM_BALISE);
     annoncerNom(NOM_BALISE);
   } else {
-    ecranDemarrage("SCANNER MODE");
+    ecranDemarrage("MODE SCANNER");
     BLE.scan(true);                       // avec les doublons : chaque annonce donne une mesure
   }
 }
@@ -125,8 +125,8 @@ void loop() {
     if (millis() - dernierEcran >= 1000) {
       dernierEcran = millis();
       ecran.clear();
-      ecran.title("BEACON");
-      ecran.subtitle(NOM_BALISE, "Broadcasting");
+      ecran.title("BALISE");
+      ecran.subtitle(NOM_BALISE, "En émission");
       ecran.show();
     }
     return;
@@ -138,9 +138,9 @@ void loop() {
     if (d.hasLocalName() && d.localName() == NOM_BALISE) {
       int rssi = d.rssi();
       rssiCourant = moyenneRssi(rssi);
-      Serial.print("RSSI: ");
+      Serial.print("RSSI : ");
       Serial.print(rssi);
-      Serial.print(" dBm, average: ");
+      Serial.print(" dBm, moyenne : ");
       Serial.print(rssiCourant);
       Serial.println(" dBm");
       if (++compteurAffichage >= 3) {
@@ -150,7 +150,7 @@ void loop() {
         snprintf(valeur, sizeof valeur, "%d", rssiCourant);
         snprintf(pourcent, sizeof pourcent, "%d%%", proximite);
         ecran.clear();
-        ecran.title("PROXIMITY");
+        ecran.title("PROXIMITÉ");
         ecran.gauge(proximite, 0, 100, couleurProximite(proximite));
         ecran.value(valeur, "dBm");
         ecran.subtitle(pourcent);

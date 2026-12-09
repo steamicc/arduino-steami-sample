@@ -11,7 +11,7 @@
 // Ce relais écoute 800 ms toutes les cartes du maillage, puis réannonce
 // 300 ms sous son nom chaque nouveau message, avec un relais de plus (hop).
 // Il jette un message déjà passé par 3 relais ou déjà vu. L'écran montre son
-// nom et « Relay mesh node » ; le moniteur série (115200 bauds) suit les
+// nom et « Relais maillé » ; le moniteur série (115200 bauds) suit les
 // messages relayés. Le format des messages est dans mesh.h.
 //
 // Les trames sont octet pour octet celles du programme MicroPython : les
@@ -77,13 +77,13 @@ void forward(int i) {
   MeshMessage m = toForward[i];
   m.hop++;
   Serial.print(DEVICE_NAME);
-  Serial.print(" relays ");
+  Serial.print(" relaie ");
   Serial.print(m.value);
-  Serial.print(" mm from ");
+  Serial.print(" mm de ");
   Serial.print(NODES[m.src]);
-  Serial.print(" to ");
+  Serial.print(" à ");
   Serial.print(NODES[m.dst]);
-  Serial.print(" (hop ");
+  Serial.print(" (saut ");
   Serial.print(m.hop);
   Serial.println(")");
   advData.setRawData(advPayload, meshEncode(advPayload, DEVICE_NAME, m));
@@ -120,8 +120,8 @@ void bleTask() {
 void draw() {
   screen.clear();
   screen.text(DEVICE_NAME, SteamiAt::N);
-  // 15 caractères : sur la ligne du milieu, où le cercle est le plus large
-  const char label[] = "Relay mesh node";
+  // 13 caractères : sur la ligne du milieu, où le cercle est le plus large
+  const char label[] = "Relais maillé";
   int y = (screen.height() - screen.textHeight()) / 2;
   screen.text(label, (screen.width() - screen.textWidth(label)) / 2, y);
   screen.show();
@@ -133,13 +133,13 @@ void setup() {
   for (int i = 0; i < NODE_COUNT; i++) lastSeq[i] = -1;
   self = nodeIndex(DEVICE_NAME);
   if (!BLE.begin()) {
-    Serial.println("BLE init failed: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(ADV_INTERVAL);
-  Serial.print("Relay ");
+  Serial.print("Relais ");
   Serial.print(DEVICE_NAME);
-  Serial.println(" active");
+  Serial.println(" actif");
   startScan();
 }
 

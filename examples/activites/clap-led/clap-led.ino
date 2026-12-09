@@ -26,15 +26,15 @@ int claps = 0;
 
 void draw() {
   ecran.clear();
-  ecran.title("CLAP SWITCH");
+  ecran.title("CLAQUEMENTS");
   if (on) {
     ecran.value("ON", nullptr, STEAMI_BLUE);
   } else {
     ecran.value("OFF", nullptr, STEAMI_GRAY);
   }
   char ligne[16];
-  snprintf(ligne, sizeof(ligne), "Claps: %d", claps);
-  ecran.subtitle(ligne, "Clap your hands");
+  snprintf(ligne, sizeof(ligne), "Nombre : %d", claps);
+  ecran.subtitle(ligne, "Taper des mains");
   ecran.show();
 }
 
@@ -47,11 +47,11 @@ void setup() {
   digitalWrite(LED_BLUE, LOW);
 
   if (!micro.begin()) {
-    Serial.print("No microphone: ");
+    Serial.print("Pas de microphone : ");
     Serial.println(micro.error());
     ecran.clear();
-    ecran.title("CLAP SWITCH");
-    ecran.subtitle("No microphone", micro.error());
+    ecran.title("CLAQUEMENTS");
+    ecran.subtitle("Pas de micro", micro.error());
     ecran.show();
     while (true) {
       delay(1000);
@@ -60,7 +60,7 @@ void setup() {
 
   micro.setWindow(WINDOW_MS);
   draw();
-  Serial.println("Clap your hands near the board.");
+  Serial.println("Taper des mains près de la carte.");
 }
 
 void loop() {
@@ -69,9 +69,9 @@ void loop() {
     claps++;
     on = !on;
     digitalWrite(LED_BLUE, on ? HIGH : LOW);
-    Serial.print("Clap #");
+    Serial.print("Claquement ");
     Serial.print(claps);
-    Serial.println(on ? ": LED on" : ": LED off");
+    Serial.println(on ? " : LED allumée" : " : LED éteinte");
     draw();
     // Attend la fin de la pause, puis oublie les fenêtres de l'écho.
     while (millis() - clapMs < HOLD_OFF_MS) {

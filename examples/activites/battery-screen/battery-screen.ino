@@ -78,11 +78,11 @@ void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image prend beaucoup de mémoire
   if (!batterie.begin()) {
-    Serial.print("No battery gauge: ");
+    Serial.print("Pas de jauge : ");
     Serial.println(batterie.error());
     ecran.clear();
-    ecran.title("BATTERY");
-    ecran.subtitle("No battery gauge", batterie.error());
+    ecran.title("BATTERIE");
+    ecran.subtitle("Pas de jauge", batterie.error());
     ecran.show();
     while (true) {
       delay(1000);
@@ -93,13 +93,13 @@ void setup() {
 void loop() {
   ecran.clear();
   ecran.show();
-  Serial.println("=== Mesure de consommation d'energie ===");
+  Serial.println("=== Mesure de consommation d'énergie ===");
 
   // 1. Écran vide : allumé, aucun pixel dessiné
   ecran.clear();
   ecran.show();
   float vide = mesurerMoyenne();
-  Serial.print("1. Moyenne consommation ecran vide : ");
+  Serial.print("1. Moyenne consommation écran vide : ");
   Serial.print(vide, 2);
   Serial.println(" mA");
 
@@ -108,7 +108,7 @@ void loop() {
   ecran.text("Consommation:", SteamiAt::CENTER);
   ecran.show();
   float texte = mesurerMoyenne();
-  Serial.print("2. Moyenne consommation ecran avec texte : ");
+  Serial.print("2. Moyenne consommation écran avec texte : ");
   Serial.print(texte, 2);
   Serial.println(" mA");
 
@@ -116,7 +116,7 @@ void loop() {
   ecran.clear(STEAMI_WHITE);
   ecran.show();
   float plein = mesurerMoyenne();
-  Serial.print("3. Moyenne consommation plein ecran : ");
+  Serial.print("3. Moyenne consommation plein écran : ");
   Serial.print(plein, 2);
   Serial.println(" mA");
 
@@ -124,9 +124,9 @@ void loop() {
   String lignes[] = {
       "Moyennes:",
       "pour " + String(N_MESURES) + " mesures",
-      "Off : " + String(vide, 1) + " mA",
+      "Vide : " + String(vide, 1) + " mA",
       "Texte : " + String(texte, 1) + " mA",
-      "Full : " + String(plein, 1) + " mA",
+      "Plein : " + String(plein, 1) + " mA",
   };
   afficherLignes(lignes, 5, 6);
   ecran.show();

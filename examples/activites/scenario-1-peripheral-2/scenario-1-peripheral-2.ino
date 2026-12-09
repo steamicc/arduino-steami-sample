@@ -80,9 +80,9 @@ void remember(const char* name, int value) {
 }
 
 void startScan() {
-  Serial.println("BLE Task: Starting scan...");
+  Serial.println("Tâche BLE : début du scan...");
   BLE.scan(true);                          // scan actif, avec les doublons
-  Serial.println("BLE Task: Scanning...");
+  Serial.println("Tâche BLE : scan en cours...");
   phase = SCANNING;
   phaseStart = millis();
 }
@@ -99,9 +99,9 @@ void listen() {
       if (manLen == 2) {
         int distance = (int16_t)(man[0] | (man[1] << 8));  // struct.unpack("h")
         remember(name.c_str(), distance);
-        Serial.print("Received from ");
+        Serial.print("Reçu de ");
         Serial.print(name);
-        Serial.print(": ");
+        Serial.print(" : ");
         Serial.print(distance);
         Serial.println(" mm");
       }
@@ -110,9 +110,9 @@ void listen() {
         hasPresence = true;
         char repr[12];
         snprintf(repr, sizeof repr, "b'\\x%02x'", forwardedPresence);  // comme print(bytes)
-        Serial.print("Received presence from ");
+        Serial.print("Présence reçue de ");
         Serial.print(name);
-        Serial.print(": ");
+        Serial.print(" : ");
         Serial.println(repr);
       }
     }
@@ -144,10 +144,10 @@ void bleTask() {
       }
       if (forwardedPresence == 0x01) {
         digitalWrite(LED_GREEN, HIGH);
-        Serial.println("Presence detected!");
+        Serial.println("Présence détectée !");
       } else {
         digitalWrite(LED_RED, HIGH);
-        Serial.println("No presence detected.");
+        Serial.println("Aucune présence détectée.");
       }
       phase = BLINK;
       phaseStart = now;
@@ -207,10 +207,10 @@ void setup() {
   pinMode(LED_RED, OUTPUT);
   pinMode(LED_GREEN, OUTPUT);
   ledsOff();
-  Serial.print("Device name: ");
+  Serial.print("Nom de la carte : ");
   Serial.println(DEVICE_NAME);
   if (!BLE.begin()) {
-    Serial.println("BLE init failed: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   energyCurrent = battery.current();
   startScan();

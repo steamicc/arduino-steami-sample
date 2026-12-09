@@ -8,7 +8,7 @@
 //   0x2A6E : la distance du capteur VL53L1X en mm, int16 petit-boutiste, mise à jour
 //            chaque seconde (lecture et notification) ;
 //   12345678-1234-5678-1234-56789abcdef0 : le central y écrit son nom.
-// L'écran montre le nom de la carte, le client connecté (ou « No device ») et la
+// L'écran montre le nom de la carte, le client connecté (ou « Aucun appareil ») et la
 // distance. Le port série donne le courant moyen de la batterie pendant l'annonce
 // (0,25 s) et pendant l'attente du nom du client (1 s), une mesure toutes les 0,25 s.
 //
@@ -134,7 +134,7 @@ void suivreConnexion() {
   BLEDevice central = BLE.central();
   if (!connecte && central && central.connected()) {
     connecte = true;
-    Serial.print("Connection from ");
+    Serial.print("Connexion de ");
     Serial.println(central.address());
     demarrerMesure(mesureConnexion, "Connexion", 1000);
     attenteNom = true;
@@ -150,11 +150,11 @@ void suivreConnexion() {
       nomClient[n] = '\0';
       nClients = 1;
       attenteNom = false;
-      Serial.print("Client name received: ");
+      Serial.print("Nom du client reçu : ");
       Serial.println(nomClient);
     } else if (millis() - debutConnexion >= ATTENTE_NOM_MS) {
       attenteNom = false;
-      Serial.println("No client name received.");
+      Serial.println("Aucun nom de client reçu.");
     }
   }
   if (!BLE.connected()) {  // la bibliothèque relance l'annonce
@@ -163,7 +163,7 @@ void suivreConnexion() {
     nClients = 0;
     indexClient = 0;
     nomCar.written();  // oublie une écriture arrivée trop tard
-    demarrerMesure(mesureAnnonce, "Advertise", 250);
+    demarrerMesure(mesureAnnonce, "Annonce", 250);
   }
 }
 
@@ -175,11 +175,11 @@ void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image prend beaucoup de mémoire
   if (!batterie.begin()) {
-    Serial.print("No battery gauge: ");
+    Serial.print("Pas de jauge : ");
     Serial.println(batterie.error());
     ecran.clear();
-    ecran.title("BATTERY");
-    ecran.subtitle("No battery gauge", batterie.error());
+    ecran.title("BATTERIE");
+    ecran.subtitle("Pas de jauge", batterie.error());
     ecran.show();
     while (true) {
       delay(1000);
@@ -194,7 +194,7 @@ void setup() {
   String suffixe = adresse.substring(12, 14) + adresse.substring(15, 17);
   suffixe.toUpperCase();
   snprintf(nomCarte, sizeof nomCarte, "STeaMi-%s", suffixe.c_str());
-  Serial.print("Device name: ");
+  Serial.print("Nom de la carte : ");
   Serial.println(nomCarte);
 
   BLE.setDeviceName(nomCarte);
@@ -205,7 +205,7 @@ void setup() {
   BLE.setAdvertisingInterval(400);  // 400 x 0,625 ms = 250 ms
   BLE.setConnectable(true);
   BLE.advertise();
-  demarrerMesure(mesureAnnonce, "Advertise", 250);
+  demarrerMesure(mesureAnnonce, "Annonce", 250);
 }
 
 void loop() {
@@ -237,7 +237,7 @@ void loop() {
     ecran.clear();
     ecran.title(nomCarte);
     if (nClients == 0) {
-      ecran.text("No device", SteamiAt::CENTER);
+      ecran.text("Aucun appareil", SteamiAt::CENTER);
     } else {
       indexClient = ecran.menu(clients, nClients, indexClient);
     }

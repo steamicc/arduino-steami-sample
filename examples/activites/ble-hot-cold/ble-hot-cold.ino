@@ -1,13 +1,13 @@
 // Chasse au trésor « chaud / froid » en BLE : deux cartes avec le même croquis.
-// UP/DOWN choisit TREASURE (le trésor) ou SEEKER (le chercheur), RIGHT valide ;
+// UP/DOWN choisit TRÉSOR (le trésor) ou CHERCHEUR (le chercheur), RIGHT valide ;
 // LEFT revient au choix à tout moment.
 //
 // Le chercheur écoute la balise « Beacon_M1 » du trésor, traduit son RSSI en
 // zone de proximité, l'affiche (jauge, visage) et bipe de plus en plus vite :
-//   COLD    (  0 à 25 ) visage triste    1 bip lent toutes les 3 s    (440 Hz)
-//   WARM    ( 25 à 50 ) visage endormi   1 bip toutes les 1,2 s       (660 Hz)
-//   HOT     ( 50 à 75 ) visage content   2 bips toutes les 500 ms     (880 Hz)
-//   BURNING ( 75 à 100] visage amoureux  3 bips rapides toutes les 150 ms (1200 Hz)
+//   FROID   (  0 à 25 ) visage triste    1 bip lent toutes les 3 s    (440 Hz)
+//   TIÈDE   ( 25 à 50 ) visage endormi   1 bip toutes les 1,2 s       (660 Hz)
+//   CHAUD   ( 50 à 75 ) visage content   2 bips toutes les 500 ms     (880 Hz)
+//   BRÛLANT ( 75 à 100] visage amoureux  3 bips rapides toutes les 150 ms (1200 Hz)
 // Le RSSI est lissé par une moyenne exponentielle (EMA) ; une hystérésis de
 // 8 % évite de changer de zone sans cesse près d'un seuil.
 //
@@ -55,13 +55,13 @@ struct Zone {
 };
 
 const Zone ZONES[] = {
-  {"COLD",     STEAMI_BLUE,   SteamiFace::SAD,      440,  80, 1,  0, 3000},
-  {"WARM",     STEAMI_YELLOW, SteamiFace::SLEEPING, 660, 100, 1,  0, 1200},
-  {"HOT",      STEAMI_RED,    SteamiFace::HAPPY,    880,  70, 2, 80,  500},
-  {"BURNING!", STEAMI_RED,    SteamiFace::LOVE,    1200,  55, 3, 50,  150},
+  {"FROID",     STEAMI_BLUE,   SteamiFace::SAD,      440,  80, 1,  0, 3000},
+  {"TIÈDE",     STEAMI_YELLOW, SteamiFace::SLEEPING, 660, 100, 1,  0, 1200},
+  {"CHAUD",     STEAMI_RED,    SteamiFace::HAPPY,    880,  70, 2, 80,  500},
+  {"BRÛLANT !", STEAMI_RED,    SteamiFace::LOVE,    1200,  55, 3, 50,  150},
 };
 
-const char* const MODES[] = {"TREASURE", "SEEKER"};
+const char* const MODES[] = {"TRÉSOR", "CHERCHEUR"};
 
 SteamiScreen ecran;
 SteamiButtons boutons;
@@ -71,7 +71,7 @@ float rssiCourant = RSSI_MIN;             // RSSI lissé (EMA)
 uint32_t derniereBalise = 0;
 bool baliseVue = false;
 bool premiereMesure = true;
-int zone = 0;                             // 0 = COLD ... 3 = BURNING
+int zone = 0;                             // 0 = FROID ... 3 = BRÛLANT
 
 // La pile BLE garde l'adresse de la trame, pas une copie : elle reste globale.
 uint8_t trame[31];
@@ -191,15 +191,15 @@ void dessinerChoix(int choix, int reste) {
   char compte[8];
   snprintf(compte, sizeof compte, "%ds", reste);
   ecran.clear();
-  ecran.title("SELECT MODE");
+  ecran.title("CHOIX MODE");
   ecran.menu(MODES, choix);
-  ecran.subtitle("U/D:select", "RIGHT:OK", compte);
+  ecran.subtitle("H/B:choix", "D:OK", compte);
   ecran.show();
 }
 
-// Vrai pour TREASURE. Sans appui sur RIGHT, le choix est validé au bout de 10 s.
+// Vrai pour TRÉSOR. Sans appui sur RIGHT, le choix est validé au bout de 10 s.
 bool choisirMode() {
-  int choix = 1;                          // SEEKER par défaut
+  int choix = 1;                          // CHERCHEUR par défaut
   SteamiButton precedent = SteamiButton::NONE;
   attendreRelache();                      // le bouton du mode précédent doit être relâché
   for (int reste = MODE_SELECTION_S; reste > 0; reste--) {
@@ -255,9 +255,9 @@ bool sortieDemandee() {
 
 void lancerTresor() {
   ecran.clear();
-  ecran.title("TREASURE");
+  ecran.title("TRÉSOR");
   ecran.face(SteamiFace::LOVE, true);
-  ecran.subtitle("Starting...");
+  ecran.subtitle("Démarrage...");
   ecran.show();
   delay(800);
 
@@ -270,7 +270,7 @@ void lancerTresor() {
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(INTERVALLE_ANNONCE);
   BLE.advertise();
-  Serial.print("Treasure mode: advertising as ");
+  Serial.print("Mode trésor : annonce sous le nom ");
   Serial.println(NOM_BALISE);
 }
 
@@ -283,9 +283,9 @@ bool tresor() {
     premier = false;
     dernierEcran = millis();
     ecran.clear();
-    ecran.title("TREASURE");
+    ecran.title("TRÉSOR");
     ecran.face(SteamiFace::LOVE, true);
-    ecran.subtitle("Find me!", NOM_BALISE, "LEFT: menu");
+    ecran.subtitle("À trouver !", NOM_BALISE, "GAUCHE : menu");
     ecran.show();
   }
   if (millis() - dernierBouton >= 50) {
@@ -311,9 +311,9 @@ void lancerChercheur() {
   etapeBip = BIP_DEBUT;
 
   ecran.clear();
-  ecran.title("SEEKER");
+  ecran.title("CHERCHEUR");
   ecran.face(SteamiFace::SURPRISED, true);
-  ecran.subtitle("Starting...", "LEFT: menu");
+  ecran.subtitle("Démarrage...", "GAUCHE : menu");
   ecran.show();
   delay(800);
   BLE.scan(true);                         // avec les doublons : chaque annonce donne une mesure
@@ -361,9 +361,9 @@ void dessinerChercheur() {
     ecran.face(z.visage, true);
     ecran.subtitle(ligne1, ligne2);
   } else {
-    ecran.title("SEARCHING...");
+    ecran.title("RECHERCHE...");
     ecran.face(SteamiFace::SURPRISED, true);
-    ecran.subtitle("Looking for", NOM_BALISE);
+    ecran.subtitle("Écoute de", NOM_BALISE);
   }
   ecran.show();
 }
@@ -380,7 +380,7 @@ bool chercheur() {
       premiereMesure = true;
       rssiCourant = RSSI_MIN;
       zone = 0;
-      Serial.println("Signal lost");
+      Serial.println("Signal perdu");
     }
   }
 
@@ -415,7 +415,7 @@ void setup() {
   boutons.begin();
   pinMode(SPEAKER, OUTPUT);
   if (!BLE.begin()) {
-    Serial.println("BLE unavailable: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
 }
 

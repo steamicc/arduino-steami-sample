@@ -2,7 +2,7 @@
 
 #include "demo.h"
 
-static const char* const LEDS[] = {"RED", "BLUE", "GREEN", "EXIT"};
+static const char* const LEDS[] = {"ROUGE", "BLEU", "VERT", "QUITTER"};
 static const int LED_COUNT = sizeof LEDS / sizeof LEDS[0];
 
 static void toggle(uint32_t pin) {
@@ -32,7 +32,7 @@ void ledMenu() {
     } else if (btn == SteamiButton::B) {
       ledIndex++;
     } else if (btn == SteamiButton::MENU) {
-      if (ledIndex == LED_COUNT - 1) break;  // EXIT
+      if (ledIndex == LED_COUNT - 1) break;  // QUITTER
       runLed(ledIndex);
     }
     ledIndex = wrapIndex(ledIndex, LED_COUNT);

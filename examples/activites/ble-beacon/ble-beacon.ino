@@ -69,10 +69,10 @@ void setup() {
   ecran.begin();                          // en premier : l'image de l'écran demande beaucoup de RAM
   capteur.begin();
   if (!BLE.begin()) {
-    Serial.println("BLE unavailable: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   nomDepuisMac("STeaMi", nom, sizeof nom);
-  Serial.print("Device name: ");
+  Serial.print("Nom de la carte : ");
   Serial.println(nom);
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(INTERVALLE_ANNONCE);
@@ -95,9 +95,9 @@ void loop() {
   if (millis() - dernierEcran >= PERIODE_ECRAN_MS) {
     dernierEcran = millis();
     ecran.clear();
-    ecran.title("BLE BEACON");
+    ecran.title("BALISE BLE");
     ecran.value(temperature, "C");        // une décimale, comme f"{temperature:.1f}"
-    ecran.subtitle(nom, "Advertising");
+    ecran.subtitle(nom, "Annonce en cours");
     ecran.show();
   }
 }

@@ -91,18 +91,18 @@ void afficherEcart(const char* nom, float courant, float temoin) {
   Serial.print(courant, 2);
   Serial.print(" mA soit ");
   Serial.print(courant - temoin, 2);
-  Serial.println(" mA d'ecart avec temoin");
+  Serial.println(" mA d'écart avec témoin");
 }
 
 void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image prend beaucoup de mémoire
   if (!batterie.begin()) {
-    Serial.print("No battery gauge: ");
+    Serial.print("Pas de jauge : ");
     Serial.println(batterie.error());
     ecran.clear();
-    ecran.title("BATTERY");
-    ecran.subtitle("No battery gauge", batterie.error());
+    ecran.title("BATTERIE");
+    ecran.subtitle("Pas de jauge", batterie.error());
     ecran.show();
     while (true) {
       delay(1000);
@@ -137,13 +137,13 @@ void loop() {
       "R+V : " + String(rv, 1) + " mA",
       "R+B : " + String(rb, 1) + " mA",
       "V+B : " + String(vb, 1) + " mA",
-      "All : " + String(toutes, 1) + " mA",
+      "RVB : " + String(toutes, 1) + " mA",
   };
   afficherLignes(lignes, 8);
   ecran.show();
 
-  Serial.println("========== Resultats ==========");
-  Serial.print("Temoin : ");
+  Serial.println("========== Résultats ==========");
+  Serial.print("Témoin : ");
   Serial.print(temoin, 2);
   Serial.println(" mA");
   afficherEcart("Rouge: ", rouge, temoin);

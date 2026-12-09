@@ -1,12 +1,12 @@
 // Relevé du RSSI dans une salle : une carte scanner et 2 ou 3 cartes balises,
 // toutes avec le même croquis. UP/DOWN parcourt le menu, RIGHT valide.
-//   - BEACON : choisir Beacon_M1, M2 ou M3, puis la carte l'annonce ; LEFT revient au menu.
+//   - BALISE : choisir Beacon_M1, M2 ou M3, puis la carte l'annonce ; LEFT revient au menu.
 //   - SCANNER : la carte affiche le RSSI de chaque balise (--- si elle n'est plus
 //     entendue depuis 3 s). On se déplace dans la salle et RIGHT enregistre un
 //     point ; LEFT arrête. Les mesures vont dans le fichier RSSI_MAP.CSV de la
 //     clé USB de la carte (DAPLink), au format point_id,beacon_name,rssi. Entrer
 //     dans le mode SCANNER efface le relevé précédent ; quand la flash contient
-//     déjà un fichier, le croquis demande avant (KEEP FILE ou ERASE IT) : copier
+//     déjà un fichier, le croquis demande avant (CONSERVER ou EFFACER) : copier
 //     RSSI_MAP.CSV depuis la clé USB avant de commencer un nouveau relevé.
 //
 // Portage du programme activites/ble-room-mapper de micropython-steami-sample. Les balises
@@ -83,7 +83,7 @@ int choisir(const char* titre, const char* const* elements, int n) {
     ecran.clear();
     ecran.title(titre);
     ecran.menu(elements, n, choix);
-    ecran.subtitle("UP/DOWN: nav", "RIGHT: OK");
+    ecran.subtitle("HAUT/BAS : choix", "DROITE : OK");
     ecran.show();
 
     delay(150);
@@ -114,7 +114,7 @@ void balise(const char* nom) {
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(INTERVALLE_ANNONCE);
   BLE.advertise();
-  Serial.print("Beacon mode: advertising as ");
+  Serial.print("Mode balise : annonce sous le nom ");
   Serial.println(nom);
 
   uint32_t dernierEcran = 0;
@@ -125,8 +125,8 @@ void balise(const char* nom) {
       premier = false;
       dernierEcran = millis();
       ecran.clear();
-      ecran.title("BEACON");
-      ecran.subtitle(nom, "Broadcasting", "LEFT: menu");
+      ecran.title("BALISE");
+      ecran.subtitle(nom, "En émission", "GAUCHE : menu");
       ecran.show();
     }
     if (appuye(SteamiButton::LEFT)) {
@@ -177,17 +177,17 @@ void enregistrer() {
   }
   char titre[16], nombre[16];
   snprintf(titre, sizeof titre, "Point %d OK", pointId);
-  snprintf(nombre, sizeof nombre, "%d beacons", n);
+  snprintf(nombre, sizeof nombre, "%d balises", n);
   ecran.clear();
   ecran.title(titre);
-  ecran.subtitle(nombre, "RIGHT: next", "LEFT: stop");
+  ecran.subtitle(nombre, "DROITE : suite", "GAUCHE : arrêt");
   ecran.show();
   attendre(800);
 }
 
 void dessinerScanner() {
   ecran.clear();
-  ecran.title("ROOM MAPPER");
+  ecran.title("RELEVÉ RSSI");
   int y = 40 * ecran.width() / 128;       // u(40) : 40 px de l'écran de 128 px
   int hauteurLigne = ecran.textHeight() + 6 * ecran.width() / 128;  // une ligne + u(6)
   for (int i = 0; i < NB_BALISES; i++) {
@@ -204,7 +204,7 @@ void dessinerScanner() {
   }
   char numero[8];
   snprintf(numero, sizeof numero, "#%d", pointId);
-  ecran.subtitle(numero, "R:rec L:stop");
+  ecran.subtitle(numero, "D:noter G:fin");
   ecran.show();
 }
 
@@ -222,8 +222,8 @@ void scanner() {
   fichier.writeLine("point_id,beacon_name,rssi");
 
   ecran.clear();
-  ecran.title("ROOM MAPPER");
-  ecran.subtitle("RIGHT: record", "LEFT: stop");
+  ecran.title("RELEVÉ RSSI");
+  ecran.subtitle("DROITE : noter", "GAUCHE : arrêt");
   ecran.show();
   delay(500);
 
@@ -256,10 +256,10 @@ void setup() {
   boutons.begin();
   daplinkPresent = fichier.begin();
   if (!daplinkPresent) {
-    Serial.println("DAPLink not detected: the points will not be saved");
+    Serial.println("DAPLink absent : les points ne seront pas enregistrés");
   }
   if (!BLE.begin()) {
-    Serial.println("BLE unavailable: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
 }
 
@@ -267,26 +267,26 @@ void loop() {
   for (int i = 0; i < NB_BALISES; i++) entendue[i] = false;
   pointId = 0;
 
-  const char* const MODES[] = {"SCANNER", "BEACON"};
-  if (choisir("SELECT MODE", MODES, 2) == 1) {
-    const char* nom = NOMS_BALISES[choisir("PICK BEACON", NOMS_BALISES, NB_BALISES)];
+  const char* const MODES[] = {"SCANNER", "BALISE"};
+  if (choisir("CHOIX MODE", MODES, 2) == 1) {
+    const char* nom = NOMS_BALISES[choisir("CHOIX BALISE", NOMS_BALISES, NB_BALISES)];
     ecran.clear();
-    ecran.title("BEACON");
-    ecran.subtitle(nom, "Starting...");
+    ecran.title("BALISE");
+    ecran.subtitle(nom, "Démarrage...");
     ecran.show();
     delay(500);
 
     balise(nom);
 
     ecran.clear();                        // retour au menu après LEFT
-    ecran.title("STOPPED");
-    ecran.subtitle("Back to menu");
+    ecran.title("ARRÊTÉ");
+    ecran.subtitle("Retour au menu");
     ecran.show();
     delay(1000);
   } else {
     // L'entrée dans le mode scanner efface le relevé précédent, après confirmation.
-    const char* const CHOIX_FLASH[] = {"KEEP FILE", "ERASE IT"};
-    if (flashNonVide() && choisir("FLASH NOT EMPTY", CHOIX_FLASH, 2) == 0) {
+    const char* const CHOIX_FLASH[] = {"CONSERVER", "EFFACER"};
+    if (flashNonVide() && choisir("FLASH NON VIDE", CHOIX_FLASH, 2) == 0) {
       return;                             // fichier gardé : retour au menu
     }
     scanner();
@@ -294,8 +294,8 @@ void loop() {
     char points[16];                      // résumé, puis retour au menu
     snprintf(points, sizeof points, "%d points", pointId);
     ecran.clear();
-    ecran.title("SAVED!");
-    ecran.subtitle(points, "RSSI_MAP.CSV", "RIGHT: menu");
+    ecran.title("ENREGISTRÉ !");
+    ecran.subtitle(points, "RSSI_MAP.CSV", "DROITE : menu");
     ecran.show();
     while (!appuye(SteamiButton::RIGHT)) delay(100);
     attendreRelache(SteamiButton::RIGHT);

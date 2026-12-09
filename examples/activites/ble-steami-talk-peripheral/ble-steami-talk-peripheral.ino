@@ -92,7 +92,7 @@ void copier(char* destination, size_t taille, const char* source) {
 }
 
 void surConnexion(BLEDevice central) {
-  Serial.print("Connection from ");
+  Serial.print("Connexion de ");
   Serial.println(central.address());
   attenteNom = true;
   debutConnexion = millis();
@@ -109,7 +109,7 @@ void surEcriture(BLEDevice central, BLECharacteristic caracteristique) {
   Client& c = clients[nbClients++];
   copier(c.adresse, sizeof c.adresse, central.address().c_str());
   copier(c.nom, sizeof c.nom, recu);
-  Serial.print("Client name received: ");
+  Serial.print("Nom du client reçu : ");
   Serial.println(recu);
 }
 
@@ -129,7 +129,7 @@ void surDeconnexion(BLEDevice central) {
 // Liste des clients sans le préfixe commun : sur 240 px, "> Client-XXXX" serait coupé.
 void afficherClients() {
   if (nbClients == 0) {
-    ecran.text("No device", SteamiAt::CENTER);
+    ecran.text("Aucun appareil", SteamiAt::CENTER);
     return;
   }
   const char* noms[MAX_CLIENTS];
@@ -146,10 +146,10 @@ void setup() {
   boutons.begin();
   capteur.begin();
   if (!BLE.begin()) {
-    Serial.println("BLE unavailable: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   nomDepuisMac("STeaMi", nom, sizeof nom);
-  Serial.print("Device name: ");
+  Serial.print("Nom de la carte : ");
   Serial.println(nom);
 
   BLE.setDeviceName(nom);
@@ -175,7 +175,7 @@ void loop() {
 
   if (attenteNom && millis() - debutConnexion >= DELAI_NOM_MS) {
     attenteNom = false;
-    Serial.println("No client name received.");
+    Serial.println("Aucun nom de client reçu.");
   }
 
   // Distance chaque seconde, notifiée aux clients abonnés.

@@ -5,11 +5,11 @@
 // advertizing, un fichier .cpp chacun ici).
 //
 // A et B parcourent le menu, MENU entre dans un sous-menu ; dans un sous-menu,
-// MENU choisit l'élément, EXIT (ou MENU dans les démos) revient au menu.
-// Textes à l'écran et messages du port série en anglais, comme l'original.
+// MENU choisit l'élément, QUITTER (ou MENU dans les démos) revient au menu.
+// Textes à l'écran et messages du port série en français, comme l'original.
 //
 // Sur une V1c, le capteur de lumière et de gestes (APDS-9960) manque :
-// SENSORS affiche « Lum: 0 » et GESTURE affiche « No sensor ».
+// CAPTEURS affiche « Lum: 0 » et GESTES affiche « Pas de capteur ».
 //
 // Écarts avec l'original : la boucle d'asyncio devient des sous-menus qui
 // attendent un bouton (SteamiButtons::waitForPress, qui demande de relâcher le
@@ -19,7 +19,7 @@
 
 #include "demo.h"
 
-const char* const MENU_ITEMS[] = {"LED", "BUTTON", "BUZZER", "SENSORS", "GESTURE", "SCREEN", "BLE"};
+const char* const MENU_ITEMS[] = {"LED", "BOUTONS", "BUZZER", "CAPTEURS", "GESTES", "ÉCRAN", "BLE"};
 const int MENU_COUNT = sizeof MENU_ITEMS / sizeof MENU_ITEMS[0];
 
 int menuIndex = 0;
@@ -67,7 +67,7 @@ void loop() {
     menuIndex++;
   } else if (btn == SteamiButton::MENU) {
     runMenu(menuIndex);
-    Serial.println("--- MAIN ---");
+    Serial.println("--- MENU PRINCIPAL ---");
   }
   menuIndex = wrapIndex(menuIndex, MENU_COUNT);
 }

@@ -103,7 +103,7 @@ void remember(const char* name, int value) {
 }
 
 void startScan() {
-  Serial.println("BLE Task: Scanning...");
+  Serial.println("Tâche BLE : scan en cours...");
   BLE.scan(true);                          // scan actif, avec les doublons
   phase = SCANNING;
   phaseStart = millis();
@@ -121,9 +121,9 @@ void listen() {
       if (manLen == 2) {
         int distance = (int16_t)(man[0] | (man[1] << 8));  // struct.unpack("h")
         remember(name.c_str(), distance);
-        Serial.print("Received from ");
+        Serial.print("Reçu de ");
         Serial.print(name);
-        Serial.print(": ");
+        Serial.print(" : ");
         Serial.print(distance);
         Serial.println(" mm");
       }
@@ -131,9 +131,9 @@ void listen() {
         forwardedPresence = (int8_t)man[0];  // struct.unpack("b")
         hasPresence = true;
         remember(name.c_str(), forwardedPresence);
-        Serial.print("Received presence from ");
+        Serial.print("Présence reçue de ");
         Serial.print(name);
-        Serial.print(": ");
+        Serial.print(" : ");
         Serial.println(forwardedPresence);
       }
     }
@@ -166,7 +166,7 @@ void bleTask() {
         break;
       }
       Serial.print(DEVICE_NAME);
-      Serial.print(" advertising presence: ");
+      Serial.print(" annonce la présence : ");
       Serial.println(forwardedPresence);
       {
         // Indicateur lumineux selon la présence
@@ -191,7 +191,7 @@ void bleTask() {
     case ADVERTISING:
       if (now - phaseStart < ADV_MS) break;
       BLE.stopAdvertise();
-      Serial.println("Advertisement timeout.");
+      Serial.println("Annonce expirée.");
       ledsOff();
       hasPresence = false;
       phase = ADV_PAUSE;
@@ -254,10 +254,10 @@ void setup() {
   pinMode(LED_GREEN, OUTPUT);
   pinMode(LED_BLUE, OUTPUT);
   ledsOff();
-  Serial.print("Device name: ");
+  Serial.print("Nom de la carte : ");
   Serial.println(DEVICE_NAME);
   if (!BLE.begin()) {
-    Serial.println("BLE init failed: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(ADV_INTERVAL);

@@ -112,9 +112,9 @@ void ecouter() {
       if (donnees && longueur == 2) {
         int16_t distance = (int16_t)(donnees[0] | (donnees[1] << 8));
         noter(nomCarte.c_str(), distance);
-        Serial.print("Received from ");
+        Serial.print("Reçu de ");
         Serial.print(nomCarte);
-        Serial.print(": ");
+        Serial.print(" : ");
         Serial.print(distance);
         Serial.println(" mm");
       }
@@ -135,9 +135,9 @@ void radio() {
   if (millis() - debutEtape < dureeEtape) return;
   switch (etape) {
     case PAUSE_ANNONCE:
-      Serial.println("BLE Task: Starting scan...");
+      Serial.println("Tâche BLE : début du scan...");
       BLE.scan(true);
-      Serial.println("BLE Task: Scanning...");
+      Serial.println("Tâche BLE : scan en cours...");
       passerA(ECOUTE, DUREE_ECOUTE_MS);
       break;
     case ECOUTE:
@@ -145,7 +145,7 @@ void radio() {
       passerA(PAUSE_ECOUTE, DUREE_ECOUTE_MS + 50);
       break;
     case PAUSE_ECOUTE:
-      Serial.println("BLE Task: Advertising...");
+      Serial.println("Tâche BLE : annonce en cours...");
       annonce.setRawData(trame, construireTrame((int16_t)distanceLocale));
       BLE.setAdvertisingData(annonce);
       BLE.advertise();
@@ -153,7 +153,7 @@ void radio() {
       break;
     case ANNONCE:
       BLE.stopAdvertise();
-      Serial.println("Advertisement timeout (non-connectable).");
+      Serial.println("Annonce expirée (non connectable).");
       passerA(PAUSE_ANNONCE, 200);
       break;
   }
@@ -170,8 +170,8 @@ void dessiner() {
   // Nom de la carte et distance locale
   ecran.text(nom, SteamiAt::N);
   char ligne[24];
-  snprintf(ligne, sizeof ligne, "Me: %d", distanceLocale);
-  ecran.text(ligne, centrer("Me: XXX"), 34 * ecran.width() / 128);  // y = u(34)
+  snprintf(ligne, sizeof ligne, "Moi : %d", distanceLocale);
+  ecran.text(ligne, centrer("Moi : XXX"), 34 * ecran.width() / 128);  // y = u(34)
 
   // Les cartes entendues le plus récemment
   bool montree[MAX_CARTES] = {false};
@@ -200,10 +200,10 @@ void setup() {
   ecran.begin();                          // en premier : l'image de l'écran demande beaucoup de RAM
   capteur.begin();
   if (!BLE.begin()) {
-    Serial.println("BLE unavailable: check the radio stack of the board");
+    Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
   nomDepuisMac("STeaMi", nom, sizeof nom);
-  Serial.print("Device name: ");
+  Serial.print("Nom de la carte : ");
   Serial.println(nom);
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(INTERVALLE_ANNONCE);
