@@ -91,7 +91,7 @@ void afficherEcart(const char* nom, float courant, float temoin) {
   Serial.print(courant, 2);
   Serial.print(" mA soit ");
   Serial.print(courant - temoin, 2);
-  Serial.println(" mA d'ecart avec temoin");
+  Serial.println(" mA d'écart avec témoin");
 }
 
 void setup() {
@@ -142,8 +142,8 @@ void loop() {
   afficherLignes(lignes, 8);
   ecran.show();
 
-  Serial.println("========== Resultats ==========");
-  Serial.print("Temoin : ");
+  Serial.println("========== Résultats ==========");
+  Serial.print("Témoin : ");
   Serial.print(temoin, 2);
   Serial.println(" mA");
   afficherEcart("Rouge: ", rouge, temoin);

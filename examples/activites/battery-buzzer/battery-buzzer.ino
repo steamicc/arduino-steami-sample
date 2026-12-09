@@ -144,7 +144,7 @@ void setup() {
       float courant = mesurerMoyenne(f, d);
       Serial.print("Fréq : ");
       Serial.print(f);
-      Serial.print(" Hz | Duree: ");
+      Serial.print(" Hz | Durée: ");
       Serial.print(d);
       Serial.print(" ms | Conso: ");
       Serial.print(courant, 2);
@@ -155,7 +155,7 @@ void setup() {
       ecran.clear();
       String lignes[] = {
           "Fréq : " + String(f) + "Hz",
-          "Duree: " + String(d) + "ms",
+          "Durée: " + String(d) + "ms",
           "Conso: " + String(courant, 1) + "mA",
           "Diff : " + String(courant - temoin, 1) + "mA",
       };

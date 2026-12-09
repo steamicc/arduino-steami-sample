@@ -91,7 +91,7 @@ void waitForMenu() {
   }
 }
 
-// Ecran de menu
+// Écran de menu
 void menuScreen() {
   ecran.clear();
   ecran.text("SERPENT ROND", SteamiAt::CENTER, STEAMI_WHITE);
@@ -108,7 +108,7 @@ void nouvellePomme(int& pommeX, int& pommeY) {
   } while (!inCircle(pommeX, pommeY) || dansSerpent(pommeX, pommeY, longueur));
 }
 
-// Ecran de jeu : rend le score à la fin de la partie
+// Écran de jeu : rend le score à la fin de la partie
 int gameScreen() {
   // Initialisation du serpent
   teteIndex = 0;

@@ -142,7 +142,7 @@ void afficherEcart(const char* nom, float courant, float temoin) {
   Serial.print(courant, 2);
   Serial.print(" mA soit ");
   Serial.print(courant - temoin, 2);
-  Serial.println(" mA d'ecart du temoin");
+  Serial.println(" mA d'écart du témoin");
 }
 
 void setup() {
@@ -166,9 +166,9 @@ void setup() {
 
 void loop() {
   // Test 1 : témoin
-  Serial.println(">> TEMOIN (repos)");
+  Serial.println(">> TÉMOIN (repos)");
   float temoin = mesurerMoyenne();
-  Serial.print("[TEMOIN] Consommation : ");
+  Serial.print("[TÉMOIN] Consommation : ");
   Serial.print(temoin, 2);
   Serial.println(" mA");
 

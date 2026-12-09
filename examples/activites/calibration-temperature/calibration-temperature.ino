@@ -188,7 +188,7 @@ void setup() {
     Serial.print("Pas de capteur de température : le ");
     Serial.print(nom);
     Serial.println(" ne répond pas.");
-    String l[] = {"Pas de capteur", "de temperature"};
+    String l[] = {"Pas de capteur", "de température"};
     afficher(l, 2);
     while (true) {
       delay(1000);
@@ -219,7 +219,7 @@ void setup() {
     Serial.print(enregistree.offset, 2);
     Serial.println(" °C.");
     Serial.println("Ce programme ne l'applique pas : il mesure le capteur seul.");
-    String cal[] = {"Calibration", "enregistree", "non appliquee"};
+    String cal[] = {"Calibration", "enregistrée", "non appliquée"};
     afficher(cal, 3);
     delay(2000);
   } else {
@@ -247,7 +247,7 @@ void loop() {
       Serial.print("Mesure : ");
       Serial.print(m, 2);
       Serial.println(" °C");
-      String l[] = {"Carte (C)", nombre(m, 1), "MENU : reference"};
+      String l[] = {"Carte (C)", nombre(m, 1), "MENU : référence"};
       afficher(l, 3);
     } else {
       Serial.print("Mesure : ");
@@ -255,7 +255,7 @@ void loop() {
       Serial.print(" °C, corrigée : ");
       Serial.print(corriger(m), 2);
       Serial.println(" °C");
-      String l[] = {"Carte " + nombre(m, 1), "Corrige (C)", nombre(corriger(m), 1),
+      String l[] = {"Carte " + nombre(m, 1), "Corrigé (C)", nombre(corriger(m), 1),
                     "MENU : point"};
       afficher(l, 4);
     }
@@ -270,7 +270,7 @@ void loop() {
       nbPoints = 0;
     }
     float depart = roundf(m * 10) / 10;
-    float reference = saisirValeur("Thermometre", depart, PAS_C, "C", 1);
+    float reference = saisirValeur("Thermomètre", depart, PAS_C, "C", 1);
     points[nbPoints][0] = m;
     points[nbPoints][1] = reference;
     nbPoints++;
@@ -285,7 +285,7 @@ void loop() {
       Serial.print(" °C : écart = ");
       Serial.print(ecart, 2);
       Serial.println(" °C.");
-      String l[] = {"Ecart (C)", nombre(ecart, 2)};
+      String l[] = {"Écart (C)", nombre(ecart, 2)};
       afficher(l, 2);
     } else {
       float g, d;

@@ -172,7 +172,7 @@ void setup() {
     Serial.print(decalageEnregistre, 1);
     Serial.println(" dB.");
     Serial.println("Ce programme la retire : il mesure le microphone seul.");
-    String cal[] = {"Calibration", "enregistree", "non appliquee"};
+    String cal[] = {"Calibration", "enregistrée", "non appliquée"};
     afficher(cal, 3);
     delay(2000);
   } else {
@@ -199,7 +199,7 @@ void loop() {
     Serial.print("Mesure moyenne : ");
     Serial.print(m, 1);
     Serial.println(" dB SPL");
-    float reference = saisirValeur("Sonometre", roundf(m), PAS_DB, "dB", 0);
+    float reference = saisirValeur("Sonomètre", roundf(m), PAS_DB, "dB", 0);
     ecart = m - reference;
     Serial.print("Mesure ");
     Serial.print(m, 1);
@@ -208,7 +208,7 @@ void loop() {
     Serial.print(" dB : écart = ");
     Serial.print(nombre(ecart, 1, true));
     Serial.println(" dB.");
-    String l[] = {"Ecart (dB)", nombre(ecart, 1, true)};
+    String l[] = {"Écart (dB)", nombre(ecart, 1, true)};
     afficher(l, 2);
     delay(3000);
   }
@@ -220,7 +220,7 @@ void loop() {
         String l[] = {"Mesure (dB)", String(niveau, 1), "MENU : mesurer"};
         afficher(l, 3);
       } else {
-        String l[] = {"Mesure " + String(niveau, 1), "Corrige (dB)", String(niveau - ecart, 1),
+        String l[] = {"Mesure " + String(niveau, 1), "Corrigé (dB)", String(niveau - ecart, 1),
                       "MENU : refaire"};
         afficher(l, 4);
       }

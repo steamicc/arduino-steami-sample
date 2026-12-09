@@ -17,7 +17,7 @@
 //
 // Bogues du programme MicroPython corrigés : le choix du menu n'était pas recadré
 // quand la liste rétrécissait (MENU arrêtait alors le programme), et une nouvelle
-// série « Connecte » partait chaque seconde avant la fin de la précédente.
+// série « Connecté » partait chaque seconde avant la fin de la précédente.
 //
 // Mesures valables sur batterie, USB débranché : avec l'USB, la jauge voit la charge
 // (courant positif). Le courant est négatif en décharge, le croquis change son signe
@@ -56,7 +56,7 @@ struct Mesure {
   bool active;
 };
 
-Mesure mesureCourante;   // « Scan » ou « Connecte »
+Mesure mesureCourante;   // « Scan » ou « Connecté »
 Mesure mesureConnexion;  // « Connexion »
 
 void demarrerMesure(Mesure& m, const char* nom, unsigned long duree) {
@@ -196,7 +196,7 @@ void connecter() {
     revenirAuScan();
     return;
   }
-  Serial.print("Nom envoye : ");
+  Serial.print("Nom envoyé : ");
   Serial.println(nomCarte);
   connecte = true;
   prochaineLecture = millis();
@@ -210,7 +210,7 @@ void deconnecte() {
 // Lit la distance du périphérique et l'affiche.
 void lireDistance() {
   if (!mesureCourante.active) {
-    demarrerMesure(mesureCourante, "Connecte", 1000);
+    demarrerMesure(mesureCourante, "Connecté", 1000);
   }
   if (!distanceCar.read() || distanceCar.valueLength() < 2) {
     Serial.println("Erreur de lecture");

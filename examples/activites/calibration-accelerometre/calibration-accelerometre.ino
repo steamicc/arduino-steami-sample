@@ -166,7 +166,7 @@ void setup() {
   imu = Steami.ism330dl();
   if (imu == nullptr) {
     Serial.println("Pas d'accéléromètre : l'ISM330DL ne répond pas.");
-    String l[] = {"Pas", "d'accelerometre"};
+    String l[] = {"Pas", "d'accéléromètre"};
     afficher(l, 2);
     while (true) {
       delay(1000);
@@ -184,21 +184,21 @@ void setup() {
     Serial.print(enregistree.offsetZ, 3);
     Serial.println(" g.");
     Serial.println("Ce programme ne l'applique pas : il mesure le capteur seul.");
-    String cal[] = {"Calibration", "enregistree", "non appliquee"};
+    String cal[] = {"Calibration", "enregistrée", "non appliquée"};
     afficher(cal, 3);
     delay(2000);
   } else {
     Serial.println("Aucune calibration de l'accéléromètre n'est enregistrée sur la carte.");
   }
 
-  String l[] = {"A plat", "ecran en haut", "A : mesurer"};
+  String l[] = {"À plat", "écran en haut", "A : mesurer"};
   afficher(l, 3);
   Serial.println("Poser la carte à plat, écran vers le haut, puis appuyer sur A.");
 }
 
 // Bouton B, pour le lycée : mesure de z écran vers le bas, puis gain et décalage de z.
 void mesurerEcranEnBas() {
-  String attente[] = {"Ecran en bas", "Mesure...", "ne pas bouger"};
+  String attente[] = {"Écran en bas", "Mesure...", "ne pas bouger"};
   afficher(attente, 3);
   delay(2000);  // le temps de retourner la carte
   float m[3];
@@ -227,7 +227,7 @@ void mesurerEcranEnBas() {
     Serial.print(" décalage=");
     Serial.print(decalage, 4);
     Serial.println(" g.");
-    String l[] = {"Axe z", "gain " + String(gain, 4), "dec. " + nombre(decalage, 4)};
+    String l[] = {"Axe z", "gain " + String(gain, 4), "déc. " + nombre(decalage, 4)};
     afficher(l, 3);
   }
   delay(4000);
@@ -254,7 +254,7 @@ void loop() {
     imprimer("Mesure (g)   ", m);
     imprimer("Référence (g)", REFERENCE);
     imprimer("Écart (g)    ", ecart);
-    String l[] = {"Ecart (g)", "x " + nombre(ecart[0], 3), "y " + nombre(ecart[1], 3),
+    String l[] = {"Écart (g)", "x " + nombre(ecart[0], 3), "y " + nombre(ecart[1], 3),
                   "z " + nombre(ecart[2], 3)};
     afficher(l, 4);
     delay(3000);
@@ -275,7 +275,7 @@ void loop() {
     SteamiISM330DL::Vector3 v = lire();
     float c[3] = {v.x - ecart[0], v.y - ecart[1], v.z - ecart[2]};
     if (!isnan(c[0]) && !isnan(c[1]) && !isnan(c[2])) {
-      String l[] = {"Corrige (g)", "x " + nombre(c[0], 3), "y " + nombre(c[1], 3),
+      String l[] = {"Corrigé (g)", "x " + nombre(c[0], 3), "y " + nombre(c[1], 3),
                     "z " + nombre(c[2], 3), "A : refaire"};
       afficher(l, 5);
     }

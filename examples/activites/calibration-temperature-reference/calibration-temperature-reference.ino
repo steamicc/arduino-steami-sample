@@ -233,7 +233,7 @@ void setup() {
   boutons.begin();
 
   if (!Steami.begin()) {
-    String l[] = {"Revision", "inconnue"};
+    String l[] = {"Révision", "inconnue"};
     arreter("Révision de carte inconnue : appeler Steami.begin(SteamiRelease::V1C) (ou V1B, V1A).", l,
             2);
   }
@@ -287,7 +287,7 @@ void setup() {
         String l[] = {"Mesure", "impossible"};
         afficher(l, 2);
       } else {
-        String l[] = {"Carte (C)", nombre(mesure, 1), "MENU : reference"};
+        String l[] = {"Carte (C)", nombre(mesure, 1), "MENU : référence"};
         afficher(l, 3);
       }
     }
@@ -315,10 +315,10 @@ void setup() {
   Serial.print(NB_MESURES);
   Serial.println(" s)");
 
-  float reference = saisirValeur("Thermometre", roundf(mesure * 10) / 10, PAS_C, "C", 1);
+  float reference = saisirValeur("Thermomètre", roundf(mesure * 10) / 10, PAS_C, "C", 1);
   float decalage = reference - mesure;
   if (fabsf(decalage) > DECALAGE_MAX_C) {
-    String l[] = {"Decalage", "trop grand", "rien ecrit"};
+    String l[] = {"Décalage", "trop grand", "rien écrit"};
     Serial.print("Décalage de ");
     if (decalage >= 0) {
       Serial.print("+");
@@ -334,13 +334,13 @@ void setup() {
   Serial.print(" °C : décalage à enregistrer = ");
   Serial.print(texte);
   Serial.println(" °C (gain 1).");
-  String choix[] = {"Decalage", texte + " C", "A : enregistrer", "B : annuler"};
+  String choix[] = {"Décalage", texte + " C", "A : enregistrer", "B : annuler"};
   afficher(choix, 4);
 
   while (true) {
     SteamiButton touche = boutons.waitForPress();
     if (touche == SteamiButton::B) {
-      String l[] = {"Annule"};
+      String l[] = {"Annulé"};
       arreter("Annulé : rien n'a été écrit.", l, 1);
     }
     if (touche == SteamiButton::A) {
@@ -355,7 +355,7 @@ void setup() {
     config->clearTemperatureCalibration(STEAMI_CONFIG_SENSOR_HTS221);
   }
   if (!saveConfig(*config)) {
-    String l[] = {"Echec"};
+    String l[] = {"Échec"};
     arreter("Échec de l'enregistrement.", l, 1);
   }
 
@@ -372,7 +372,7 @@ void setup() {
   Serial.print(" décalage=");
   Serial.print(relu);
   Serial.println(" °C.");
-  String l[] = {"Enregistre", relu + " C"};
+  String l[] = {"Enregistré", relu + " C"};
   afficher(l, 2);
 }
 
