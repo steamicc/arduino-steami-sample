@@ -1,0 +1,16 @@
+# Fiches I-Novmicro #2
+
+Croquis Arduino des fiches du projet I-Novmicro #2 (action EXAO) du wiki du LAB, adaptées de
+[Let's STEAM](https://github.com/steamicc) (CC BY-SA 4.0). Ce sont les jumeaux des programmes
+MicroPython de
+[micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample/tree/main/examples/inovmicro) : même scénario, mêmes
+constantes, mêmes lignes sur la console série.
+
+| Fiche | Titre | Croquis | Montage |
+| --- | --- | --- | --- |
+| i01 | Faire clignoter une LED | `i01-led` | aucun |
+| i02 | Construire un premier circuit sur breadboard | `i02-premier-circuit-breadboard` | breadboard, 3 LED sur P6, P7, P8 |
+| i03 | Utiliser des boutons-poussoirs | `i03-boutons` | aucun |
+| i05 | Contrôler avec un potentiomètre | `i05-potentiometre` | potentiomètre sur P3, LED sur P10 |
+| i06 | Envoyer des messages en code Morse | `i06-code-morse` | aucun |
+| i13 | Animer avec un servomoteur | `i13-servomoteur` | servo sur P10, alimentation 5 V externe |
