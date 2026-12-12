@@ -4,7 +4,7 @@
 // Jumeau du programme MicroPython i09-inclinaison de micropython-steami-sample :
 // https://github.com/steamicc/micropython-steami-sample/tree/main/examples/inovmicro/i09-inclinaison
 //
-// Affiche sur l'écran, toutes les 200 ms, l'orientation de la carte en titre et les accélérations
+// Affiche sur l'écran, toutes les 200 ms, l'orientation de la carte et, en dessous, les accélérations
 // selon les axes X, Y et Z en g (immobile, la norme vaut environ 1 g sous l'effet de la pesanteur ;
 // à plat, écran vers le haut, Z vaut environ -1 g). Un bip retentit dès que la norme dépasse
 // SEUIL_CHOC (1,5 g).
@@ -40,18 +40,17 @@ void setup() {
 
 void loop() {
   SteamiVector mesure = accelerometre.read();
-  char ligne[16];
+  char ligneX[16];
+  char ligneY[16];
+  char ligneZ[16];
+  formaterAxe(ligneX, sizeof(ligneX), 'X', mesure.x);
+  formaterAxe(ligneY, sizeof(ligneY), 'Y', mesure.y);
+  formaterAxe(ligneZ, sizeof(ligneZ), 'Z', mesure.z);
 
   ecran.clear();
-  ecran.title(accelerometre.orientation());
-
-  formaterAxe(ligne, sizeof(ligne), 'X', mesure.x);
-  ecran.text(ligne, SteamiAt::NW);
-  formaterAxe(ligne, sizeof(ligne), 'Y', mesure.y);
-  ecran.text(ligne, SteamiAt::W);
-  formaterAxe(ligne, sizeof(ligne), 'Z', mesure.z);
-  ecran.text(ligne, SteamiAt::SW);
-
+  ecran.title("Inclinaison");
+  ecran.text(accelerometre.orientation(), SteamiAt::CENTER);
+  ecran.subtitle(ligneX, ligneY, ligneZ);
   ecran.show();
 
   if (accelerometre.strength() > SEUIL_CHOC) {
