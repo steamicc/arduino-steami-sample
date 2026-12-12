@@ -250,3 +250,28 @@ def test_only_unknown_sketch_fails(env) -> None:
     result = run(env, examples, tmp / "out", "--only", "NOPE/Rien")
     assert result.returncode != 0
     assert "FAIL NOPE/Rien" in result.stdout
+
+
+def test_shard_splits_sketches_across_workers(env) -> None:
+    _, _, tmp = env
+    examples = tmp / "examples"
+    for name in ("a", "b", "c", "d", "e"):
+        sketch(examples, "io", name)
+    out = tmp / "out"
+    r1 = run(env, examples, out, "--shard", "1/2")
+    r2 = run(env, examples, out, "--shard", "2/2")
+    assert r1.returncode == 0, r1.stdout + r1.stderr
+    assert r2.returncode == 0, r2.stdout + r2.stderr
+    assert "Total: 3 | Passed: 3 | Failed: 0" in r1.stdout
+    assert "Total: 2 | Passed: 2 | Failed: 0" in r2.stdout
+    for name in ("a", "b", "c", "d", "e"):
+        assert (out / "io" / f"{name}.bin").is_file()
+
+
+def test_invalid_shard_is_rejected(env) -> None:
+    _, _, tmp = env
+    examples = tmp / "examples"
+    sketch(examples, "io", "a")
+    assert run(env, examples, tmp / "out", "--shard", "0/2").returncode == 2
+    assert run(env, examples, tmp / "out", "--shard", "3/2").returncode == 2
+    assert run(env, examples, tmp / "out", "--shard", "nope").returncode == 2

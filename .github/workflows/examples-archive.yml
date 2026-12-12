@@ -147,9 +147,14 @@ jobs:
           path: ~/.arduino15
           key: arduino15-${{ runner.os }}-stm32-${{ steps.versions.outputs.core }}
 
+      - name: Install ccache
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ccache
+
       # Installs the core and the libraries at the versions of versions.json.
       - name: Compile every sketch
-        run: scripts/compile-examples.sh build/bins
+        run: |
+          scripts/compile-examples.sh build/bins
+          ccache -s || true
 
       - name: Build the archive
         run: python3 scripts/build-examples-archive.py --bins build/bins --tag "$TAG" --out "steami-exemples-${TAG}.zip"

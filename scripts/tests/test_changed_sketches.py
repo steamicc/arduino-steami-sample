@@ -79,8 +79,28 @@ def test_folder_without_its_ino_is_still_selected(root: Path) -> None:
     assert select(["examples/premiers-programmes/x/x.ino"], root)["sketches"] == ["premiers-programmes/x"]
 
 
+def test_markdown_under_examples_changes_nothing(root: Path) -> None:
+    changed = [
+        "examples/README.md",
+        "examples/premiers-programmes/README.md",
+        "examples/premiers-programmes/clignoter-led/README.md",
+    ]
+    assert select(changed, root) == {"all": False, "sketches": []}
+
+
+def test_sketch_and_page_readme_selects_only_that_sketch(root: Path) -> None:
+    changed = [
+        "examples/premiers-programmes/README.md",
+        "examples/premiers-programmes/clignoter-led/clignoter-led.ino",
+    ]
+    assert select(changed, root) == {
+        "all": False,
+        "sketches": ["premiers-programmes/clignoter-led"],
+    }
+
+
 def test_other_path_under_examples_compiles_all(root: Path) -> None:
-    assert select(["examples/README.md"], root)["all"] is True
+    assert select(["examples/stray.txt"], root)["all"] is True
 
 
 @pytest.mark.parametrize(
