@@ -12,12 +12,15 @@
 // le delay() qui attend la fin de sa durée. Le croquis teste « a été appuyé » (wasPressed) : un
 // appui pendant un signal est retenu et joué après.
 //
+// Un croquis n'a pas de commande d'arrêt : il tourne tant que la carte est alimentée, et jusqu'à ce
+// qu'un autre programme le remplace.
+//
 // Matériel : le buzzer et les boutons A et B de la carte, sur toutes les révisions. Aucun montage.
 // Bibliothèque STeaMi 0.75.0 ou plus récente.
 
 #include <STeaMi.h>
 
-const uint32_t FREQUENCE = 440;   // un La, en hertz
+const uint32_t FREQUENCE = 440;    // un La, en hertz
 const uint32_t DUREE_POINT = 100;  // en millisecondes (codage Morse standard)
 const uint32_t DUREE_TIRET = 300;
 

@@ -22,7 +22,7 @@
 
 #include <STeaMi.h>
 
-const uint32_t PAUSE = 20;           // millisecondes entre deux lectures
+const uint32_t PAUSE = 20;               // millisecondes entre deux lectures
 const uint8_t TOURS_PAR_AFFICHAGE = 10;  // une ligne sur la console tous les 10 tours, soit toutes les 200 ms
 
 uint32_t tour = 0;

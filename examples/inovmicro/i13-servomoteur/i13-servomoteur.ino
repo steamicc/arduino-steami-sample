@@ -38,7 +38,9 @@ void reglerServo(int angle) {
 
 void setup() {
   Serial.begin(115200);
-  servo.attach(P10, 600, 2500);
+  // Impulsions de 600 à 2500 µs. Le dernier argument est la position de départ (-90°) : sans lui, le
+  // servo partirait d'abord vers 1500 µs, près du centre.
+  servo.attach(P10, 600, 2500, 600);
 }
 
 void loop() {
