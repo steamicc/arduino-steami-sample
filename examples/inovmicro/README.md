@@ -26,3 +26,7 @@ constantes, mêmes lignes sur la console série.
 | i11 | Afficher un thermomètre très lisible | `i11-thermometre` | aucun |
 | i12 | Fabriquer une alarme de mouvement | `i12-alarme-mouvement` | aucun |
 | i13 | Animer avec un servomoteur | `i13-servomoteur` | servo sur P10, alimentation 5 V externe |
+| i14 | Fabriquer un minuteur électronique | `i14-minuteur` | aucun |
+| i15 | Collecter des données avec la STeaMi | `i15-collecte-donnees` | aucun |
+| t03, t04, t05 | Premier programme avec Thonny, VS Code et Vittascience | `premier-programme` | aucun |
+| t06 | Découvrir les bases de MicroPython | `t06-bases-micropython` | aucun |
