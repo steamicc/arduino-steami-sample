@@ -13,4 +13,11 @@ constantes, mêmes lignes sur la console série.
 | i03 | Utiliser des boutons-poussoirs | `i03-boutons` | aucun |
 | i05 | Contrôler avec un potentiomètre | `i05-potentiometre` | potentiomètre sur P3, LED sur P10 |
 | i06 | Envoyer des messages en code Morse | `i06-code-morse` | aucun |
+| i07 | Composer une mélodie | `i07-musique` | aucun |
+| i07 | Composer une mélodie : Super Mario Bros | `i07-musique-mario` | aucun |
+| i07 | Composer une mélodie : Pac-Man | `i07-musique-pacman` | aucun |
+| i07 | Composer une mélodie : Kirby | `i07-musique-kirby` | aucun |
+| i07 | Composer une mélodie : Zelda | `i07-musique-zelda` | aucun |
+| i08 | Fabriquer un thérémine | `i08-theremine` | aucun |
+| i08 | Fabriquer un thérémine : avec l'écran | `i08-theremine-ecran` | aucun |
 | i13 | Animer avec un servomoteur | `i13-servomoteur` | servo sur P10, alimentation 5 V externe |
