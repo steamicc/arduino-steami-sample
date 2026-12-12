@@ -24,15 +24,17 @@ SteamiScreen ecran;
 SteamiButtons boutons;
 
 void afficherMenu() {
-  char ligne[16];
+  char ligneA[16];
+  char ligneB[16];
+  char ligneMenu[16];
+  snprintf(ligneA, sizeof(ligneA), "A : %d min", MINUTES_COQUE);
+  snprintf(ligneB, sizeof(ligneB), "B : %d min", MINUTES_MOLLET);
+  snprintf(ligneMenu, sizeof(ligneMenu), "MENU : %d min", MINUTES_DUR);
+
   ecran.clear();
   ecran.title("Minuteur");
-  snprintf(ligne, sizeof(ligne), "A : %d min", MINUTES_COQUE);
-  ecran.text(ligne, SteamiAt::NW);
-  snprintf(ligne, sizeof(ligne), "B : %d min", MINUTES_MOLLET);
-  ecran.text(ligne, SteamiAt::W);
-  snprintf(ligne, sizeof(ligne), "MENU : %d min", MINUTES_DUR);
-  ecran.text(ligne, SteamiAt::SW);
+  ecran.text("Choisir :", SteamiAt::CENTER);
+  ecran.subtitle(ligneA, ligneB, ligneMenu);
   ecran.show();
 }
 
