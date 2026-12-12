@@ -14,14 +14,14 @@
 # the script then exits with a non-zero code.
 #
 # Usage:
-#   scripts/compile-examples.sh DIR [--examples EXAMPLES_DIR] [--only page/example]...
+#   scripts/compile-examples.sh DIR [--examples EXAMPLES_DIR] [--only page/example]... [--shard K/N]
 
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 examples_dir="$script_dir/../examples"
 
-usage="Usage: $0 DIR [--examples EXAMPLES_DIR] [--only page/example]..."
+usage="Usage: $0 DIR [--examples EXAMPLES_DIR] [--only page/example]... [--shard K/N]"
 if [ "$#" -lt 1 ]; then
     echo "$usage" >&2
     exit 2
@@ -29,6 +29,8 @@ fi
 out_arg="$1"
 shift
 only=()
+shard_index=0
+shard_total=0
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --examples)
@@ -39,6 +41,20 @@ while [ "$#" -gt 0 ]; do
         --only)
             [ "$#" -ge 2 ] || { echo "$usage" >&2; exit 2; }
             only+=("$2")
+            shift 2
+            ;;
+        --shard)
+            [ "$#" -ge 2 ] || { echo "$usage" >&2; exit 2; }
+            if [[ ! "$2" =~ ^([1-9][0-9]*)/([1-9][0-9]*)$ ]]; then
+                echo "error: invalid --shard '$2' (expected K/N with 1 <= K <= N)" >&2
+                exit 2
+            fi
+            shard_index="${BASH_REMATCH[1]}"
+            shard_total="${BASH_REMATCH[2]}"
+            if [ "$shard_index" -gt "$shard_total" ]; then
+                echo "error: invalid --shard '$2' (K must be <= N)" >&2
+                exit 2
+            fi
             shift 2
             ;;
         *)
@@ -94,7 +110,41 @@ passed=0
 failed=0
 log="$(mktemp)"
 build_dir="$(mktemp -d)"
-trap 'rm -rf "$log" "$build_dir"' EXIT
+ccache_bin=""
+trap 'rm -rf "$log" "$build_dir" "${ccache_bin:-}"' EXIT
+
+# When ccache is installed and the real STM32 ARM toolchain is present, wrap
+# arm-none-eabi-gcc and arm-none-eabi-g++ via --build-property compiler.path.
+# This avoids recompiling all ~70 STeaMi + STM32duinoBLE library objects on
+# every sketch while preserving exact flags and include paths per sketch.
+extra_compile_args=()
+if command -v ccache >/dev/null 2>&1; then
+    arduino_data="${ARDUINO_DIRECTORIES_DATA:-$HOME/.arduino15}"
+    real_compiler_bin=""
+    for candidate in "$arduino_data"/packages/STMicroelectronics/tools/xpack-arm-none-eabi-gcc/*/bin; do
+        if [ -x "$candidate/arm-none-eabi-g++" ]; then
+            real_compiler_bin="$candidate"
+        fi
+    done
+    if [ -n "$real_compiler_bin" ]; then
+        ccache_bin="$(mktemp -d)"
+        for tool in "$real_compiler_bin"/*; do
+            ln -s "$tool" "$ccache_bin/$(basename "$tool")"
+        done
+        for cc in arm-none-eabi-gcc arm-none-eabi-g++; do
+            rm -f "$ccache_bin/$cc"
+            cat >"$ccache_bin/$cc" <<EOF
+#!/usr/bin/env bash
+exec ccache "$real_compiler_bin/$cc" "\$@"
+EOF
+            chmod +x "$ccache_bin/$cc"
+        done
+        export CCACHE_DIR="${CCACHE_DIR:-$HOME/.cache/ccache}"
+        export CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-1G}"
+        extra_compile_args+=(--build-property "compiler.path=$ccache_bin/")
+        echo "Using ccache wrapper for $real_compiler_bin"
+    fi
+fi
 
 # Compile one sketch (id = page/example) and keep its binary as
 # $out_dir/page/example.bin.
@@ -111,8 +161,8 @@ compile_sketch() {
         return 1
     fi
     rm -rf "${build_dir:?}"/*
-    arduino-cli compile --fqbn "$fqbn" --output-dir "$build_dir" \
-        "$examples_dir/$id" >"$log" 2>&1 || return 1
+    arduino-cli compile --fqbn "$fqbn" ${extra_compile_args[@]+"${extra_compile_args[@]}"} \
+        --output-dir "$build_dir" "$examples_dir/$id" >"$log" 2>&1 || return 1
     mkdir -p "$out_dir/${id%/*}"
     cp "$build_dir/$name.ino.bin" "$out_dir/$id.bin" >>"$log" 2>&1
 }
@@ -131,20 +181,27 @@ run_sketch() {
     fi
 }
 
+sketches=()
 if [ "${#only[@]}" -gt 0 ]; then
-    for id in "${only[@]}"; do
-        run_sketch "$id"
-    done
+    sketches=("${only[@]}")
 else
     while IFS= read -r folder; do
         [ -n "$folder" ] || continue
-        run_sketch "${folder#"$examples_dir"/}"
+        sketches+=("${folder#"$examples_dir"/}")
     done < <(find "$examples_dir" -mindepth 2 -maxdepth 2 -type d | sort)
 fi
 
-echo "Total: $total | Passed: $passed | Failed: $failed"
-if [ "$total" -eq 0 ]; then
+if [ "${#sketches[@]}" -eq 0 ]; then
     echo "error: no sketch found in $examples_dir" >&2
     exit 1
 fi
+
+for idx in "${!sketches[@]}"; do
+    if [ "$shard_total" -gt 0 ] && [ $((idx % shard_total + 1)) -ne "$shard_index" ]; then
+        continue
+    fi
+    run_sketch "${sketches[$idx]}"
+done
+
+echo "Total: $total | Passed: $passed | Failed: $failed"
 [ "$failed" -eq 0 ]

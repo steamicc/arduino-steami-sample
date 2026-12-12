@@ -42,8 +42,8 @@ SHARED = {
 }
 
 # Files that cannot change the result of a sketch compilation (fnmatch
-# patterns; "*" also matches "/"). Markdown files under examples/ are not
-# listed: they are handled with the sketches.
+# patterns; "*" also matches "/"). Any Markdown file anywhere in the repo,
+# including examples/<page>/README.md, is ignored before inspecting examples/.
 SANS_EFFET = (
     "README*",
     "*.md",
@@ -70,6 +70,8 @@ def select(changed: list[str], root: Path) -> dict:
     for path in changed:
         if path in SHARED:
             return {"all": True, "sketches": []}
+        if any(fnmatch.fnmatchcase(path, pattern) for pattern in SANS_EFFET):
+            continue
         parts = path.split("/")
         if parts[0] == "examples":
             if len(parts) < 4:
@@ -78,8 +80,6 @@ def select(changed: list[str], root: Path) -> dict:
             # without its <example>.ino: --only then fails in the pull request.
             if (root / "examples" / parts[1] / parts[2]).is_dir():
                 sketches.add(f"{parts[1]}/{parts[2]}")
-            continue
-        if any(fnmatch.fnmatchcase(path, pattern) for pattern in SANS_EFFET):
             continue
         return {"all": True, "sketches": []}
     return {"all": False, "sketches": sorted(sketches)}
