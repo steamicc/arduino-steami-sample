@@ -11,6 +11,7 @@ constantes, mêmes lignes sur la console série.
 | i01 | Faire clignoter une LED | `i01-led` | aucun |
 | i02 | Construire un premier circuit sur breadboard | `i02-premier-circuit-breadboard` | breadboard, 3 LED sur P6, P7, P8 |
 | i03 | Utiliser des boutons-poussoirs | `i03-boutons` | aucun |
+| i04 | Mesurer la lumière ambiante | `i04-capteur-lumiere` | photorésistance et résistance de 10 kΩ sur P3 |
 | i05 | Contrôler avec un potentiomètre | `i05-potentiometre` | potentiomètre sur P3, LED sur P10 |
 | i06 | Envoyer des messages en code Morse | `i06-code-morse` | aucun |
 | i07 | Composer une mélodie | `i07-musique` | aucun |
@@ -20,4 +21,8 @@ constantes, mêmes lignes sur la console série.
 | i07 | Composer une mélodie : Zelda | `i07-musique-zelda` | aucun |
 | i08 | Fabriquer un thérémine | `i08-theremine` | aucun |
 | i08 | Fabriquer un thérémine : avec l'écran | `i08-theremine-ecran` | aucun |
+| i09 | Mesurer l'inclinaison | `i09-inclinaison` | aucun |
+| i10 | Afficher du texte sur l'écran | `i10-texte-ecran` | aucun |
+| i11 | Afficher un thermomètre très lisible | `i11-thermometre` | aucun |
+| i12 | Fabriquer une alarme de mouvement | `i12-alarme-mouvement` | aucun |
 | i13 | Animer avec un servomoteur | `i13-servomoteur` | servo sur P10, alimentation 5 V externe |
