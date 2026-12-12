@@ -2,9 +2,11 @@ name: CI
 
 # Compile the sketches a pull request can break with arduino-cli. The
 # toolchain versions come from versions.json (single source): nothing is
-# pinned in this file. The job always runs and reports, so the required check
-# is never pending; only its compile steps are skipped when no sketch is
-# concerned. The release compiles every sketch (examples-archive.yml).
+# pinned in this file. When only specific sketches changed, only those
+# sketches compile on a single runner; when a shared file changed (all=true),
+# the sketches are sharded across 4 parallel runners with ccache enabled.
+# The final `compile` job always runs and reports, keeping the required status
+# check name stable for the ruleset on main.
 
 on:
   pull_request:
@@ -17,11 +19,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The name of this job is the required status check of the ruleset on main:
-  # keep it stable.
-  compile:
-    name: compile
+  select:
+    name: select
     runs-on: ubuntu-latest
+    outputs:
+      all: ${{ steps.selection.outputs.all }}
+      sketches: ${{ steps.selection.outputs.sketches }}
+      compile: ${{ steps.selection.outputs.compile }}
+      shards: ${{ steps.selection.outputs.shards }}
+      shard_total: ${{ steps.selection.outputs.shard_total }}
     steps:
       # The merge commit of the pull request, with the whole history: the
       # selection runs git diff base...head and reads the working tree.
@@ -55,21 +61,42 @@ jobs:
           echo "$selection" | jq -e 'has("all") and has("sketches")' > /dev/null
           all="$(echo "$selection" | jq -r '.all')"
           sketches="$(echo "$selection" | jq -r '.sketches | join(" ")')"
-          if [ "$all" = "true" ] || [ -n "$sketches" ]; then
+          if [ "$all" = "true" ]; then
             compile=true
+            shards='[1,2,3,4]'
+            shard_total=4
+          elif [ -n "$sketches" ]; then
+            compile=true
+            shards='[1]'
+            shard_total=1
           else
             compile=false
+            shards='[]'
+            shard_total=0
             echo "::notice::No sketch to compile"
           fi
           {
             echo "all=$all"
             echo "sketches=$sketches"
             echo "compile=$compile"
+            echo "shards=$shards"
+            echo "shard_total=$shard_total"
           } >> "$GITHUB_OUTPUT"
+
+  compile-sketches:
+    name: compile (${{ matrix.shard }}/${{ needs.select.outputs.shard_total }})
+    needs: select
+    if: needs.select.outputs.compile == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.select.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Read the core and arduino-cli versions
         id: versions
-        if: steps.selection.outputs.compile == 'true'
         run: |
           set -euo pipefail
           core="$(python3 scripts/versions.py core)"
@@ -80,37 +107,66 @@ jobs:
       # Restore only: the cache is saved on main by examples-archive.yml. One
       # saved from a pull request would serve this pull request alone.
       - name: Restore the Arduino core
-        if: steps.selection.outputs.compile == 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.arduino15
           key: arduino15-${{ runner.os }}-stm32-${{ steps.versions.outputs.core }}
 
+      - name: Install ccache
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ccache
+
       - name: Install Arduino CLI
-        if: steps.selection.outputs.compile == 'true'
         uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2.1.0
         with:
           version: ${{ steps.versions.outputs.cli }}
 
       - name: Compile the selected sketches
-        if: steps.selection.outputs.compile == 'true'
         env:
-          ALL: ${{ steps.selection.outputs.all }}
-          SKETCHES: ${{ steps.selection.outputs.sketches }}
+          ALL: ${{ needs.select.outputs.all }}
+          SKETCHES: ${{ needs.select.outputs.sketches }}
+          SHARD: ${{ matrix.shard }}
+          SHARD_TOTAL: ${{ needs.select.outputs.shard_total }}
         run: |
           set -euo pipefail
-          only=()
-          if [ "$ALL" != "true" ]; then
+          args=()
+          if [ "$ALL" = "true" ]; then
+            args+=(--shard "$SHARD/$SHARD_TOTAL")
+          else
             for id in $SKETCHES; do
-              only+=(--only "$id")
+              args+=(--only "$id")
             done
           fi
-          scripts/compile-examples.sh build/bins "${only[@]}"
+          scripts/compile-examples.sh build/bins "${args[@]}"
+          ccache -s || true
 
       - name: Upload the binaries
-        if: steps.selection.outputs.compile == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: steami-exemples-bin
+          name: steami-exemples-bin-${{ matrix.shard }}
           path: build/bins
           if-no-files-found: error
+
+  # The name of this job is the required status check of the ruleset on main:
+  # keep it stable.
+  compile:
+    name: compile
+    needs: [select, compile-sketches]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify compilation results
+        env:
+          SELECT_RESULT: ${{ needs.select.result }}
+          NEED_COMPILE: ${{ needs.select.outputs.compile }}
+          COMPILE_RESULT: ${{ needs.compile-sketches.result }}
+        run: |
+          set -euo pipefail
+          if [ "$SELECT_RESULT" != "success" ]; then
+            echo "select job failed ($SELECT_RESULT)" >&2
+            exit 1
+          fi
+          if [ "$NEED_COMPILE" = "true" ] && [ "$COMPILE_RESULT" != "success" ]; then
+            echo "compile-sketches job failed ($COMPILE_RESULT)" >&2
+            exit 1
+          fi
+          echo "All compilation checks passed."
