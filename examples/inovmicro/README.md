@@ -1,8 +1,8 @@
 # Fiches I-Novmicro #2
 
-Croquis Arduino des fiches du projet I-Novmicro #2 (action EXAO) du wiki du LAB, adaptées de
-[Let's STEAM](https://github.com/steamicc) (CC BY-SA 4.0). Ce sont les jumeaux des programmes
-MicroPython de
+Croquis Arduino des fiches du projet I-Novmicro #2 (action EXAO) du wiki du LAB, adaptées des
+[fiches du projet Let's STEAM](https://wiki.labaixbidouille.com/projets/lets-steam) (CC BY-SA 4.0).
+Ce sont les jumeaux des programmes MicroPython de
 [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample/tree/main/examples/inovmicro) : même scénario, mêmes
 constantes, mêmes lignes sur la console série.
 

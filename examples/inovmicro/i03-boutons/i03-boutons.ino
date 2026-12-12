@@ -5,10 +5,11 @@
 // https://github.com/steamicc/micropython-steami-sample/tree/main/examples/inovmicro/i03-boutons
 //
 // Un duel de réflexes : le premier des boutons A et B appuyé allume sa LED (A : rouge, B : bleue),
-// qui reste allumée tant que le bouton est tenu. Pendant ce tour, l'autre bouton est sans effet.
-// Un nouveau tour ne commence que quand les deux boutons sont relâchés : les LED s'éteignent alors.
+// et l'autre bouton est sans effet pendant ce tour. Quand les deux boutons sont relâchés, la LED
+// s'éteint et un nouveau tour commence.
 //
-// Le croquis teste « est appuyé » (isPressed), pas « a été appuyé » : la LED suit l'état du bouton.
+// Le croquis teste « est appuyé » (isPressed), pas « a été appuyé » : il lui faut savoir
+// quand les boutons sont relâchés.
 //
 // Matériel : les boutons A et B et la LED RVB de la carte, sur toutes les révisions. Aucun montage.
 // Bibliothèque STeaMi 0.75.0 ou plus récente.
