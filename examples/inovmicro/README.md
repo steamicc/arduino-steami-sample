@@ -21,3 +21,5 @@ constantes, mêmes lignes sur la console série.
 | i08 | Fabriquer un thérémine | `i08-theremine` | aucun |
 | i08 | Fabriquer un thérémine : avec l'écran | `i08-theremine-ecran` | aucun |
 | i13 | Animer avec un servomoteur | `i13-servomoteur` | servo sur P10, alimentation 5 V externe |
+| i14 | Fabriquer un minuteur électronique | `i14-minuteur` | aucun |
+| i15 | Collecter des données avec la STeaMi | `i15-collecte-donnees` | aucun |
