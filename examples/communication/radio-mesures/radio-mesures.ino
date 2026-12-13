@@ -75,8 +75,9 @@ void loop() {
       Serial.println(" °C");
       ecran.clear();
       ecran.title("Température");
-      ecran.value(recu.value, "C");
-      ecran.subtitle(String("De ") + recu.sender);
+      ecran.value(recu.value.c_str(), "C");
+      String source = String("De ") + recu.sender;
+      ecran.subtitle(source.c_str());
       ecran.show();
     } else if (recu.name == "hum") {
       Serial.print(recu.sender);
@@ -85,8 +86,9 @@ void loop() {
       Serial.println(" %");
       ecran.clear();
       ecran.title("Humidité");
-      ecran.value(recu.value, "%");
-      ecran.subtitle(String("De ") + recu.sender);
+      ecran.value(recu.value.c_str(), "%");
+      String source = String("De ") + recu.sender;
+      ecran.subtitle(source.c_str());
       ecran.show();
     }
   }

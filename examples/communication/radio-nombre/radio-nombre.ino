@@ -62,8 +62,9 @@ void loop() {
       Serial.println(recu.value);
       ecran.clear();
       ecran.title("Dé radio");
-      ecran.value(recu.value);
-      ecran.subtitle(String("De ") + recu.sender);
+      ecran.value(recu.value.c_str());
+      String source = String("De ") + recu.sender;
+      ecran.subtitle(source.c_str());
       ecran.show();
     }
   }
