@@ -24,9 +24,10 @@ const uint32_t DO_5 = 523;
 const uint32_t MI_5 = 659;
 const uint32_t SOL_5 = 784;
 
-// Durées en millisecondes (ms).
-const uint32_t CROCHE = 250;
-const uint32_t NOIRE = 500;
+// Durées en millisecondes (ms). Avec les 30 ms de silence entre deux notes, une croche prend
+// 150 ms et une noire 300 ms : le tempo du jeu, 200 noires par minute.
+const uint32_t CROCHE = 120;
+const uint32_t NOIRE = 270;
 
 struct Note {
   uint32_t frequence;
