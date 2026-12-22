@@ -23,7 +23,8 @@
 const uint32_t DUREE_ECOUTE_MS = 200;     // au moins, plus un temps au hasard sous ALEA_MS
 const uint32_t ALEA_MS = 512;
 const uint32_t DUREE_ANNONCE_MS = 200;
-const uint16_t INTERVALLE_ANNONCE = 240;  // 150 ms, en unités de 0,625 ms
+// 30 ms, en unités de 0,625 ms : plusieurs annonces par cycle, car certaines se perdent.
+const uint16_t INTERVALLE_ANNONCE = 48;
 const int MAX_CARTES = 8;
 const int CARTES_AFFICHEES = 4;
 
