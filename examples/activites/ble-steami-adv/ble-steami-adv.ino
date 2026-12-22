@@ -231,7 +231,9 @@ void loop() {
     distanceLocale = capteur.read();      // en mm ; -1 sans mesure
   }
 
-  if (premier || millis() - dernierEcran >= 200) {
+  // Une fois par seconde, comme la mesure : dessiner bloque la radio, et des
+  // dessins plus fréquents effacent en partie le hasard de l'écoute.
+  if (premier || millis() - dernierEcran >= 1000) {
     dernierEcran = millis();
     dessiner();
   }
