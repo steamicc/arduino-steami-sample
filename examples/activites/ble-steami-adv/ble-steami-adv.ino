@@ -4,8 +4,10 @@
 // celles des 4 cartes entendues le plus récemment.
 //
 // Portage du programme activites/ble-steami-adv de micropython-steami-sample. La carte
-// alterne, comme l'original : 200 ms d'écoute, 250 ms de pause, 200 ms
-// d'annonce (non connectable), 200 ms de pause. La trame est la même pour que
+// alterne, comme l'original : 200 à 711 ms d'écoute, au hasard, 250 ms de pause,
+// 200 ms d'annonce (non connectable), 200 ms de pause. Sans ce hasard, deux
+// cartes démarrées ensemble annonceraient en même temps et pourraient ne
+// jamais s'entendre. La trame est la même pour que
 // les cartes MicroPython et Arduino se comprennent : le nom complet, puis des
 // données fabricant de 2 octets, la distance en mm en int16 petit-boutiste,
 // sans identifiant de fabricant (-1 quand le capteur ne voit rien).
@@ -16,8 +18,10 @@
 #include <STM32duinoBLE.h>
 #include <SteamiScreen.h>
 #include <SteamiDistance.h>
+#include <utility/HCI.h>
 
-const uint32_t DUREE_ECOUTE_MS = 200;
+const uint32_t DUREE_ECOUTE_MS = 200;     // au moins, plus un temps au hasard sous ALEA_MS
+const uint32_t ALEA_MS = 512;
 const uint32_t DUREE_ANNONCE_MS = 200;
 const uint16_t INTERVALLE_ANNONCE = 240;  // 150 ms, en unités de 0,625 ms
 const int MAX_CARTES = 8;
@@ -46,6 +50,13 @@ enum Etape { ECOUTE, PAUSE_ECOUTE, ANNONCE, PAUSE_ANNONCE };
 Etape etape = PAUSE_ANNONCE;
 uint32_t debutEtape = 0;
 uint32_t dureeEtape = 0;
+
+// Graine du hasard, tirée par la puce radio (HCI LE Rand) : sans elle, random() donne la
+// même suite sur toutes les cartes.
+void semerHasard() {
+  uint32_t r[2];
+  randomSeed(HCI.leRand((uint8_t*)r) == 0 ? r[0] : micros());
+}
 
 // "STeaMi-XXXX" : XXXX = les deux derniers octets de l'adresse MAC.
 void nomDepuisMac(const char* prefixe, char* sortie, size_t taille) {
@@ -138,7 +149,7 @@ void radio() {
       Serial.println("Tâche BLE : début du scan...");
       BLE.scan(true);
       Serial.println("Tâche BLE : scan en cours...");
-      passerA(ECOUTE, DUREE_ECOUTE_MS);
+      passerA(ECOUTE, DUREE_ECOUTE_MS + random(ALEA_MS));
       break;
     case ECOUTE:
       BLE.stopScan();
@@ -202,6 +213,7 @@ void setup() {
   if (!BLE.begin()) {
     Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
+  semerHasard();
   nomDepuisMac("STeaMi", nom, sizeof nom);
   Serial.print("Nom de la carte : ");
   Serial.println(nom);
