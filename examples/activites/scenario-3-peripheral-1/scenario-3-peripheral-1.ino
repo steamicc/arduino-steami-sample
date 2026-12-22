@@ -9,7 +9,7 @@
 // destinataire est hors de portée de l'émetteur.
 //
 // Ce périphérique mesure la distance et l'annonce 500 ms pour le suivant de
-// la chaîne, puis écoute les relais 1 s. Il allume sa LED quand la distance
+// la chaîne, puis écoute les relais environ 1 s. Il allume sa LED quand la distance
 // reçue du précédent est sous 300 mm, et l'éteint sinon. L'écran montre
 // « Périphérique » et son nom ; le moniteur série (115200 bauds) suit les
 // envois et les réceptions. Le format des messages est dans mesh.h.
@@ -30,7 +30,10 @@ const int LED = LED_GREEN;
 
 const int THRESHOLD_MM = 300;
 const uint32_t ADV_MS = 500;         // annoncer chaque message 500 ms...
-const uint32_t SCAN_MS = 1000;       // ...puis écouter les relais 1 s
+const uint32_t SCAN_MS = 1000;       // ...puis écouter les relais 1 s, et un peu plus
+// Un temps au hasard s'ajoute à chaque écoute : sans lui, des cartes de même cycle
+// peuvent rester calées ensemble et ne plus s'entendre.
+const uint32_t JITTER_MS = 128;
 const uint16_t ADV_INTERVAL = 160;   // 100 ms, en pas de 0,625 ms
 const uint32_t DISPLAY_MS = 500;     // l'écran est redessiné toutes les 0,5 s
 
@@ -49,6 +52,7 @@ BLEAdvertisingData advData;
 
 bool advertising = false;
 uint32_t phaseStart = 0;
+uint32_t scanMs = SCAN_MS;            // durée de l'écoute en cours
 
 // P1 envoie à P2, P2 à P3 et P3 à P1.
 int nextPeripheral(int index) {
@@ -126,9 +130,10 @@ void bleTask() {
     BLE.scan(true);                  // scan actif, avec les doublons
     advertising = false;
     phaseStart = now;
+    scanMs = SCAN_MS + randomByte() % JITTER_MS;
   } else {
     listen();
-    if (now - phaseStart < SCAN_MS) return;
+    if (now - phaseStart < scanMs) return;
     BLE.stopScan();
     startAdvertising();
   }

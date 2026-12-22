@@ -8,7 +8,7 @@
 // maillage : un message de P1 arrive à P2 même quand P2 est hors de portée
 // de P1.
 //
-// Ce relais écoute 800 ms toutes les cartes du maillage, puis réannonce
+// Ce relais écoute environ 800 ms toutes les cartes du maillage, puis réannonce
 // 300 ms sous son nom chaque nouveau message, avec un relais de plus (hop).
 // Il jette un message déjà passé par 3 relais ou déjà vu. L'écran montre son
 // nom et « Relais maillé » ; le moniteur série (115200 bauds) suit les
@@ -21,12 +21,16 @@
 
 #include <STM32duinoBLE.h>
 #include <SteamiScreen.h>
+#include <utility/HCI.h>
 #include "mesh.h"
 
 const char DEVICE_NAME[] = "STeaMi-R3";
 
-const uint32_t SCAN_MS = 800;        // écouter 800 ms...
+const uint32_t SCAN_MS = 800;        // écouter 800 ms (et jusqu'à JITTER_MS de plus)...
 const uint32_t ADV_MS = 300;         // ...puis réannoncer chaque nouveau message 300 ms
+// Un temps au hasard s'ajoute à chaque écoute : sans lui, des cartes de même cycle
+// peuvent rester calées ensemble et ne plus s'entendre.
+const uint32_t JITTER_MS = 128;
 const uint16_t ADV_INTERVAL = 160;   // 100 ms, en pas de 0,625 ms
 const uint32_t DISPLAY_MS = 500;     // l'écran est redessiné toutes les 0,5 s
 const int MAX_FORWARD = 16;          // messages réannoncés au plus par tour
@@ -46,11 +50,20 @@ BLEAdvertisingData advData;
 enum Phase { SCANNING, FORWARDING };
 Phase phase;
 uint32_t phaseStart = 0;
+uint32_t scanMs = SCAN_MS;
+
+// Graine du hasard, tirée par la puce radio (HCI LE Rand) : sans elle, random() donne la
+// même suite sur toutes les cartes.
+void seedRandom() {
+  uint32_t r[2];
+  randomSeed(HCI.leRand((uint8_t*)r) == 0 ? r[0] : micros());
+}
 
 void startScan() {
   forwardCount = 0;
   BLE.scan(true);                    // scan actif, avec les doublons
   phase = SCANNING;
+  scanMs = SCAN_MS + random(JITTER_MS);
   phaseStart = millis();
 }
 
@@ -96,7 +109,7 @@ void bleTask() {
   uint32_t now = millis();
   if (phase == SCANNING) {
     listen();
-    if (now - phaseStart < SCAN_MS) return;
+    if (now - phaseStart < scanMs) return;
     BLE.stopScan();
     if (forwardCount == 0) {
       startScan();
@@ -135,6 +148,7 @@ void setup() {
   if (!BLE.begin()) {
     Serial.println("BLE indisponible : vérifier la pile radio de la carte");
   }
+  seedRandom();
   BLE.setConnectable(false);
   BLE.setAdvertisingInterval(ADV_INTERVAL);
   Serial.print("Relais ");
