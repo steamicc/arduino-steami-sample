@@ -6,8 +6,8 @@
 // Portage du programme activites/ble-steami-adv de micropython-steami-sample. La carte
 // alterne, comme l'original : 200 à 711 ms d'écoute, au hasard, 250 ms de pause,
 // 200 ms d'annonce (non connectable), 200 ms de pause. Sans ce hasard, deux
-// cartes démarrées ensemble annonceraient toujours en même temps et ne
-// s'entendraient jamais. La trame est la même pour que
+// cartes démarrées ensemble annonceraient en même temps et pourraient ne
+// jamais s'entendre. La trame est la même pour que
 // les cartes MicroPython et Arduino se comprennent : le nom complet, puis des
 // données fabricant de 2 octets, la distance en mm en int16 petit-boutiste,
 // sans identifiant de fabricant (-1 quand le capteur ne voit rien).
