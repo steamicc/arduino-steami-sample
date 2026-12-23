@@ -1,5 +1,4 @@
-// Jumeau Arduino de l'exemple MicroPython carte/premier-programme (version en blocs de la page « Premier essai pas à pas » du wiki, docs/software/blocs/premier-essai.md).
-// Affiche chaque seconde la température sur l'écran (titre « Bonjour ») et sur la console série.
+// Affiche chaque seconde la température sur l'écran et dans la console série.
 
 #include <SteamiScreen.h>
 #include <SteamiTemperature.h>
