@@ -1,7 +1,8 @@
 // Télémètre : l'alarme de proximité.
 //
-// Le buzzer sonne tant qu'un objet est plus proche qu'un seuil réglable
-// (ALARM_THRESHOLD_MM). Le moniteur série (115200 bauds) écrit chaque mesure.
+// Le buzzer sonne tant qu'un objet est à moins de 200 mm du capteur
+// (ALARM_THRESHOLD_MM), et sa note monte quand l'objet s'approche : 500 Hz à
+// 200 mm, 1500 Hz tout près. Le moniteur série (115200 bauds) écrit chaque mesure.
 //
 // Le télémètre VL53L1X est sur le bus I2C interne de la carte (Steami.wire()),
 // sur toutes les révisions. Aucun branchement externe.
@@ -16,8 +17,7 @@
 #define SPEAKER LED_BUILTIN
 #endif
 
-constexpr uint16_t ALARM_THRESHOLD_MM = 30;
-constexpr uint16_t ALARM_TONE_HZ = 2000;
+constexpr uint16_t ALARM_THRESHOLD_MM = 200;
 
 SteamiVL53L1X sensor(Steami.wire());  // le bus I2C interne de la carte
 
@@ -48,14 +48,15 @@ void loop() {
   }
 
   uint16_t distance = sensor.distanceMm();
-  bool objectClose = distance > 0 && distance <= ALARM_THRESHOLD_MM;
+  bool objectClose = distance > 0 && distance < ALARM_THRESHOLD_MM;
 
   Serial.print("Distance : ");
   Serial.print(distance);
   Serial.println(" mm");
 
   if (objectClose) {
-    tone(SPEAKER, ALARM_TONE_HZ);
+    // De 1500 Hz (tout près) à 505 Hz (à 199 mm)
+    tone(SPEAKER, 1500 - 5 * distance);
   } else {
     noTone(SPEAKER);
   }
