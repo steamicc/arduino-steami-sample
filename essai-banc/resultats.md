@@ -103,3 +103,29 @@ Copié.
 ```
 
 Observé (écran, son, LED) : accueil, petit saut (A), grand saut (B, nettement plus haut), pause et reprise avec MENU, « PERDU ! » : conformes. Aucun cactus franchi, score resté à 0. Vu une seule fois : un appui simulé sur A a donné deux petits sauts, et un appui sur B fait en l'air a pris effet à l'atterrissage ; pas reproduit ensuite (un appui, un saut). La sonde peut en être la cause : l'écran utilise une broche du même port. À revoir au doigt. TRÈS LENT : environ 0,25 s par image (93 images en 24 s, même durée sonde déconnectée). Cœur à 32 MHz et SPI à 16 MHz, donc 58 ms attendues au minimum par image ; plus de 80 % du temps passe dans la boucle d'envoi SPI octet par octet du cœur STM32duino, qui lit l'horloge à chaque octet.
+
+# Deux V1c (…5819 et …1221), 25 s d'écoute par combinaison
+
+## activites/ble-steami-adv sur les deux cartes
+
+La …5819 reçoit 35 fois la distance de l'autre (1629 à 1647 mm), la …1221 la reçoit 31 fois (107 à 111 mm).
+L'écran de la …5819 montre les deux distances. Écran de la …1221 pas vu (hors webcam).
+
+## activites/ble-steami-adv (…5819) avec activites/ble-steami-adv-radio (…1221)
+
+Reçu dans les deux sens : 25 fois sur la …5819 (1638 à 1647 mm), 15 fois sur la …1221 (107 à 110 mm).
+Le nom de la version SteamiRadio est bien celui de la puce (STeaMi-4B32).
+
+## activites/ble-hot-cold
+
+Sans appui, passe seul à CHERCHEUR après 10 s, comme prévu : « RECHERCHE... », « Écoute de Beacon_M1 ».
+Menu, trésor, zones et bips : PAS essayés (croix et présence nécessaires).
+
+## activites/ble-room-mapper et activites/ble-trilateration
+
+Menus affichés (SCANNER / BALISE, MOBILE / BALISE). Rien d'autre n'est essayé.
+
+# Pilote GC9A01 corrigé (arduino-steami-lib#591), …5819
+
+drawing-apres.bin : show() entre 57 793 et 57 800 us, image juste. dino-apres.bin : premier cactus en 10 s environ
+au lieu de 24 (environ 0,107 s par image), partie normale. Accélération après un cactus franchi : pas essayée.
