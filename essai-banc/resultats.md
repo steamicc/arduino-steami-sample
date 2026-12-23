@@ -129,3 +129,83 @@ Menus affichés (SCANNER / BALISE, MOBILE / BALISE). Rien d'autre n'est essayé.
 
 drawing-apres.bin : show() entre 57 793 et 57 800 us, image juste. dino-apres.bin : premier cactus en 10 s environ
 au lieu de 24 (environ 0,107 s par image), partie normale. Accélération après un cactus franchi : pas essayée.
+
+## activites/sound-meter
+
+Copié.
+
+```text
+56.1 dB SPL (max 61.1)
+56.8 dB SPL (max 61.1)
+58.3 dB SPL (max 61.1)
+58.6 dB SPL (max 61.1)
+58.3 dB SPL (max 61.1)
+57.2 dB SPL (max 61.1)
+57.7 dB SPL (max 61.1)
+58.8 dB SPL (max 61.1)
+56.7 dB SPL (max 61.1)
+57.2 dB SPL (max 61.1)
+56.9 dB SPL (max 61.1)
+55.9 dB SPL (max 61.1)
+...
+81.5 dB SPL (max 82.2)
+81.6 dB SPL (max 82.2)
+81.5 dB SPL (max 82.2)
+81.6 dB SPL (max 82.2)
+81.4 dB SPL (max 82.2)
+64.4 dB SPL (max 82.2)
+59.7 dB SPL (max 82.2)
+58.7 dB SPL (max 82.2)
+57.2 dB SPL (max 82.2)
+58.9 dB SPL (max 82.2)
+59.2 dB SPL (max 82.2)
+59.2 dB SPL (max 82.2)
+```
+
+Observé (écran, son, LED) : 
+
+## activites/tuner
+
+Copié.
+
+```text
+441.2 Hz  A4 +5 cents
+441.2 Hz  A4 +5 cents
+440.7 Hz  A4 +3 cents
+440.3 Hz  A4 +1 cents
+441.0 Hz  A4 +4 cents
+440.7 Hz  A4 +3 cents
+440.7 Hz  A4 +3 cents
+441.4 Hz  A4 +5 cents
+440.3 Hz  A4 +1 cents
+441.1 Hz  A4 +4 cents
+439.9 Hz  A4 -1 cents
+441.2 Hz  A4 +5 cents
+...
+448.8 Hz  A4 +34 cents
+450.9 Hz  A4 +42 cents
+450.5 Hz  A4 +41 cents
+452.8 Hz  A4 +50 cents
+450.5 Hz  A4 +41 cents
+451.0 Hz  A4 +43 cents
+451.0 Hz  A4 +43 cents
+449.4 Hz  A4 +37 cents
+451.9 Hz  A4 +46 cents
+452.2 Hz  A4 +47 cents
+450.4 Hz  A4 +41 cents
+450.4 Hz  A4 +40 cents
+```
+
+Observé (écran, son, LED) : 
+
+
+## activites/clap-led
+
+Copié.
+
+```text
+Claquement 1 : LED allumée
+Claquement 2 : LED éteinte
+```
+
+Observé (écran, son, LED) : 
