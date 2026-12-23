@@ -209,3 +209,9 @@ Claquement 2 : LED éteinte
 ```
 
 Observé (écran, son, LED) : conforme avec deux bips de 0,1 s à 1 kHz (environ 82 dB SPL, seuil du croquis : 80) : LED bleue et « ON », puis éteinte et « OFF », Nombre : 2. Un premier essai avec un bruit plus bref n'a rien déclenché, sans doute sous le seuil. Vrais claquements de mains : pas essayés.
+
+# Pas fait (2026-12-23)
+
+- activites/ble-hot-cold : le jeu à deux cartes (menu à la croix, TRÉSOR, zones de proximité, bips), faute de temps au banc.
+- activites/dino-steam : le double saut vu une fois, à vérifier au doigt.
+- activites/clap-led : vrais claquements de mains.
