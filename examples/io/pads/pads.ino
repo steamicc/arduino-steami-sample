@@ -1,4 +1,3 @@
-// Jumeau Arduino de l'exemple MicroPython io/pads (version en blocs de la page « Entrées et sorties » du wiki, docs/software/blocs/io.md).
 // Lit le pad P24 en entrée avec tirage vers le haut et écrit sa valeur chaque seconde : 1 libre, 0 relié à GND.
 
 #include <SteamiPad.h>

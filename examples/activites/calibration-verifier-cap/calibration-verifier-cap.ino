@@ -1,4 +1,3 @@
-// Jumeau Arduino de l'exemple MicroPython activites/calibration-verifier-cap (version en blocs de la page « Calibrer les capteurs » du wiki, docs/software/blocs/activites/calibration.md).
 // Étalonne la boussole pendant 12 secondes, puis dessine une rose des vents qui suit le cap.
 
 #include <SteamiCompass.h>

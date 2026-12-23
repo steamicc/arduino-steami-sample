@@ -1,4 +1,3 @@
-// Jumeau Arduino de l'exemple MicroPython distance/proximite (version en blocs de la page « Distance » du wiki, docs/software/blocs/capteurs/distance.md).
 // Allume la LED rouge quand un objet passe à moins de 10 cm (100 mm) du capteur, l'éteint sinon.
 
 #include <SteamiLed.h>

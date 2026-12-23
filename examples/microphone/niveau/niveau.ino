@@ -1,4 +1,3 @@
-// Jumeau Arduino de l'exemple MicroPython microphone/niveau (version en blocs de la page « Microphone » du wiki, docs/software/blocs/capteurs/microphone.md).
 // Affiche le niveau sonore en dB sous le titre « Son » et l'écrit sur la console série, deux fois par seconde.
 
 #include <SteamiMicrophone.h>

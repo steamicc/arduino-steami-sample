@@ -1,4 +1,3 @@
-// Jumeau Arduino de l'exemple MicroPython ecran/titre-valeur-barre (version en blocs de la page « Écran » du wiki, docs/software/blocs/ecran.md).
 // Affiche la distance mesurée : titre « Distance » en haut, valeur en mm au centre, barre pleine à 500 mm.
 
 #include <SteamiDistance.h>
