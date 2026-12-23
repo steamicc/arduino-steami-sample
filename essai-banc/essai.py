@@ -1,7 +1,7 @@
 """Projets Arduino du wiki, essayés sur une carte avec les programmes publiés (l'archive de la release).
 
-    python essai-banc/essai.py --archive steami-exemples-v1.28.2.zip --volume /media/$USER/STeaMi \
-        --port /dev/ttyACM0 --sonde <identifiant> --photos essai-banc/photos
+    python essai-banc/essai.py --archive steami-exemples-v1.28.2.zip --carte <Unique ID> \
+        --port /dev/serial/by-id/… --sonde <identifiant> --photos essai-banc/photos
 
 Dépendances : pyserial, pyocd. Pour chaque croquis : copie sur le volume STeaMi, attente du retour du
 volume, contrôle de FAIL.TXT, lecture du port série, appuis et photos. A, B et MENU sont provoqués par la
@@ -10,6 +10,7 @@ passe par l'expandeur I2C : elle demande une main. Résultat : essai-banc/result
 """
 
 import argparse
+import getpass
 import pathlib
 import subprocess
 import time
@@ -20,9 +21,9 @@ import serial
 GPIOA_MODER, GPIOA_BSRR = 0x48000000, 0x48000018
 BROCHES = {'A': 7, 'B': 8, 'MENU': 0}
 
-# Étapes : un bouton, un nombre (attendre, en secondes), ('photo', nom) ou ('dire', message au banc)
+# Étapes : un bouton, un nombre (attendre, en secondes), ('photo', nom) ou ('son', fichier)
 P = lambda nom: ('photo', nom)  # noqa: E731
-D = lambda texte: ('dire', texte)  # noqa: E731
+S = lambda son: ('son', son)  # noqa: E731  (un fichier de --sons, ou None pour couper)
 ESSAIS = {
     'activites/snake': [
         2,
@@ -99,31 +100,31 @@ ESSAIS = {
     'activites/sound-meter': [
         3,
         P('calme'),
-        D('jouer 1 kHz fort'),
+        S('1000'),
         4,
         P('fort'),
-        D('couper le son'),
+        S(None),
         3,
     ],
     'activites/tuner': [
         3,
         P('calme'),
-        D('jouer 440 Hz'),
+        S('440'),
         4,
         P('la'),
-        D('jouer 450 Hz'),
+        S('450'),
         4,
         P('trop-haut'),
-        D('couper le son'),
+        S(None),
         2,
     ],
     'activites/clap-led': [
         3,
         P('eteinte'),
-        D('un claquement (bruit bref)'),
+        S('claquement'),
         3,
         P('allumee'),
-        D('un second claquement'),
+        S('claquement'),
         3,
         P('eteinte-2'),
     ],
@@ -136,28 +137,44 @@ ESSAIS = {
 
 a = argparse.ArgumentParser()
 a.add_argument('--archive', required=True)
-a.add_argument('--volume', required=True)
+a.add_argument('--carte', required=True, help='Unique ID de DETAILS.TXT : le volume change de nom après une copie')
+a.add_argument('--volumes', default='/run/media/' + getpass.getuser())
 a.add_argument('--port', default='/dev/ttyACM0')
 a.add_argument('--sonde', help='identifiant unique de la sonde (pyocd list)')
 a.add_argument('--photos')
+a.add_argument('--sons', help='dossier de 1000.wav, 440.wav, 450.wav et claquement.wav')
 a.add_argument('--webcam', default='/dev/video4')
-a.add_argument(
-)
 a.add_argument('--seulement', nargs='*')
 a = a.parse_args()
-volume = pathlib.Path(a.volume)
+
+
+def volume():
+    """Le volume de cette carte, et d'aucune autre ; None s'il n'est pas monté."""
+    for details in pathlib.Path(a.volumes).glob('STeaMi*/DETAILS.TXT'):
+        try:
+            if f'Unique ID: {a.carte}' in details.read_text(errors='replace'):
+                return details.parent
+        except OSError:
+            pass
+    return None
 
 
 def copier(contenu):
-    with open(volume / 'essai.bin', 'wb') as f:
+    v = volume()
+    if v is None:
+        return 'volume absent'
+    with open(v / 'essai.bin', 'wb') as f:
         f.write(contenu)
     subprocess.run(['sync'], check=False)
     fin = time.time() + 40
     time.sleep(3)
-    while time.time() < fin and not (volume / 'DETAILS.TXT').exists():
+    while time.time() < fin and volume() is None:
         time.sleep(0.5)
     time.sleep(1.5)
-    echec = volume / 'FAIL.TXT'
+    v = volume()
+    if v is None:
+        return 'volume pas revenu'
+    echec = v / 'FAIL.TXT'
     return echec.read_text() if echec.exists() else ''
 
 
@@ -181,6 +198,19 @@ def appuyer(cible, bouton, duree=0.15):
     cible.write32(GPIOA_MODER, mode & ~(3 << (2 * n)))  # de nouveau une entrée
 
 
+lecteur = None
+
+
+def jouer(son):
+    global lecteur
+    if lecteur is not None:
+        lecteur.terminate()
+        lecteur.wait()
+        lecteur = None
+    if son and a.sons:
+        lecteur = subprocess.Popen(['pw-play', str(pathlib.Path(a.sons) / f'{son}.wav')])
+
+
 def lire(port, secondes):
     recu, fin = b'', time.time() + secondes
     while time.time() < fin:
@@ -190,7 +220,8 @@ def lire(port, secondes):
 
 from pyocd.core.helpers import ConnectHelper  # noqa: E402
 
-lignes = ['# Projets Arduino : essais sur carte\n']
+resultats = pathlib.Path('essai-banc/resultats.md')
+lignes = [resultats.read_text() if resultats.exists() else '# Projets Arduino : essais sur carte\n']
 archive = zipfile.ZipFile(a.archive)
 if a.photos:
     pathlib.Path(a.photos).mkdir(parents=True, exist_ok=True)
@@ -202,10 +233,12 @@ for nom, etapes in ESSAIS.items():
     recu = b''
     if not echec:
         with serial.Serial(a.port, 115200, timeout=0.05) as port:
+            lire(port, 0.5)  # le DAPLink garde des octets du programme précédent
             options = {
                 'target_override': 'cortex_m',
                 'connect_mode': 'attach',
                 'resume_on_disconnect': True,
+                'auto_unlock': False,
             }
             with ConnectHelper.session_with_chosen_probe(
                 unique_id=a.sonde, options=options, return_first=True
@@ -217,13 +250,13 @@ for nom, etapes in ESSAIS.items():
                         appuyer(session.target, e)
                     elif e[0] == 'photo' and a.photos:
                         photo(pathlib.Path(a.photos) / f'{nom.split("/")[1]}-{e[1]}.jpg')
-                    elif e[0] == 'dire':
-                        print('   >>>', e[1], flush=True)
-                        recu += lire(port, 3)
+                    elif e[0] == 'son':
+                        jouer(e[1])
+            jouer(None)
     texte = [x for x in recu.decode('utf-8', 'replace').splitlines() if x.strip()]
     lignes.append(
         f'## {nom}\n\n{"ÉCHEC DE COPIE : " + echec if echec else "Copié."}\n\n```text\n'
         + '\n'.join(texte[:12] + (['...'] if len(texte) > 24 else []) + texte[12:][-12:])
         + '\n```\n\nObservé (écran, son, LED) : \n'
     )
-    pathlib.Path('essai-banc/resultats.md').write_text('\n'.join(lignes))
+    resultats.write_text('\n'.join(lignes))
