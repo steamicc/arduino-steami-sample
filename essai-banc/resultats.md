@@ -40,7 +40,7 @@ Copié.
 
 Observé (écran, son, LED) : accueil, puis « Croix gagne ! » en colonne au 7e jeton : conforme.
 
-## activites/sound-meter
+## activites/sound-meter (premier passage, PC en sourdine)
 
 Copié.
 
@@ -74,7 +74,7 @@ Copié.
 
 Observé (écran, son, LED) : mesure et jauge affichées (51 à 58 dB SPL). La montée avec le 1 kHz n'est PAS vérifiée : la sourdine du PC est revenue pendant le son. À refaire.
 
-## activites/tuner
+## activites/tuner (premier passage, PC en sourdine)
 
 Copié.
 
@@ -84,7 +84,7 @@ Copié.
 
 Observé (écran, son, LED) : accueil « Jouer une note » seulement. 440 et 450 Hz PAS vérifiés : PC en sourdine. À refaire.
 
-## activites/clap-led
+## activites/clap-led (premier passage, PC en sourdine)
 
 Copié.
 
@@ -162,7 +162,7 @@ Copié.
 59.2 dB SPL (max 82.2)
 ```
 
-Observé (écran, son, LED) : 
+Observé (écran, son, LED) : conforme. La jauge passe d'environ 57 à 82 dB SPL avec un son de 1 kHz et devient rouge, puis redescend. Son joué par le haut-parleur du PC : valeurs non comparées à un sonomètre.
 
 ## activites/tuner
 
@@ -196,7 +196,7 @@ Copié.
 450.4 Hz  A4 +40 cents
 ```
 
-Observé (écran, son, LED) : 
+Observé (écran, son, LED) : conforme. 440 Hz : A4, -1 à +5 cents sur les lignes ci-dessus. 450 Hz : A4, +34 à +50 cents (valeur exacte : +39).
 
 
 ## activites/clap-led
@@ -208,4 +208,4 @@ Claquement 1 : LED allumée
 Claquement 2 : LED éteinte
 ```
 
-Observé (écran, son, LED) : 
+Observé (écran, son, LED) : conforme avec deux bips de 0,1 s à 1 kHz (environ 82 dB SPL, seuil du croquis : 80) : LED bleue et « ON », puis éteinte et « OFF », Nombre : 2. Un premier essai avec un bruit plus bref n'a rien déclenché, sans doute sous le seuil. Vrais claquements de mains : pas essayés.
