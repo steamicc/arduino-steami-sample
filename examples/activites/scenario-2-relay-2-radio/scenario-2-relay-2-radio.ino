@@ -21,7 +21,7 @@
 // mêmes (code reçu et réannoncé sur 1 octet) : ce relais parle au premier relais
 // et à l'actionneur complets comme aux simplifiés. Il diffère de
 // scenario-2-relay-2 :
-//   - la radio alterne d'elle-même écoute et annonce, environ 0,6 s par cycle, au
+//   - la radio alterne d'elle-même écoute et annonce, de 0,2 à 0,7 s par cycle, au
 //     lieu du cycle 500 ms d'écoute, 550 ms de pause, 500 ms d'annonce, 200 ms de
 //     pause ; le moniteur série n'écrit plus les étapes de ce cycle (« Tâche BLE :
 //     ... », « Annonce ... ») ;

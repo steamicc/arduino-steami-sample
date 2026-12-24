@@ -13,8 +13,9 @@
 // radio de la carte, avec les icônes d'activité radio en haut.
 //
 // simpleHash et pad donnent les mêmes empreintes que simple_hash et pad du programme MicroPython
-// (le calcul se fait sur 64 bits : un entier de 32 bits déborderait). simpleHash lit le texte
-// octet par octet : pour du texte ASCII, comme ici, c'est la même chose que ord() de Python.
+// (le calcul se fait sur 64 bits : un entier de 32 bits déborderait), accents compris. Un String
+// Arduino garde le texte en UTF-8, où une lettre accentuée prend plusieurs octets : simpleHash les
+// réunit pour retrouver le code du caractère, celui que donne ord() en Python.
 //
 // Un envoi bloque la carte environ 0,6 s par trame, et jusqu'à 3 s de plus si d'autres cartes
 // émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le
@@ -47,7 +48,25 @@ String pad(uint32_t nombre) {
 String simpleHash(const String& message) {
   uint64_t h = 12345678;
   for (unsigned int i = 0; i < message.length(); i++) {
-    h = h + (uint8_t)message[i];
+    // Le premier octet d'un caractère dit combien d'octets le suivent.
+    uint32_t code = (uint8_t)message[i];
+    int suite = 0;
+    if (code >= 0xF0) {
+      code &= 0x07;
+      suite = 3;
+    } else if (code >= 0xE0) {
+      code &= 0x0F;
+      suite = 2;
+    } else if (code >= 0xC0) {
+      code &= 0x1F;
+      suite = 1;
+    }
+    while (suite > 0 && i + 1 < message.length()) {
+      i++;
+      code = (code << 6) | ((uint8_t)message[i] & 0x3F);
+      suite--;
+    }
+    h = h + code;
     h = h * 37;
     h = h % 100000000;
   }

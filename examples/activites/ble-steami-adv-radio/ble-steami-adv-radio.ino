@@ -13,8 +13,8 @@
 // identifiant de fabricant) : une carte avec ce croquis et une carte avec
 // ble-steami-adv, ou avec un programme MicroPython, se voient. Elle diffère de
 // ble-steami-adv :
-//   - la radio alterne d'elle-même annonce (toutes les 150 ms) et écoute, environ
-//     0,6 s par cycle, au lieu du cycle 200 ms d'écoute, 250 ms de pause, 200 ms
+//   - la radio alterne d'elle-même annonce (toutes les 150 ms) et écoute, de
+//     0,2 à 0,7 s par cycle, au lieu du cycle 200 ms d'écoute, 250 ms de pause, 200 ms
 //     d'annonce, 200 ms de pause ; le moniteur série n'écrit plus les étapes de
 //     ce cycle (« Tâche BLE : ... ») ;
 //   - une seule boucle, toutes les 200 ms, lit le capteur, met à jour l'annonce,
