@@ -109,11 +109,11 @@ int jouerBalle(int score) {
   ecran.show();
   int raquette = centre - largeur / 2;
   float vitesse = vitesseDepart;
-  // La balle part du haut, d'un côté ou de l'autre.
+  // La balle part du haut, presque droit vers la raquette.
   Balle b;
   b.x = centre;
   b.y = centre - rayon / 2;
-  b.vx = vitesse * (random(2) == 0 ? -0.5f : 0.5f);
+  b.vx = vitesse * random(-25, 26) / 100;
   b.vy = vitesse * 0.85f;
   bool manquee = false;
   unsigned long avant = millis();
