@@ -13,6 +13,13 @@
 # does not exist, is named as "FAIL page/example" with the end of its log, and
 # the script then exits with a non-zero code.
 #
+# Each sketch is copied to a folder that always has the same name and built in
+# the build folder of its group (scripts/group-sketches.py): arduino-cli then
+# reuses the core and the libraries left by the previous sketch of the group,
+# instead of detecting their includes and building them again for every sketch.
+# --shard K/N compiles the K-th of N slices of the sketches sorted by group, so
+# that few groups are split between two runners.
+#
 # Usage:
 #   scripts/compile-examples.sh DIR [--examples EXAMPLES_DIR] [--only page/example]... [--shard K/N]
 
@@ -109,14 +116,14 @@ total=0
 passed=0
 failed=0
 log="$(mktemp)"
-build_dir="$(mktemp -d)"
+work_dir="$(mktemp -d)"
 ccache_bin=""
-trap 'rm -rf "$log" "$build_dir" "${ccache_bin:-}"' EXIT
+trap 'rm -rf "$log" "$work_dir" "${ccache_bin:-}"' EXIT
 
 # When ccache is installed and the real STM32 ARM toolchain is present, wrap
 # arm-none-eabi-gcc and arm-none-eabi-g++ via --build-property compiler.path.
-# This avoids recompiling all ~70 STeaMi + STM32duinoBLE library objects on
-# every sketch while preserving exact flags and include paths per sketch.
+# The groups share most library objects: ccache avoids compiling them again
+# for each group, while preserving the exact flags and include paths.
 extra_compile_args=()
 if command -v ccache >/dev/null 2>&1; then
     arduino_data="${ARDUINO_DIRECTORIES_DATA:-$HOME/.arduino15}"
@@ -146,11 +153,20 @@ EOF
     fi
 fi
 
-# Compile one sketch (id = page/example) and keep its binary as
+# Compile one sketch (id = page/example) of a group and keep its binary as
 # $out_dir/page/example.bin.
 compile_sketch() {
     local id="$1"
+    # arduino-cli links the objects one by one when their paths fit in a command
+    # line, and through archives otherwise, which gives another binary. A path as
+    # long as its default one (~/.cache/arduino/sketches/<md5>) keeps the binary
+    # that a plain "arduino-cli compile" gives.
+    local build_dir
+    build_dir="$work_dir/arduino/sketches/$(printf '%s' "$2" | md5sum | cut -d ' ' -f 1)"
     local name="${id#*/}"
+    # arduino-cli reuses a build folder only for a sketch of the same name.
+    local staged="$work_dir/sketch"
+    local stem="sketch"
     rm -f "$out_dir/$id.bin" # never keep a binary from an earlier run
     if [[ ! "$id" =~ ^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
         echo "error: $id is not a valid id (page/example, both in lower case kebab case: letters, digits, single -)" >"$log"
@@ -160,18 +176,33 @@ compile_sketch() {
         echo "error: $id has no $name.ino: the sketch file must have the name of its folder" >"$log"
         return 1
     fi
-    rm -rf "${build_dir:?}"/*
-    arduino-cli compile --fqbn "$fqbn" ${extra_compile_args[@]+"${extra_compile_args[@]}"} \
-        --output-dir "$build_dir" "$examples_dir/$id" >"$log" 2>&1 || return 1
-    mkdir -p "$out_dir/${id%/*}"
-    cp "$build_dir/$name.ino.bin" "$out_dir/$id.bin" >>"$log" 2>&1
+    # The files of the previous sketch must not reach this one: only the core
+    # and the libraries are kept.
+    rm -rf "${staged:?}" "${build_dir:?}/sketch" "${build_dir:?}"/sketch.ino.*
+    mkdir -p "$build_dir" "$out_dir/${id%/*}"
+    if [[ "$2" == alone-* ]]; then
+        # Shares nothing: compiled in place, under its own name.
+        staged="$examples_dir/$id"
+        stem="$name"
+    else
+        cp -r "$examples_dir/$id" "$staged"
+        mv "$staged/$name.ino" "$staged/sketch.ino"
+    fi
+    if ! arduino-cli compile --fqbn "$fqbn" ${extra_compile_args[@]+"${extra_compile_args[@]}"} \
+        --build-path "$build_dir" "$staged" >"$log" 2>&1; then
+        # Name the file of the repository, not its copy.
+        sed -i -e "s|$staged/$stem\.ino|$examples_dir/$id/$name.ino|g" \
+            -e "s|$staged/|$examples_dir/$id/|g" "$log"
+        return 1
+    fi
+    cp "$build_dir/$stem.ino.bin" "$out_dir/$id.bin" >>"$log" 2>&1
 }
 
 # Compile one sketch and report it.
 run_sketch() {
     local id="$1"
     total=$((total + 1))
-    if compile_sketch "$id"; then
+    if compile_sketch "$id" "$2"; then
         passed=$((passed + 1))
         echo "PASS $id"
     else
@@ -196,12 +227,24 @@ if [ "${#sketches[@]}" -eq 0 ]; then
     exit 1
 fi
 
-for idx in "${!sketches[@]}"; do
-    if [ "$shard_total" -gt 0 ] && [ $((idx % shard_total + 1)) -ne "$shard_index" ]; then
+# Libraries installed by the user first, then the ones of the core.
+data_dir="$(arduino-cli config get directories.data 2>/dev/null || true)"
+user_dir="$(arduino-cli config get directories.user 2>/dev/null || true)"
+data_dir="$(head -n 1 <<<"${data_dir:-$HOME/.arduino15}")"
+user_dir="$(head -n 1 <<<"${user_dir:-$HOME/Arduino}")"
+grouped="$(printf '%s\n' "${sketches[@]}" | python3 "$script_dir/group-sketches.py" --examples "$examples_dir" \
+    "$user_dir/libraries" "$data_dir/packages/STMicroelectronics/hardware/stm32/$core/libraries")"
+
+idx=0
+count="${#sketches[@]}"
+while IFS=$'\t' read -r group id; do
+    slice=$((shard_total > 0 ? idx * shard_total / count + 1 : 0))
+    idx=$((idx + 1))
+    if [ "$slice" -ne "$shard_index" ]; then
         continue
     fi
-    run_sketch "${sketches[$idx]}"
-done
+    run_sketch "$id" "$group" </dev/null
+done <<<"$grouped"
 
 echo "Total: $total | Passed: $passed | Failed: $failed"
 [ "$failed" -eq 0 ]

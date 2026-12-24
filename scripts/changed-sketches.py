@@ -36,6 +36,7 @@ from pathlib import Path
 SHARED = {
     "versions.json",
     "scripts/compile-examples.sh",
+    "scripts/group-sketches.py",
     "scripts/versions.py",
     "scripts/changed-sketches.py",
     ".github/workflows/ci.yml",
