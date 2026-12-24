@@ -11,6 +11,10 @@ name: Examples archive
 #   gh workflow run examples-archive.yml -f tag=v1.0.0 [-f dry_run=true]
 # A release that is already published cannot be backfilled.
 #
+# Three jobs: check the draft, compile the sketches on 4 runners (compile), then
+# build, attach and publish the archive (examples-archive), which needs every
+# sketch: build-examples-archive.py fails if one binary is missing.
+#
 # The sketches and the scripts come from the tag. An archive already attached
 # and fully uploaded (state "uploaded") is never replaced; one left in another
 # state by an interrupted upload is deleted and uploaded again. Every upload is
@@ -63,14 +67,14 @@ concurrency:
   group: examples-archive-${{ inputs.tag }}
   cancel-in-progress: false
 
-jobs:
-  examples-archive:
-    name: Build, attach and publish the examples archive
-    runs-on: ubuntu-latest
-    env:
-      TAG: ${{ inputs.tag }}
-      REPO: ${{ github.repository }}
+env:
+  TAG: ${{ inputs.tag }}
+  REPO: ${{ github.repository }}
 
+jobs:
+  check:
+    name: Check the draft
+    runs-on: ubuntu-latest
     steps:
       - name: Validate the tag and the ref
         env:
@@ -90,10 +94,8 @@ jobs:
             exit 1
           fi
 
-      # The App token is needed early to check the draft: the default token
-      # cannot publish a release that other workflows will see. It lasts one
-      # hour, less than the compilation: the steps that write use a second
-      # token generated after it (publication_token).
+      # Only the App token sees a draft here: the default token of this
+      # workflow has read access. The job that writes generates its own.
       - name: Generate token
         id: generate_token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -102,7 +104,7 @@ jobs:
           private-key: ${{ secrets.RELEASE_APP_SECRET }}
           owner: steamicc
           repositories: arduino-steami-sample
-          # Reads the draft, attaches the archive and publishes the release.
+          # A draft is visible with write access only.
           permission-contents: write
 
       - name: Check that the release is a draft
@@ -120,6 +122,14 @@ jobs:
             exit 1
           fi
 
+  compile:
+    name: compile (${{ matrix.shard }}/4)
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
       - name: Checkout the tag
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -151,10 +161,38 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ccache
 
       # Installs the core and the libraries at the versions of versions.json.
-      - name: Compile every sketch
+      - name: Compile the sketches
+        env:
+          SHARD: ${{ matrix.shard }}
         run: |
-          scripts/compile-examples.sh build/bins
+          scripts/compile-examples.sh build/bins --shard "$SHARD/4"
           ccache -s || true
+
+      - name: Upload the binaries
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bins-${{ inputs.tag }}-${{ matrix.shard }}
+          path: build/bins
+          if-no-files-found: error
+          overwrite: true   # a job that is run again replaces its binaries
+          retention-days: 7
+
+  examples-archive:
+    name: Build, attach and publish the examples archive
+    needs: compile
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Download the binaries
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: bins-${{ inputs.tag }}-*
+          path: build/bins
+          merge-multiple: true
 
       - name: Build the archive
         run: python3 scripts/build-examples-archive.py --bins build/bins --tag "$TAG" --out "steami-exemples-${TAG}.zip"
@@ -166,8 +204,8 @@ jobs:
           path: steami-exemples-${{ inputs.tag }}.zip
           if-no-files-found: error
 
-      # Generated after the compilation, which lasts more than the one hour
-      # of an App token (v1.16.0 stayed a draft on an expired token).
+      # Generated here, not in an earlier job: an App token lasts one hour
+      # (v1.16.0 stayed a draft on an expired token).
       - name: Generate the publication token
         id: publication_token
         if: ${{ !inputs.dry_run }}

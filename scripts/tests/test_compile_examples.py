@@ -14,8 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts" / "compile-examples.sh"
 VERSIONS = json.loads((ROOT / "versions.json").read_text(encoding="utf-8"))
 
-# Records its arguments, writes <sketch>.ino.bin in --output-dir, fails when
-# the sketch folder holds a file named FAIL.
+# Records its arguments, writes <sketch>.ino.bin in --build-path with the content
+# of the .ino file, leaves a library object there, fails when the sketch folder
+# holds a file named FAIL.
 FAKE_ARDUINO_CLI = """#!/usr/bin/env bash
 echo "$*" >> "$FAKE_LOG"
 case "$1" in
@@ -32,15 +33,18 @@ case "$1" in
     out=""; sketch=""
     args=("$@")
     for ((i = 1; i < ${#args[@]}; i++)); do
-      if [ "${args[$i]}" = "--output-dir" ]; then out="${args[$((i + 1))]}"; fi
+      if [ "${args[$i]}" = "--build-path" ]; then out="${args[$((i + 1))]}"; fi
     done
     sketch="${args[$((${#args[@]} - 1))]}"
     if [ -e "$sketch/FAIL" ]; then
       echo "$sketch/$(basename "$sketch").ino:3:1: error: broken" >&2
       exit 1
     fi
-    mkdir -p "$out"
-    echo "bin of $(basename "$sketch")" > "$out/$(basename "$sketch").ino.bin"
+    if [ -e "$out/sketch" ]; then echo "error: files of the previous sketch" >&2; exit 1; fi
+    mkdir -p "$out/sketch" "$out/libraries"
+    if [ -e "$out/libraries/kept" ]; then echo "reused" >> "$FAKE_LOG"; fi
+    touch "$out/libraries/kept"
+    cp "$sketch/$(basename "$sketch").ino" "$out/$(basename "$sketch").ino.bin"
     exit 0 ;;
 esac
 exit 0
@@ -64,7 +68,7 @@ def env(tmp_path: Path):
 def sketch(examples: Path, group: str, name: str, ino: str | None = None) -> Path:
     folder = examples / group / name
     folder.mkdir(parents=True)
-    (folder / f"{ino or name}.ino").write_text("void setup() {}\nvoid loop() {}\n")
+    (folder / f"{ino or name}.ino").write_text(f"// {name}\nvoid setup() {{}}\nvoid loop() {{}}\n")
     return folder
 
 
@@ -84,7 +88,7 @@ def test_one_sketch_gives_one_bin(env) -> None:
     sketch(examples, "io", "leds-boutons")
     result = run(env, examples, tmp / "out")
     assert result.returncode == 0, result.stdout + result.stderr
-    assert (tmp / "out" / "io" / "leds-boutons.bin").read_text() == "bin of leds-boutons\n"
+    assert (tmp / "out" / "io" / "leds-boutons.bin").read_text().startswith("// leds-boutons\n")
     assert "PASS io/leds-boutons" in result.stdout
 
 
@@ -185,6 +189,8 @@ def test_compilation_error_fails_and_names_the_sketch(env) -> None:
     assert result.returncode != 0
     assert "FAIL io/melodie" in result.stdout
     assert "broken" in result.stdout
+    # The message names the file of the repository, not its copy.
+    assert f"{broken}/melodie.ino:3:1" in result.stdout
     assert "Failed: 1" in result.stdout
 
 
@@ -275,3 +281,29 @@ def test_invalid_shard_is_rejected(env) -> None:
     assert run(env, examples, tmp / "out", "--shard", "0/2").returncode == 2
     assert run(env, examples, tmp / "out", "--shard", "3/2").returncode == 2
     assert run(env, examples, tmp / "out", "--shard", "nope").returncode == 2
+
+
+def test_sketches_of_a_group_share_the_libraries_and_keep_their_own_binary(env) -> None:
+    _, log, tmp = env
+    examples = tmp / "examples"
+    for name in ("a", "b", "c"):
+        sketch(examples, "io", name)
+    out = tmp / "out"
+    assert run(env, examples, out).returncode == 0
+    assert log.read_text().splitlines().count("reused") == 2
+    for name in ("a", "b", "c"):
+        assert (out / "io" / f"{name}.bin").read_text().startswith(f"// {name}\n")
+
+
+def test_shards_cover_every_sketch_once(env) -> None:
+    _, _, tmp = env
+    examples = tmp / "examples"
+    names = [f"s{i}" for i in range(7)]
+    for name in names:
+        sketch(examples, "io", name)
+    done: list[str] = []
+    for k in range(1, 5):
+        result = run(env, examples, tmp / "out", "--shard", f"{k}/4")
+        assert result.returncode == 0, result.stdout + result.stderr
+        done += [line[8:] for line in result.stdout.splitlines() if line.startswith("PASS io/")]
+    assert sorted(done) == names
