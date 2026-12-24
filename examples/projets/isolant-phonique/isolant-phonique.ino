@@ -1,6 +1,6 @@
 // Petit projet : quel matériau arrête le mieux le bruit ?
 //
-// Compare des matériaux avec le microphone. Mettre un son régulier (une radio,
+// Compare des matériaux avec le microphone. Mettre un son régulier (une enceinte,
 // un réveil) à une distance fixe, puis :
 //
 // 1. A mesure le bruit sans rien : c'est la référence ;
