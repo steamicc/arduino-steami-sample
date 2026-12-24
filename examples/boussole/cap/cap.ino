@@ -18,8 +18,11 @@ void loop() {
   // une tape brève sur MENU faite entre deux lectures est retrouvée à la lecture suivante
   if (boutons.wasPressed(SteamiButton::MENU)) {
     Serial.println("Calibration : tourner la carte dans tous les sens pendant 12 s");
-    boussole.calibrate(12);
-    Serial.println("Calibration terminée");
+    if (boussole.calibrate(12)) {
+      Serial.println("Calibration terminée");
+    } else {
+      Serial.println("Calibration ratée : recommencer, en tournant la carte dans tous les sens");
+    }
   }
 
   if (millis() - dernierAffichage >= 500) {  // affichage deux fois par seconde

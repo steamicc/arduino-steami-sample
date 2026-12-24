@@ -8,8 +8,8 @@
 // buzzer et le microphone marchent, et montre comment on mesure une
 // fréquence.
 //
-// Les sons restent entre 2000 et 4000 Hz, la plage utile du buzzer : c'est
-// un petit piézo qui résonne vers 3 kHz. Pour un son plus grave, une de ses
+// Les sons restent entre 2000 et 4000 Hz, la plage utile du buzzer, qui
+// résonne vers 3 kHz. Pour un son plus grave, une de ses
 // harmoniques sort plus fort que le son lui-même (1000 Hz s'entend à
 // 3000 Hz). Quand la fréquence mesurée est un multiple de celle jouée, le
 // croquis dit quelle harmonique il a entendue.

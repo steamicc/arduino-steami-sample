@@ -3,11 +3,11 @@
 #include <SteamiDistance.h>
 #include <SteamiScreen.h>
 
-SteamiScreen ecran;  // en premier : l'image prend beaucoup de mémoire
+SteamiScreen ecran;
 SteamiDistance distance;
 
 void setup() {
-  ecran.begin();
+  ecran.begin();  // en premier : l'image prend beaucoup de mémoire
   distance.begin();
 }
 

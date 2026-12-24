@@ -7,6 +7,7 @@ SteamiButtons boutons;
 void setup() {
   Serial.begin(115200);
   boutons.begin();
+  boutons.getPresses(SteamiButton::A);  // première lecture : le compte part d'ici
   Serial.println("Taper plusieurs fois sur A ou sur UP");
 }
 
