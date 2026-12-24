@@ -23,6 +23,7 @@ const int MELODIE[4] = {523, 659, 784, 1047};  // do, mi, sol, do
 const int AUCUN = -1;  // aucun chiffre affiché : dessiner l'écran
 
 int code[NB_CHIFFRES];     // le code secret
+bool codeTire = false;     // le code est tiré au premier geste du joueur
 int trouves[NB_CHIFFRES];  // les chiffres déjà trouvés
 int nbTrouves = 0;
 
@@ -103,8 +104,19 @@ void anneauMolette(int position, int rouge, int vert, int bleu) {
   anneau.show();
 }
 
+// Tire le code au hasard. L'instant du premier geste change à chaque partie :
+// au démarrage de la carte, le code serait souvent le même.
+void tirerLeCode() {
+  randomSeed(micros());
+  for (int i = 0; i < NB_CHIFFRES; i++) {
+    code[i] = random(10);
+  }
+  codeTire = true;
+}
+
 // Le joueur cherche les trois chiffres du code.
 void chercherLeCode() {
+  codeTire = false;
   nbTrouves = 0;
   int precedent = AUCUN;
   while (nbTrouves < NB_CHIFFRES) {
@@ -118,14 +130,20 @@ void chercherLeCode() {
     int crans = (int)position;
     int chiffre = reste(crans, 20) / 2;  // 2 crans par chiffre, 20 par tour
     if (chiffre != precedent) {
+      if (!codeTire && precedent != AUCUN) {  // la molette vient de tourner
+        tirerLeCode();
+      }
       precedent = chiffre;
-      if (chiffre == code[nbTrouves]) {
+      if (codeTire && chiffre == code[nbTrouves]) {
         tone(SPEAKER, 3000, 10);  // le clic du bon chiffre
       }
       anneauMolette(crans, 255, 160, 0);
       afficher(chiffre, "Tourner, appuyer");
     }
     if (molette.wasPressed()) {
+      if (!codeTire) {  // un appui sans avoir tourné
+        tirerLeCode();
+      }
       if (chiffre == code[nbTrouves]) {
         trouves[nbTrouves] = chiffre;
         nbTrouves++;
@@ -178,10 +196,6 @@ void setup() {
 
 // Une partie
 void loop() {
-  randomSeed(micros());  // le moment dépend des modules, puis de l'appui
-  for (int i = 0; i < NB_CHIFFRES; i++) {
-    code[i] = random(10);
-  }
   molette.wasPressed();  // oublier un appui fait avant la partie
   chercherLeCode();
   attendreLaCle();

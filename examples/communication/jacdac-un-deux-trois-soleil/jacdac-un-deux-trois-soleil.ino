@@ -105,6 +105,7 @@ void feuRouge() {
       tone(SPEAKER, 150, 500);
       afficher("BOUGÉ !", STEAMI_RED);
       delay(1500);
+      position = molette.position();  // oublier les crans de la pause
       return;
     }
     delay(30);

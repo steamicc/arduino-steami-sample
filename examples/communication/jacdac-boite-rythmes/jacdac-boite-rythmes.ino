@@ -122,8 +122,11 @@ void loop() {
 
   if (millis() - debutPas >= dureePas) {  // temps du pas suivant
     tete = (tete + 1) % NB_PAS;
-    debutPas = millis();
+    debutPas += dureePas;  // l'heure prévue : un retard ne décale pas la suite
     dureePas = 60000 / tempo / 2;  // deux pas par battement
+    if (millis() - debutPas >= dureePas) {  // plus d'un pas de retard
+      debutPas = millis();                  // repartir de maintenant
+    }
     if (pas[tete]) {
       // Un son grave sur les temps forts
       tone(SPEAKER, tete % 4 == 0 ? 150 : 400, 40);
