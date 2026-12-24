@@ -192,7 +192,7 @@ void demoLineFollowing() {
   Serial.println("\nDémonstration suivi de ligne (20 secondes)...");
   Serial.println("Le robot suit une ligne noire");
 
-  const int maxIterations = 40;
+  const int maxIterations = 200;  // environ 20 s, à 0,1 s par tour
 
   for (int iterations = 0; iterations < maxIterations && !stopRequested; iterations++) {
     int left = robot.readLineSensor(LineTrackingSensor::LEFT);

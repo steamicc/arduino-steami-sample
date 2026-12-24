@@ -178,6 +178,7 @@ void connecter() {
   Serial.println(peripherique.address());
 
   demarrerMesure(mesureConnexion, "Connexion", 5000);
+  suivreMesure(mesureConnexion);  // une lecture avant connect(), qui bloque
   if (!peripherique.connect()) {  // 5 s au plus
     Serial.println("Délai de connexion écoulé");
     revenirAuScan();

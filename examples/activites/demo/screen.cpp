@@ -1,6 +1,6 @@
 // Sous-menu ÉCRAN : quatre démos graphiques, TEXTE (les caractères ASCII en
 // couleurs), GRIS (bandes de gris), ANIM (cube 3D qui tourne) et STEAMI (un
-// visage qui cligne de l'œil) ; MENU quitte une démo (screen.py).
+// visage dont le regard bouge) ; MENU quitte une démo (screen.py).
 //
 // Corrections : l'original attendait MENU en boucle active sans anti-rebond,
 // ne voyait MENU qu'une fois par seconde dans STEAMI, et pouvait quitter une
@@ -115,7 +115,7 @@ static void displayAnim() {
   }
 }
 
-// Les deux images du visage, 12 x 12 cases : yeux ouverts, puis clin d'œil.
+// Les deux images du visage, 12 x 12 cases : le regard d'un côté, puis de l'autre.
 static const uint8_t SMILE[2][12][12] = {
     {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},

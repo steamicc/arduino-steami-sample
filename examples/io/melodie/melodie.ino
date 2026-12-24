@@ -44,6 +44,7 @@ void play_sound(const Note* sound, size_t note_count)
             }
             else{
                 noTone(SPEAKER);
+                delay(sound[i].time);  // un silence
             }
         }
     }
