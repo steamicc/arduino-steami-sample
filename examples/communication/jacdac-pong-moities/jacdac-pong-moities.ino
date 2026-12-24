@@ -243,7 +243,7 @@ void loop() {
     perdant = jouerBalle(scores, perdant);  // la balle suivante va vers celui qui a manqué
     scores[1 - perdant]++;
     tone(SPEAKER, 150, 400);
-    delay(1200);
+    delay(800);
   }
   int gagnant = 1 - perdant;
   char texte[24];

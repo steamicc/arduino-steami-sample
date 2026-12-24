@@ -188,7 +188,7 @@ void loop() {
     montrerVies(vies);
     score = jouerBalle(score);
     tone(SPEAKER, 150, 400);
-    delay(1200);
+    delay(800);
   }
   montrerVies(0);
   ecran.clear();
