@@ -14,9 +14,9 @@
 // ble-steami-adv, ou avec un programme MicroPython, se voient. Elle diffère de
 // ble-steami-adv :
 //   - la radio alterne d'elle-même annonce (toutes les 150 ms) et écoute, de
-//     0,2 à 0,7 s par cycle, au lieu du cycle 200 ms d'écoute, 250 ms de pause, 200 ms
-//     d'annonce, 200 ms de pause ; le moniteur série n'écrit plus les étapes de
-//     ce cycle (« Tâche BLE : ... ») ;
+//     0,2 à 0,7 s par cycle, au lieu du cycle 200 à 711 ms d'écoute, au hasard,
+//     250 ms de pause, 200 ms d'annonce, 200 ms de pause ; le moniteur série
+//     n'écrit plus les étapes de ce cycle (« Tâche BLE : ... ») ;
 //   - une seule boucle, toutes les 200 ms, lit le capteur, met à jour l'annonce,
 //     écrit les distances reçues depuis le tour précédent (une ligne par carte,
 //     même si plusieurs trames sont arrivées) et redessine l'écran (au lieu du

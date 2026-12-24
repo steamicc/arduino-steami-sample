@@ -13,8 +13,8 @@
 //
 // La trame est octet pour octet celle du programme MicroPython (ni Flags ni
 // réponse de scan) : les cartes des deux langages se comprennent.
-// Comme dans l'original, la distance vaut -1 quand le capteur ne voit rien :
-// le relais la prend alors pour une présence proche.
+// La distance vaut -1 quand le capteur ne voit rien : le relais la classe
+// alors « loin ».
 
 #include <STM32duinoBLE.h>
 #include <SteamiScreen.h>

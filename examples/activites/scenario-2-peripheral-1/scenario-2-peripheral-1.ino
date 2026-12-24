@@ -16,8 +16,8 @@
 // écran redessiné toutes les 0,3 s au lieu de 0,5 s.
 // La trame est octet pour octet celle du programme MicroPython (ni Flags ni
 // réponse de scan) : les cartes des deux langages se comprennent.
-// Comme dans l'original, la distance vaut -1 quand le capteur ne voit rien :
-// le relais R1 la classe alors à moins de 300 mm.
+// La distance vaut -1 quand le capteur ne voit rien : le relais R1 la classe
+// alors « loin ».
 
 #include <STM32duinoBLE.h>
 #include <SteamiScreen.h>
