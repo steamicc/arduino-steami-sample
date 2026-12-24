@@ -1,0 +1,4 @@
+[STeaMi] Board V1c (read from the board config, revision 131)
+CODE 7 1 8
+[STeaMi] Rotary button: not on the Jacdac bus (J01)
+CODE 9 0 9

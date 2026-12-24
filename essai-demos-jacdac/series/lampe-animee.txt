@@ -1,0 +1,3 @@
+[STeaMi] Board V1c (read from the board config, revision 131)
+[STeaMi] Slider: not on the Jacdac bus (J01)
+[STeaMi] RGB ring: not on the Jacdac bus (J01)

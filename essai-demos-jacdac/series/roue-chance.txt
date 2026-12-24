@@ -1,0 +1,2 @@
+[STeaMi] Board V1c (read from the board config, revision 131)
+[STeaMi] RGB ring: not on the Jacdac bus (J01)
