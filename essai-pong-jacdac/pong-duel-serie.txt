@@ -1,0 +1,5 @@
+[STeaMi] Board V1c (read from the board config, revision 131)
+Joueur jaune : bouger son curseur
+[STeaMi] Slider: no free one on the Jacdac bus (J04)
+[STeaMi] Slider: no free one on the Jacdac bus (J04)
+Joueur vert : bouger son curseur
