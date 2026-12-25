@@ -75,7 +75,7 @@ bool attendrePassage() {
   }
 }
 
-// Baisse la barrière ; elle remonte si une voiture arrive dessous.
+// Baisse la barrière ; elle remonte si une voiture arrive dessous, et la compte.
 void fermer() {
   anneau.fill(255, 0, 0);
   afficher("Stop", STEAMI_RED);
@@ -87,6 +87,7 @@ void fermer() {
       while (voitureDessous()) {
         delay(50);
       }
+      voitures++;
       delay(500);
       anneau.fill(255, 0, 0);
       afficher("Stop", STEAMI_RED);

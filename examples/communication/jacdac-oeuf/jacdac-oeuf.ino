@@ -89,6 +89,7 @@ void setup() {
 
 // Une partie
 void loop() {
+  montrer(N);
   for (int reste = 3; reste > 0; reste--) {
     char chiffre[12];
     snprintf(chiffre, sizeof(chiffre), "%d", reste);
