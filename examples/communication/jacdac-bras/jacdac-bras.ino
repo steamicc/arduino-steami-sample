@@ -12,8 +12,8 @@
 //
 // Matériel : les modules Slider, Rotary Button, Keycap Button et RGB Ring du
 // kit Jacdac A de KittenBot, le module Servo du kit B avec deux servomoteurs,
-// sur les sorties 1 et 2, et un bras en carton. En passant en mode LIBRE, le
-// bras rejoint d'un coup la position des commandes : éloigner les doigts.
+// sur les sorties 1 et 2, et un bras en carton. Au retour en mode LIBRE, le
+// bras peut bouger d'un coup : éloigner les doigts.
 //
 // Alimentation : brancher aussi le module Power du kit B, avec son chargeur.
 // Le connecteur de la carte ne fournit pas assez de courant pour deux servomoteurs.

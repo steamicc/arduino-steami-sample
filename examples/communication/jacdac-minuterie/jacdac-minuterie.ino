@@ -7,7 +7,7 @@
 //
 // Matériel : les modules Keycap Button, Slider, Light Sensor et RGB Ring du kit
 // Jacdac A de KittenBot, le module Relay du kit B, et une petite lampe avec sa
-// pile. Placer le capteur de lumière loin de la lampe.
+// pile. Tourner le capteur de lumière vers la fenêtre.
 //
 // Danger : le relais accepte 5 V et 1 A au plus. Ne jamais y brancher une lampe
 // du secteur, ni rien qui se branche sur une prise.

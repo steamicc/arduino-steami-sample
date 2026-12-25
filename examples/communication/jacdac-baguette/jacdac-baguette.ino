@@ -125,6 +125,7 @@ void loop() {
   int nouveau = lireGeste();
   if (nouveau != effet) {
     effet = nouveau;
+    randomSeed(micros());  // le moment du geste : jamais les mêmes étincelles
     etape = 0;
     tone(SPEAKER, 440 + 110 * effet, 80);
     if (effet == RIEN) {

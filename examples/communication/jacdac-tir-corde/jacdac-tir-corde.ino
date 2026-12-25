@@ -52,7 +52,8 @@ void afficher(const char* message, SteamiRgb couleur, const char* conseil) {
 
 // Une partie : rend la place du nœud à la fin.
 int jouer() {
-  int noeud = LONGUEUR / 2;
+  const int depart = LONGUEUR / 2;
+  int noeud = depart;
   tracer(noeud);
   for (int reste = 3; reste > 0; reste--) {
     char chiffre[12];
@@ -65,7 +66,8 @@ int jouer() {
   bleu.getPresses();
   afficher("TIREZ !", STEAMI_LIGHT, "Rouge contre bleu");
   tone(SPEAKER, 880, 300);
-  while (noeud >= 0 && noeud < LONGUEUR) {
+  // La même avance à prendre des deux côtés, que LONGUEUR soit paire ou impaire
+  while (abs(noeud - depart) < LONGUEUR - depart) {
     int avance = rouge.getPresses();
     avance -= bleu.getPresses();
     if (avance != 0) {
