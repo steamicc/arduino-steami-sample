@@ -25,6 +25,8 @@ SteamiScreen ecran;
 
 const int LONGUEUR = 30;  // LED de la bande, 75 au plus
 const int QUEUE = 8;      // LED de la queue des comètes
+const int PAS = 2;        // LED parcourues par une comète à chaque image
+const unsigned long PERIODE_MS = 100;  // dix images par seconde
 
 JacdacAccelerometer baguette;
 JacdacRgbStrip bande(0, LONGUEUR);
@@ -48,6 +50,7 @@ const int EFFETS[NB_GESTES] = {ETINCELLES, COMETE_BLEUE, COMETE_VERTE, SOLEIL,
 int eclats[LONGUEUR];  // la lumière de chaque étincelle
 int effet = RIEN;
 int etape = 0;  // images depuis le début de l'effet
+unsigned long prochain;  // l'heure de la prochaine image
 
 void afficher() {
   ecran.clear();
@@ -114,6 +117,7 @@ void setup() {
   ecran.begin();
   bande.clear();
   afficher();
+  prochain = millis();
 }
 
 // Une image de l'effet
@@ -129,14 +133,21 @@ void loop() {
     afficher();
   }
   if (effet == COMETE_BLEUE) {
-    comete(LONGUEUR - 1 - etape % LONGUEUR, -1, true);
+    comete(LONGUEUR - 1 - etape * PAS % LONGUEUR, -1, true);
   } else if (effet == COMETE_VERTE) {
-    comete(etape % LONGUEUR, 1, false);
+    comete(etape * PAS % LONGUEUR, 1, false);
   } else if (effet == SOLEIL) {
-    soleil(min(etape / 2, LONGUEUR));
+    soleil(min(etape, LONGUEUR));
   } else if (effet == ETINCELLES) {
     etincelles();
   }
   etape++;
-  delay(40);
+  // Un horaire fixe : un tour trop long est rattrapé par les suivants.
+  prochain += PERIODE_MS;
+  long attente = (long)(prochain - millis());
+  if (attente > 0) {
+    delay(attente);
+  } else if (attente < -(long)PERIODE_MS) {  // trop de retard
+    prochain = millis();
+  }
 }

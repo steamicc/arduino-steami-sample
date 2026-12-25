@@ -51,6 +51,7 @@ int mode = LIBRE;
 int rang = 0;  // la position à retenir ou à rejouer
 unsigned int tour = 0;
 int montre = -1;  // ce que l'écran montre
+unsigned long prochain;  // l'heure du prochain tour
 
 void afficher() {
   char angles[32];
@@ -90,11 +91,11 @@ void lireCommandes() {
 void setup() {
   Serial.begin(115200);
   ecran.begin();
+  prochain = millis();
 }
 
 // Une position du bras
 void loop() {
-  unsigned long debut = millis();
   if (bouton.wasPressed() || (mode == APPREND && rang == N)) {
     if (mode == APPREND) {
       nombre = rang;
@@ -129,8 +130,12 @@ void loop() {
     colorer();
     afficher();
   }
-  unsigned long passe = millis() - debut;
-  if (passe < PERIODE_MS) {
-    delay(PERIODE_MS - passe);
+  // Un horaire fixe : un tour trop long est rattrapé par les suivants.
+  prochain += PERIODE_MS;
+  long attente = (long)(prochain - millis());
+  if (attente > 0) {
+    delay(attente);
+  } else if (attente < -(long)PERIODE_MS) {  // trop de retard
+    prochain = millis();
   }
 }
