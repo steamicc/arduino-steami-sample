@@ -9,10 +9,16 @@ SteamiButtons boutons;
 // Un dessin personnel : 8 octets, un par ligne de haut en bas, le bit 0x80 à gauche
 const uint8_t SOURIRE[8] = {0x00, 0x24, 0x24, 0x00, 0x00, 0x42, 0x3C, 0x00};
 
-const SteamiFace VISAGES[] = {SteamiFace::HAPPY,    SteamiFace::SAD,   SteamiFace::SURPRISED,
-                              SteamiFace::SLEEPING, SteamiFace::ANGRY, SteamiFace::LOVE};
-const char* const NOMS[] = {"HAPPY", "SAD", "SURPRISED", "SLEEPING", "ANGRY", "LOVE", "SOURIRE"};
-const int NOMBRE = 7;  // les six visages intégrés, puis le dessin personnel
+// Les treize visages et les trois signes intégrés, puis le nom du dessin personnel
+const SteamiFace VISAGES[] = {
+    SteamiFace::HAPPY, SteamiFace::SAD,   SteamiFace::SURPRISED, SteamiFace::SLEEPING,
+    SteamiFace::ANGRY, SteamiFace::LOVE,  SteamiFace::NEUTRAL,   SteamiFace::WINK,
+    SteamiFace::JOY,   SteamiFace::SILLY, SteamiFace::CONFUSED,  SteamiFace::COOL,
+    SteamiFace::SKULL, SteamiFace::YES,   SteamiFace::NO,        SteamiFace::HEART};
+const char* const NOMS[] = {"HAPPY",   "SAD",  "SURPRISED", "SLEEPING", "ANGRY",    "LOVE",
+                            "NEUTRAL", "WINK", "JOY",       "SILLY",    "CONFUSED", "COOL",
+                            "SKULL",   "YES",  "NO",        "HEART",    "SOURIRE"};
+const int NOMBRE = 17;
 
 int choix = 0;
 
@@ -36,12 +42,12 @@ void loop() {
   }
 
   ecran.clear();
-  if (choix == 5) {
+  if (choix == 16) {
+    ecran.face(SOURIRE);  // le dessin personnel
+  } else if (VISAGES[choix] == SteamiFace::HEART) {
     ecran.face(VISAGES[choix], STEAMI_RED);  // un cœur rouge : la couleur est le second argument
-  } else if (choix < 5) {
-    ecran.face(VISAGES[choix]);          // un des six visages intégrés
   } else {
-    ecran.face(SOURIRE);                 // le dessin personnel
+    ecran.face(VISAGES[choix]);  // un visage ou un signe intégré
   }
   ecran.show();
   delay(50);

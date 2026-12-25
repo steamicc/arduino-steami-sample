@@ -36,12 +36,15 @@ bool pret = false;
 
 // Le visage de ce nom ; faux s'il est inconnu (l'écran ne dessine alors rien, comme en MicroPython).
 bool visageDe(const char* nom, SteamiFace& visage) {
-  static const char* const NOMS[] = {"happy", "sad", "surprised", "sleeping",
-                                     "angry", "love", "skull"};
-  static const SteamiFace VISAGES[] = {SteamiFace::HAPPY,    SteamiFace::SAD,   SteamiFace::SURPRISED,
-                                       SteamiFace::SLEEPING, SteamiFace::ANGRY, SteamiFace::LOVE,
-                                       SteamiFace::SKULL};
-  for (int i = 0; i < 7; i++) {
+  static const char* const NOMS[] = {"happy",   "sad",  "surprised", "sleeping", "angry",    "love",
+                                     "neutral", "wink", "joy",       "silly",    "confused", "cool",
+                                     "skull",   "yes",  "no",        "heart"};
+  static const SteamiFace VISAGES[] = {
+      SteamiFace::HAPPY, SteamiFace::SAD,   SteamiFace::SURPRISED, SteamiFace::SLEEPING,
+      SteamiFace::ANGRY, SteamiFace::LOVE,  SteamiFace::NEUTRAL,   SteamiFace::WINK,
+      SteamiFace::JOY,   SteamiFace::SILLY, SteamiFace::CONFUSED,  SteamiFace::COOL,
+      SteamiFace::SKULL, SteamiFace::YES,   SteamiFace::NO,        SteamiFace::HEART};
+  for (int i = 0; i < 16; i++) {
     if (strcmp(nom, NOMS[i]) == 0) {
       visage = VISAGES[i];
       return true;
