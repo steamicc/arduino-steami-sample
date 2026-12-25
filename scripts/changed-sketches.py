@@ -56,6 +56,10 @@ SANS_EFFET = (
     "scripts/robot-prs.py",
     ".github/workflows/suivre-bibliotheque.yml",
     "scripts/tests/*",
+    # The sketches compile their own copies; scripts/tests checks that they are
+    # identical to modules/.
+    "modules/*",
+    "scripts/sync-modules.py",
     "package*.json",
     ".releaserc*",
     ".github/ISSUE_TEMPLATE/*",
