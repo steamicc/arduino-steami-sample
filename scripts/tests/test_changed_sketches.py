@@ -42,6 +42,16 @@ def test_documentation_changes_nothing(root: Path) -> None:
     assert select(["README.md"], root) == {"all": False, "sketches": []}
 
 
+def test_common_modules_compile_through_their_copies_only(root: Path) -> None:
+    changed = ["modules/releve.cpp", "modules/README.md", "scripts/sync-modules.py"]
+    assert select(changed, root) == {"all": False, "sketches": []}
+    copy = "examples/premiers-programmes/clignoter-led/releve.cpp"
+    assert select([*changed, copy], root) == {
+        "all": False,
+        "sketches": ["premiers-programmes/clignoter-led"],
+    }
+
+
 def test_changed_sketch_is_selected(root: Path) -> None:
     assert select(["examples/premiers-programmes/clignoter-led/clignoter-led.ino"], root) == {
         "all": False,

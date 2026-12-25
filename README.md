@@ -23,6 +23,9 @@ examples/
   `^[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*$`. `page` is the last
   segment of the path of the wiki page that includes the sketch, `example` a
   short name that does not repeat the page.
+- `modules/` holds the reference copy of the files shared by several sketches:
+  each sketch keeps its own copy, updated by `scripts/sync-modules.py` (see
+  [modules/README.md](modules/README.md)).
 - `versions.json` is the single place that names the toolchain: STM32 core,
   board (FQBN), STM32duinoBLE, arduino-cli and STeaMi library versions.
   Nothing else in the repository repeats them. The core, STM32duinoBLE and
@@ -56,7 +59,8 @@ The script installs the core and the libraries at the versions of
 each failing sketch (`FAIL page/example`) and exits non-zero at the end if any
 of them failed.
 
-To run the checks of the scripts:
+To run the checks of the scripts and of the common modules (g++ needed for the
+latter):
 
 ```bash
 python3 -m pytest scripts/tests -q
