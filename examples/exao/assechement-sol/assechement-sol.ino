@@ -87,7 +87,8 @@
 // soleil et du ventilateur, plus haut que le pot, et l'alimenter par un chargeur USB. Toutes
 // les révisions de la carte conviennent.
 //
-// Croquis pas encore essayé sur une carte.
+// Essayé sur une V1c sans le module Moisture Sensor ; pas encore avec lui, ni avec une
+// vraie coupure de courant.
 //
 // Fichiers à garder ensemble : releve.h, releve.cpp, suivi.h et suivi.cpp doivent rester
 // dans le dossier du croquis, à côté de assechement-sol.ino ; sans eux, il ne compile pas.

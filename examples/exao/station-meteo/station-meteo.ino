@@ -73,7 +73,8 @@
 // Bibliothèque STeaMi 0.85.5 ou plus récente : avec une version plus ancienne, un vrai
 // module Env Sensor ne donne aucune mesure, et l'écran garde « -- ».
 //
-// Croquis pas encore essayé sur une carte.
+// Essayé sur une V1c, et avec un vrai Env Sensor sur une V1b ; pas encore avec un
+// anémomètre, ni avec une vraie coupure de courant.
 //
 // Fichiers à garder ensemble : releve.h, releve.cpp, suivi.h et suivi.cpp doivent rester
 // dans le dossier du croquis, à côté de station-meteo.ino ; sans eux, il ne compile pas.
