@@ -256,11 +256,14 @@ void ecrireMouvements() {
   nouvellePeriode();
 }
 
+// L'écran de 128 px (V1a, V1b) coupe un titre ou une dernière ligne de plus de 13 caractères.
+bool petitEcran() { return ecran.width() < 200; }
+
 // Le titre signale ce qui empêche d'écrire.
 void ecrireTitre(char* texte, size_t taille) {
   unsigned long perdues = suivi.lost();
   if (!suivi.ready()) {
-    snprintf(texte, taille, "Non enregistré");
+    snprintf(texte, taille, petitEcran() ? "Sans fichier" : "Non enregistré");
   } else if (suivi.waiting() > 0) {
     snprintf(texte, taille, "%d en attente", suivi.waiting());
   } else if (perdues > 0) {
@@ -298,8 +301,8 @@ void ecrireDetails(Page& nouvelle) {
   const size_t taille = sizeof(nouvelle.mesure);
   if (suivi.resumeIn() > 0) {
     snprintf(texte, taille, "A : attendre");
-    snprintf(nouvelle.etat, sizeof(nouvelle.etat), "Reprise : %lu s",
-             (unsigned long)suivi.resumeIn());
+    snprintf(nouvelle.etat, sizeof(nouvelle.etat),
+             petitEcran() ? "Reprise %lu s" : "Reprise : %lu s", (unsigned long)suivi.resumeIn());
   } else if (suivi.running()) {
     // Le total, et non la minute en cours : au matin, « 0 mouvement » ferait croire à une
     // nuit immobile.

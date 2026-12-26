@@ -161,6 +161,9 @@ void ecrireDuree(char* texte, size_t taille, unsigned long secondes) {
   }
 }
 
+// L'écran de 128 px (V1a, V1b) coupe un titre ou une dernière ligne de plus de 13 caractères.
+bool petitEcran() { return ecran.width() < 200; }
+
 // Le titre signale ce qui empêche d'écrire.
 void ecrireTitre(char* texte, size_t taille) {
   unsigned long perdues = suivi.lost();
@@ -186,8 +189,8 @@ void ecrireDetails(Page& nouvelle) {
     snprintf(nouvelle.mesure, sizeof(nouvelle.mesure), "Humidité %d %%", (int)lrintf(humidite));
   }
   if (suivi.resumeIn() > 0) {
-    snprintf(nouvelle.etat, sizeof(nouvelle.etat), "Reprise : %lu s",
-             (unsigned long)suivi.resumeIn());
+    snprintf(nouvelle.etat, sizeof(nouvelle.etat),
+             petitEcran() ? "Reprise %lu s" : "Reprise : %lu s", (unsigned long)suivi.resumeIn());
   } else if (suivi.running()) {
     ecrireDuree(nouvelle.etat, sizeof(nouvelle.etat), suivi.timeS());
   } else {

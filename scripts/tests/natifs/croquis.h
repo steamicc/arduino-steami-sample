@@ -80,12 +80,15 @@ inline void run(double seconds, std::vector<World::Event> events, uint32_t stepM
   boutons.onCall = World::tick;
   ecran.onShow = [] {
     // The characters of a line, whole on the round screen; two pages of the modules are longer.
+    // On 128 px, the title and the last line are cut after 13: the circle is narrower there.
     std::string texts;
     const Texts& page = ecran.shown.back();
     for (size_t i = 0; i < page.size(); i++) {
       size_t length = 0;
       for (const char c : page[i]) length += (c & 0xC0) != 0x80;
-      if (length > 14 && page[i] != "A : sans fichier" && page[i] != "Écriture refusée")
+      const bool narrow = ecran.width() < 200 && (i == 0 || i == page.size() - 1);
+      const size_t most = narrow ? 13 : 14;
+      if (length > most && page[i] != "A : sans fichier" && page[i] != "Écriture refusée")
         fail(__LINE__, "too long: " + page[i]);
       texts += (i > 0 ? "|" : "") + page[i];
       if (i == 1) texts += "|" + ecran.unit;

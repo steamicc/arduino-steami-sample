@@ -315,3 +315,20 @@ TEST(after_a_power_cut_the_recording_goes_on_alone_then_turns_black) {
   EQUAL(column(1), S("0|0|1|1"));
   EQUAL(World::lit(80), S(""));
 }
+
+// On 128 px (V1a, V1b), run() refuses a title or a last line of more than 13 characters.
+TEST(nothing_is_cut_on_the_small_screen_after_a_power_cut) {
+  room();
+  ecran.size = 128;
+  Disk::data = HEADER + "0;0;1.0000;;;" + AIR + "\n";
+  run(200, {});
+  CHECK(contains(World::lit(0), "Reprise 30 s"));
+}
+
+TEST(nothing_is_cut_on_the_small_screen_without_a_disk) {
+  room();
+  ecran.size = 128;
+  Disk::works = false;
+  run(200, {A(10), A(100)});
+  CHECK(contains(World::lit(0), "Sans fichier"));
+}

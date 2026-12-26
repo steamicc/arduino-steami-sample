@@ -256,11 +256,14 @@ void ecrireDepart() {
   nouvellePeriode();
 }
 
+// L'écran de 128 px (V1a, V1b) coupe un titre ou une dernière ligne de plus de 13 caractères.
+bool petitEcran() { return ecran.width() < 200; }
+
 // Le titre signale ce qui empêche d'écrire.
 void ecrireTitre(char* texte, size_t taille) {
   unsigned long perdues = suivi.lost();
   if (!suivi.ready()) {
-    snprintf(texte, taille, "Non enregistré");
+    snprintf(texte, taille, petitEcran() ? "Sans fichier" : "Non enregistré");
   } else if (suivi.waiting() > 0) {
     snprintf(texte, taille, "%d en attente", suivi.waiting());
   } else if (perdues > 0) {
@@ -301,7 +304,8 @@ void ecrireMesures(char* texte, size_t taille) {
 void ecrireEtat(char* texte, size_t taille) {
   unsigned long minutes = suivi.timeS() / 60;
   if (suivi.resumeIn() > 0) {
-    snprintf(texte, taille, "Reprise : %lu s", (unsigned long)suivi.resumeIn());
+    snprintf(texte, taille, petitEcran() ? "Reprise %lu s" : "Reprise : %lu s",
+             (unsigned long)suivi.resumeIn());
   } else if (!suivi.running()) {
     snprintf(texte, taille, suivi.timeS() > 0 ? "A : reprendre" : "A : démarrer");
   } else if (minutes < 60) {

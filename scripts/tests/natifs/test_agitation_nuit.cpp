@@ -290,3 +290,20 @@ TEST(a_during_the_countdown_waits_for_another_press) {
   CHECK(contains(World::page(99), "A : reprendre"));
   EQUAL(column(0), S("0|60|61|121"));
 }
+
+// On 128 px (V1a, V1b), run() refuses a title or a last line of more than 13 characters.
+TEST(nothing_is_cut_on_the_small_screen_after_a_power_cut) {
+  rest();
+  ecran.size = 128;
+  Disk::data = HEADER + "0;0;;\n60;0;2;0.150\n";
+  run(150, {});
+  CHECK(contains(World::lit(0), "|Reprise 2"));  // the first page waits for a measure
+}
+
+TEST(nothing_is_cut_on_the_small_screen_without_a_disk) {
+  rest();
+  ecran.size = 128;
+  Disk::works = false;
+  run(150, {A(10), A(100)});
+  CHECK(contains(World::lit(0), "Sans fichier"));
+}

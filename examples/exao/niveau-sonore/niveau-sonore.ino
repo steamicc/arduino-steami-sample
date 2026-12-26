@@ -193,11 +193,14 @@ void ecrireEtat(char* texte, size_t taille) {
   }
 }
 
+// L'écran de 128 px (V1a, V1b) coupe un titre ou une dernière ligne de plus de 13 caractères.
+bool petitEcran() { return ecran.width() < 200; }
+
 // Ce qu'il faut savoir du fichier.
 void ecrireFichier(char* texte, size_t taille) {
   unsigned long perdues = suivi.lost();
   if (!suivi.ready()) {
-    snprintf(texte, taille, "Non enregistré");
+    snprintf(texte, taille, petitEcran() ? "Sans fichier" : "Non enregistré");
   } else if (suivi.resumeIn() > 0) {
     snprintf(texte, taille, "A : attendre");
   } else if (suivi.waiting() > 0) {

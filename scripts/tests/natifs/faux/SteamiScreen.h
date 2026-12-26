@@ -13,8 +13,10 @@ class SteamiScreen {
   std::vector<Texts> shown;
   std::function<void()> onShow;  // called after each show()
   std::string unit;              // of the last value() since clear()
+  int size = 240;                // 128 for the screen of the V1a and V1b
 
   bool begin() { return true; }
+  int width() { return size; }
   void clear() {
     _page.clear();
     unit.clear();
