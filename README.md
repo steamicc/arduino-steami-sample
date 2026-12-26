@@ -59,8 +59,8 @@ The script installs the core and the libraries at the versions of
 each failing sketch (`FAIL page/example`) and exits non-zero at the end if any
 of them failed.
 
-To run the checks of the scripts, of the common modules and of the two night
-sketches of `exao/` (g++ needed for the last two):
+To run the checks of the scripts, of the common modules and of the four long
+recordings of `exao/` that have their own tests (g++ needed for the last two):
 
 ```bash
 python3 -m pytest scripts/tests -q

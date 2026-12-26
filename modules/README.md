@@ -17,8 +17,9 @@ To use a module in a new sketch, copy its two files next to the `.ino`.
 The modules are the twins of the ones of
 [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample/tree/main/modules):
 same files, same messages, same limits. `scripts/tests/test_modules_natifs.py` compiles them with
-g++, on a fake disk and a fake clock, and runs the tests of `scripts/tests/natifs/`. Two whole
-sketches, `exao/chambre-nuit` and `exao/agitation-nuit`, are tested in the same way.
+g++, on a fake disk and a fake clock, and runs the tests of `scripts/tests/natifs/`. Four whole
+sketches of `exao/` are tested in the same way: `chambre-nuit`, `agitation-nuit`, `station-meteo`
+and `assechement-sol`.
 
 ## `releve`: `Recorder`
 
