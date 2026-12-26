@@ -22,8 +22,7 @@ SteamiDaplinkBridge* fileBridge() {
   if (bridge == nullptr) {
     SteamiDaplinkBridge* found = Steami.daplinkBridge();
     // Un DAPLink de 2024 refuse les numéros de secteur sur 2 octets : la lecture
-    // qui suit pourrait bloquer le bus. La bibliothèque (0.81.0) ne le vérifie pas
-    // dans readSector(), alors que celle de MicroPython le fait.
+    // qui suit pourrait bloquer le bus. Vérifié ici une fois pour toutes.
     if (found != nullptr && found->hasConfigZone()) {
       bridge = found;
     }
