@@ -93,6 +93,16 @@ class Recorder {
   // Arrête l'enregistrement jusqu'au redémarrage (console seulement).
   void stop();
 
+  // Page noire : aucun message ne s'affiche plus, jusqu'à setDark(false). Pour un
+  // relevé de nuit, où une panne ne doit pas éclairer la pièce. La page elle-même
+  // est effacée et redessinée par le croquis.
+  void setDark(bool dark) { _dark = dark; }
+
+  // Montre un message, sauf si la page est noire : titre, valeur (unité facultative),
+  // deux détails au plus.
+  void message(const char* title, const char* value, const char* unit, const char* detail1,
+               const char* detail2 = nullptr);
+
   // Taille du fichier en octets, écritures refusées comprises.
   uint32_t size() const { return _size; }
 
@@ -109,6 +119,7 @@ class Recorder {
   bool _ready = false;
   bool _full = false;
   bool _opened = false;  // begin() a ouvert le fichier de cette activité
+  bool _dark = false;    // page noire : aucun message
   bool _lead = false;    // la prochaine écriture commence par un saut de ligne
   uint32_t _size = 0;
   char _block[BLOCK_BYTES + 1];
@@ -129,9 +140,5 @@ bool startsWithHeader(const uint8_t* sector, const char* header);
 
 // Vrai si le champ de length caractères est « nan » (espaces et casse ignorés).
 bool isNanField(const char* field, size_t length);
-
-// Un écran de message : titre, valeur (unité facultative), deux détails au plus.
-void showMessage(SteamiScreen& screen, const char* title, const char* value, const char* unit,
-                 const char* detail1, const char* detail2 = nullptr);
 
 #endif

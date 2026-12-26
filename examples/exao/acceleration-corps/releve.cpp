@@ -22,8 +22,7 @@ SteamiDaplinkBridge* fileBridge() {
   if (bridge == nullptr) {
     SteamiDaplinkBridge* found = Steami.daplinkBridge();
     // Un DAPLink de 2024 refuse les numéros de secteur sur 2 octets : la lecture
-    // qui suit pourrait bloquer le bus. La bibliothèque (0.81.0) ne le vérifie pas
-    // dans readSector(), alors que celle de MicroPython le fait.
+    // qui suit pourrait bloquer le bus. Vérifié ici une fois pour toutes.
     if (found != nullptr && found->hasConfigZone()) {
       bridge = found;
     }
@@ -148,15 +147,6 @@ bool isNanField(const char* field, size_t length) {
   return length == 3 && strncasecmp(field, "nan", 3) == 0;
 }
 
-void showMessage(SteamiScreen& screen, const char* title, const char* value, const char* unit,
-                 const char* detail1, const char* detail2) {
-  screen.clear();
-  screen.title(title);
-  screen.value(value, unit);
-  screen.subtitle(detail1, detail2);
-  screen.show();
-}
-
 char* formatNumber(float value, uint8_t decimals, char* text) {
   if (isnan(value)) {
     return strcpy(text, "nan");
@@ -205,7 +195,7 @@ bool Recorder::begin(const char* name, const char* header) {
   }
 
   if (erase) {
-    showMessage(_screen, "Relevé", "...", nullptr, "Effacement");
+    message("Relevé", "...", nullptr, "Effacement");
     if (empty) {
       delay(BRIEF_MS);
     } else if (!clearFile()) {
@@ -235,9 +225,21 @@ bool Recorder::begin(const char* name, const char* header) {
   return true;
 }
 
+void Recorder::message(const char* title, const char* value, const char* unit, const char* detail1,
+                       const char* detail2) {
+  if (_dark) {
+    return;
+  }
+  _screen.clear();
+  _screen.title(title);
+  _screen.value(value, unit);
+  _screen.subtitle(detail1, detail2);
+  _screen.show();
+}
+
 // Montre un échec pendant 2 s ; rend toujours faux.
 bool Recorder::failure(const char* detail1, const char* detail2) {
-  showMessage(_screen, "Relevé", "--", nullptr, detail1, detail2);
+  message("Relevé", "--", nullptr, detail1, detail2);
   delay(MESSAGE_MS);
   return false;
 }
@@ -247,7 +249,7 @@ bool Recorder::askErase(const char* title) {
   // Un appui d'avant la question n'y répond pas.
   _buttons.wasPressed(SteamiButton::A);
   _buttons.wasPressed(SteamiButton::B);
-  showMessage(_screen, title, "?", nullptr, "B : effacer", "A : sans fichier");
+  message(title, "?", nullptr, "B : effacer", "A : sans fichier");
   while (true) {
     if (_buttons.wasPressed(SteamiButton::B)) {
       return true;
@@ -291,7 +293,7 @@ bool Recorder::record(const char* line) {
 void Recorder::stopFull() {
   _ready = false;
   _full = true;
-  showMessage(_screen, "Fichier plein", "--", nullptr, "Copier le CSV", "puis B efface");
+  message("Fichier plein", "--", nullptr, "Copier le CSV", "puis B efface");
 }
 
 bool Recorder::retry() {
@@ -315,7 +317,7 @@ void Recorder::showProgress(int done, int total) {
   char percent[8];
   snprintf(percent, sizeof(percent), "%d %%",
            static_cast<int>(static_cast<int64_t>(done) * 100 / total));
-  showMessage(_screen, "Relevé", percent, nullptr, "Enregistrement");
+  message("Relevé", percent, nullptr, "Enregistrement");
 }
 
 // Écrit le bloc, après avoir montré l'avancement ; rend le nombre de lignes écrites.
@@ -328,7 +330,7 @@ int Recorder::flushBlock(size_t bytes, int count, int done, int total) {
   _size += bytes;  // une écriture refusée compte aussi
   if (!appendToFile(_block, bytes)) {
     _ready = false;
-    showMessage(_screen, "Relevé", "--", nullptr, "Écriture", "impossible");
+    message("Relevé", "--", nullptr, "Écriture", "impossible");
     return 0;
   }
   _lead = false;
