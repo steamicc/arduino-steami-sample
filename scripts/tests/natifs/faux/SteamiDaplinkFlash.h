@@ -23,7 +23,7 @@ class SteamiDaplinkFlash {
   }
 
   size_t write(const uint8_t* bytes, size_t length) {
-    delay(Disk::writeMs);
+    Clock::ms += Disk::writeMs;
     if (Disk::onWrite) Disk::onWrite();
     if (!Disk::answers() || Disk::writesLeft == 0) return 0;
     if (Disk::writesLeft > 0) Disk::writesLeft--;
@@ -38,7 +38,7 @@ class SteamiDaplinkFlash {
     const int number = Disk::reads.size();
     if (number == Disk::muteAt) Disk::muteUntil = Clock::ms + Disk::muteMs;
     if (Disk::onRead) Disk::onRead(number);
-    delay(Disk::sectorMs);
+    Clock::ms += Disk::sectorMs;
     if (!Disk::answers() || Disk::errors.count(number) != 0 || sector >= 32752) return false;
     memset(buffer, 0xFF, 256);
     const size_t start = sector * 256;

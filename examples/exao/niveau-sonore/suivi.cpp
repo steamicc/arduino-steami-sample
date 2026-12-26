@@ -127,7 +127,7 @@ LastLine findLastLine(const char* header, char* line) {
 }
 
 void LongRecorder::begin(const char* name, const char* header, uint32_t periodS) {
-  showMessage(_screen, "Relevé", "...", nullptr, "Démarrage");
+  _recorder.message("Relevé", "...", nullptr, "Démarrage");
   _buttons.begin();
   open(name, header);
   _ready = _recorder.ready();
@@ -136,7 +136,7 @@ void LongRecorder::begin(const char* name, const char* header, uint32_t periodS)
   _buttons.wasPressed(SteamiButton::B);
   bool found = false;
   if (_ready) {
-    showMessage(_screen, "Relevé", "...", nullptr, "Lecture", "du fichier");
+    _recorder.message("Relevé", "...", nullptr, "Lecture", "du fichier");
     found = search(header);
   }
   _running = false;
@@ -181,7 +181,7 @@ void LongRecorder::open(const char* name, const char* header) {
       return;
     }
   }
-  showMessage(_screen, "Relevé", "--", nullptr, "Pas de disque");
+  _recorder.message("Relevé", "--", nullptr, "Pas de disque");
 }
 
 // La dernière ligne du fichier. Disque muet : sans elle, temps_s serait faux, ne
@@ -195,23 +195,28 @@ bool LongRecorder::search(const char* header) {
   }
   _recorder.stop();
   _ready = false;
-  showMessage(_screen, "Relevé", "--", nullptr, "Pas de disque");
+  _recorder.message("Relevé", "--", nullptr, "Pas de disque");
   delay(MESSAGE_MS);
   return false;
 }
 
 void LongRecorder::showLost(const char* title, const char* detail1, const char* detail2) {
   if (_lost == 0) {
-    showMessage(_screen, title, "--", nullptr, detail1, detail2);
+    _recorder.message(title, "--", nullptr, detail1, detail2);
     return;
   }
   char number[12];
   snprintf(number, sizeof(number), "%lu", static_cast<unsigned long>(_lost));
-  showMessage(_screen, title, number, _lost > 1 ? "lignes perdues" : "ligne perdue", detail1,
-              detail2);
+  _recorder.message(title, number, _lost > 1 ? "lignes perdues" : "ligne perdue", detail1,
+                    detail2);
 }
 
 bool LongRecorder::update() {
+  // Fichier plein : A n'est pas lu, il reste au croquis.
+  return update(!full() && _buttons.wasPressed(SteamiButton::A));
+}
+
+bool LongRecorder::update(bool pressed) {
   const uint32_t now = millis();
   if (full()) {
     // Redessiné sans fin : le croquis a pu dessiner par-dessus.
@@ -228,7 +233,6 @@ bool LongRecorder::update() {
   if (_started) {
     _ms += step;
   }
-  const bool pressed = _buttons.wasPressed(SteamiButton::A);
   if (_resumeMs > 0) {
     _resumeMs = pressed || step >= _resumeMs ? 0 : _resumeMs - step;
     _running = !pressed && _resumeMs == 0;

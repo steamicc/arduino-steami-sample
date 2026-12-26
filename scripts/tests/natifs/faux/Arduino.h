@@ -11,6 +11,7 @@
 #include <strings.h>
 
 #include <algorithm>
+#include <functional>
 #include <string>
 
 using std::max;
@@ -18,12 +19,18 @@ using std::min;
 
 struct Clock {
   static inline uint64_t ms = 0;
+  static inline uint32_t stepMs = 0;  // each delay() lasts at least this, to go faster
+  static inline std::function<void()> onDelay;
 };
 inline uint32_t millis() { return static_cast<uint32_t>(Clock::ms); }  // wraps at 2^32
-inline void delay(uint32_t ms) { Clock::ms += ms; }
+inline void delay(uint32_t ms) {
+  Clock::ms += max(ms, Clock::stepMs);
+  if (Clock::onDelay) Clock::onDelay();
+}
 
 struct FakeSerial {
   std::string out;
+  void begin(uint32_t) {}
   void println(const char* text) { out += std::string(text) + "\n"; }
 };
 inline FakeSerial Serial;

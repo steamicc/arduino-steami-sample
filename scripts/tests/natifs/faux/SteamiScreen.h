@@ -12,10 +12,18 @@ class SteamiScreen {
  public:
   std::vector<Texts> shown;
   std::function<void()> onShow;  // called after each show()
+  std::string unit;              // of the last value() since clear()
 
-  void clear() { _page.clear(); }
+  bool begin() { return true; }
+  void clear() {
+    _page.clear();
+    unit.clear();
+  }
   void title(const char* text) { _page.push_back(text); }
-  void value(const char* text, const char* = nullptr) { _page.push_back(text); }
+  void value(const char* text, const char* u = nullptr) {
+    _page.push_back(text);
+    unit = u == nullptr ? "" : u;
+  }
   void subtitle(const char* l1, const char* l2 = nullptr) {
     _page.push_back(l1);
     if (l2 != nullptr) _page.push_back(l2);

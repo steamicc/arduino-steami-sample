@@ -17,7 +17,8 @@ To use a module in a new sketch, copy its two files next to the `.ino`.
 The modules are the twins of the ones of
 [micropython-steami-sample](https://github.com/steamicc/micropython-steami-sample/tree/main/modules):
 same files, same messages, same limits. `scripts/tests/test_modules_natifs.py` compiles them with
-g++, on a fake disk and a fake clock, and runs the tests of `scripts/tests/natifs/`.
+g++, on a fake disk and a fake clock, and runs the tests of `scripts/tests/natifs/`. Two whole
+sketches, `exao/chambre-nuit` and `exao/agitation-nuit`, are tested in the same way.
 
 ## `releve`: `Recorder`
 
@@ -60,6 +61,9 @@ the same choice as « Autre fichier ».
   not counted, and the console says « Ligne trop longue ».
 - `retry()`: after a refused write, allows a new attempt and returns `ready()`. Never opens the file
   of another activity.
+- `message(title, value, unit, detail1, detail2)`: shows a message, as those of the module.
+- `setDark(true)`: black page, for a recording made at night: no message is shown until
+  `setDark(false)`. The sketch clears and draws the page itself.
 - `formatNumber(value, decimals, text)`: use it instead of `dtostrf()`, which writes `0.0` for `NAN`:
   a missing measure would look like a real one.
 
@@ -92,3 +96,22 @@ values of the last line of the file at start-up, or `nullptr`), `waiting()` (lin
 wait for 0 before unplugging the board), `lost()`, `timeS()`, `resumeIn()`. A refused line waits in
 memory (10 at most) and is tried again after 1, 2, then 5 periods, and at once on a pause. A line may
 be written twice: `temps_s` tells.
+
+Black page, for a recording made at night: `setDark(true)` hides every message, the recording
+goes on, and `setDark(false)` shows them again. If a press on A must only light the page, the
+sketch reads A itself, **once a turn**, and gives it to `update(pressed)`: with a second reading
+in `update()`, a press made between the two would sometimes pause the recording.
+
+```cpp
+void loop() {
+  bool pause = boutons.wasPressed(SteamiButton::A);
+  if (noir && pause) {
+    noir = false;
+    suivi.setDark(false);
+    pause = false;
+  }
+  if (suivi.update(pause)) {
+    suivi.record("1;60.5");
+  }
+}
+```

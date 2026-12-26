@@ -52,7 +52,7 @@ class LongRecorder {
  public:
   // Ne touche à aucun composant : tout se passe dans begin().
   LongRecorder(SteamiScreen& screen, SteamiButtons& buttons)
-      : _screen(screen), _buttons(buttons), _recorder(screen, buttons) {}
+      : _buttons(buttons), _recorder(screen, buttons) {}
 
   // Ouvre le fichier et cherche où le relevé s'était arrêté. Dure quelques
   // secondes, une minute au plus si le disque ne répond pas. header doit rester en
@@ -63,6 +63,11 @@ class LongRecorder {
   // une ligne est à écrire. Les échéances manquées sont sautées.
   bool update();
 
+  // De même, pour un croquis qui lit A lui-même : pressed dit si A vient d'être
+  // appuyé. Lire A deux fois par tour laisserait passer ici des appuis destinés au
+  // croquis.
+  bool update(bool pressed);
+
   // Écrit temps_s;reprise;values. Une valeur « nan » donne une case vide. Vrai si
   // tout est écrit. Une ligne refusée attend, avec les suivantes (10 au plus : la
   // plus ancienne est alors perdue, et l'écran le dit pendant 2 s) ; nouvel essai
@@ -71,6 +76,10 @@ class LongRecorder {
 
   // Repart pour une période entière, sans écrire. Sans effet avant le premier départ.
   void restartPeriod();
+
+  // Page noire : aucun message ne s'affiche jusqu'à setDark(false), et le relevé
+  // continue. Pour un relevé de nuit ; le croquis efface et redessine la page.
+  void setDark(bool dark) { _recorder.setDark(dark); }
 
   // Le fichier est ouvert ; faux, rien ne s'enregistre et l'écran doit le dire.
   bool ready() const { return _ready; }
@@ -93,7 +102,6 @@ class LongRecorder {
   void dropOldest();
   void showLost(const char* title, const char* detail1, const char* detail2 = nullptr);
 
-  SteamiScreen& _screen;
   SteamiButtons& _buttons;
   Recorder _recorder;
   bool _ready = false;

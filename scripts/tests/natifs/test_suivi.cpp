@@ -630,3 +630,37 @@ TEST(never_writes_in_the_file_of_another_activity) {
   }
   EQUAL(Disk::data, old);
 }
+
+// --- a sketch that reads A itself, and the black page ---
+
+TEST(update_with_a_press_does_not_read_a) {
+  open();
+  recorder.update(true);
+  CHECK(recorder.running());
+  buttons.press(SteamiButton::A);
+  delay(1000);
+  recorder.update(false);
+  CHECK(recorder.running());
+  CHECK(buttons.wasPressed(SteamiButton::A));  // left to the sketch
+}
+
+TEST(a_black_page_shows_no_message_and_the_recording_goes_on) {
+  open();
+  press();
+  CHECK(recorder.record("1;60"));
+  recorder.setDark(true);
+  const size_t pages = screen.shown.size();
+  Disk::writesLeft = 0;
+  for (int i = 0; i < 12; i++) CHECK(!nextLine("1;61"));  // lines are lost
+  CHECK(recorder.lost() > 0);
+  Disk::writesLeft = -1;
+  while (!nextLine("1;62")) {
+  }
+  for (int i = 0; i < 1500 && !recorder.full(); i++) nextLine("1;63");
+  CHECK(recorder.full());
+  wait(10);
+  EQUAL(screen.shown.size(), pages);
+  recorder.setDark(false);
+  wait(3);
+  CHECK(screen.lastSays("Fichier plein"));
+}

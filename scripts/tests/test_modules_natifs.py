@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Compile modules/*.cpp with g++, on a fake disk and a fake clock, and run their tests.
+"""Compile modules/*.cpp with g++, on a fake disk and a fake clock, and run their tests; then
+the same for two whole sketches (natifs/croquis.h).
 
 The tests are in natifs/test_*.cpp and the fakes of the STeaMi library in natifs/faux/. Each test
 runs in its own process, with the address and undefined behaviour sanitizers.
@@ -46,6 +47,12 @@ class NativeModulesTest(unittest.TestCase):
 
     def test_suivi(self) -> None:
         self.run_program("test_suivi", ["releve.cpp", "suivi.cpp"])
+
+    def test_agitation_nuit(self) -> None:
+        self.run_program("test_agitation_nuit", ["releve.cpp", "suivi.cpp"])
+
+    def test_chambre_nuit(self) -> None:
+        self.run_program("test_chambre_nuit", ["releve.cpp", "suivi.cpp"])
 
 
 if __name__ == "__main__":
