@@ -21,7 +21,8 @@ void loop() {
 
   TwoWire& bus = Steami.wire();  // le bus I2C1, partagé avec les classes STeaMi
   Serial.print("Adresses :");
-  for (uint8_t adresse = 1; adresse < 127; adresse++) {
+  // De 0x08 à 0x77 : les autres adresses sont réservées par la norme I2C.
+  for (uint8_t adresse = 0x08; adresse <= 0x77; adresse++) {
     bus.beginTransmission(adresse);
     if (bus.endTransmission() == 0) {  // 0 : le composant a répondu
       char texte[6];

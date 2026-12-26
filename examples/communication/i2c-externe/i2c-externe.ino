@@ -13,7 +13,8 @@ void setup() {
 
 void loop() {
   Serial.print("Modules :");
-  for (uint8_t adresse = 1; adresse < 127; adresse++) {
+  // De 0x08 à 0x77 : les autres adresses sont réservées par la norme I2C.
+  for (uint8_t adresse = 0x08; adresse <= 0x77; adresse++) {
     Wire.beginTransmission(adresse);
     if (Wire.endTransmission() == 0) {  // 0 : le module a répondu
       char texte[6];
