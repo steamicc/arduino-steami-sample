@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Entrées et sorties (docs/software/arduino/io.md) ».
+// Croquis de la page du wiki « Ne perdre aucun appui (docs/software/arduino/explorer/led-boutons/boutons/appuis-brefs.md) ».
 
 #include <SteamiButtons.h>
 

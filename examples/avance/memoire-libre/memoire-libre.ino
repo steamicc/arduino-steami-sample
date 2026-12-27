@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Sujets avancés (docs/software/arduino/avance.md) ».
+// Croquis de la page du wiki « Mémoire (docs/software/arduino/explorer/avance/memoire.md) ».
 
 #include <malloc.h>  // mallinfo()
 #include <unistd.h>  // sbrk()

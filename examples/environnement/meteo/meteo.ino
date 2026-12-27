@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Mesurer la température, l'humidité et la pression (docs/software/arduino/explorer/environnement/mesurer.md) ».
 
 #include <SteamiTemperature.h>
 #include <SteamiHumidity.h>

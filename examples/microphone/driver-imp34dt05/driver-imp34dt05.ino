@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Avec le pilote IMP34DT05 (docs/software/arduino/explorer/son/microphone/pilote.md) ».
 
 #include <SteamiScreen.h>
 #include <SteamiIMP34DT05.h>

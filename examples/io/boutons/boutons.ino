@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Entrées et sorties (docs/software/arduino/io.md) ».
+// Croquis de la page du wiki « Boutons et D-PAD (docs/software/arduino/explorer/led-boutons/boutons/index.md) ».
 
 #include <SteamiButtons.h>
 

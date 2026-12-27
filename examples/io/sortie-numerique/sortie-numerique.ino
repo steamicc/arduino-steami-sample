@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Entrées et sorties (docs/software/arduino/io.md) ».
+// Croquis de la page du wiki « Sortie numérique (docs/software/arduino/explorer/broches/connecteur/sortie-numerique.md) ».
 
 void setup() {
   Serial.begin(115200);

@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Premiers programmes (docs/software/arduino/premiers-programmes.md) ».
+// Croquis de la page du wiki « Jouer un son (docs/software/arduino/apprendre/premiers-programmes/son.md) ».
 
 // Joue une note tant que le bouton A est appuyé.
 void setup() {

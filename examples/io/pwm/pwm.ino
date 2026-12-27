@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Entrées et sorties (docs/software/arduino/io.md) ».
+// Croquis de la page du wiki « Sortie PWM (docs/software/arduino/explorer/broches/connecteur/pwm.md) ».
 
 void setup() {
   Serial.begin(115200);

@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Fichier du disque USB (docs/software/arduino/explorer/fichiers/disque-usb/index.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiDaplinkBridge.h>

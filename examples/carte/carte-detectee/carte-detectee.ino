@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Reconnaître la carte (docs/software/arduino/carte.md) ».
+// Croquis de la page du wiki « Afficher la carte détectée (docs/software/arduino/explorer/avance/carte/detectee.md) ».
 
 #include <SteamiBoard.h>
 

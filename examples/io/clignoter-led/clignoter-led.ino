@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Premiers programmes (docs/software/arduino/premiers-programmes.md) ».
+// Croquis de la page du wiki « LEDs (docs/software/arduino/explorer/led-boutons/leds.md) ».
 
 // Fait clignoter la LED RGB en rouge, vert puis bleu.
 void setup() {

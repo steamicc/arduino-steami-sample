@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+// Croquis de la page du wiki « Visages (docs/software/arduino/explorer/ecran/widgets/visages.md) ».
 
 #include <SteamiButtons.h>
 #include <SteamiScreen.h>

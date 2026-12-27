@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+// Croquis de la page du wiki « Graphe (docs/software/arduino/explorer/ecran/widgets/graphe.md) ».
 
 #include <SteamiScreen.h>
 #include <SteamiPressure.h>

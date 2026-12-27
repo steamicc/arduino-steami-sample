@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Avec les pilotes BME280, WSEN-HIDS et WSEN-PADS (docs/software/arduino/explorer/environnement/pilote.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiWsenPads.h>

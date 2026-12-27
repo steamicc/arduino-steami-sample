@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Communication (docs/software/arduino/communication.md) ».
+// Croquis de la page du wiki « Bus I2C (docs/software/arduino/explorer/broches/i2c/index.md) ».
 
 // Affiche la release de la carte, puis les adresses qui répondent sur le bus
 // I2C interne (I2C1), toutes les 5 secondes.

@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+// Croquis de la page du wiki « Le texte (docs/software/arduino/explorer/ecran/dessiner/texte.md) ».
 
 // Écrit trois lignes centrées (deux à l'échelle 1, une à l'échelle 2),
 // puis un texte au nord et un au sud de l'écran.

@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Accélération et vitesse de rotation (docs/software/arduino/explorer/mouvement/acceleration.md) ».
 
 #include <SteamiAccelerometer.h>
 #include <SteamiGyroscope.h>

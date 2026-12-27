@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Avec le pilote VL53L1X (docs/software/arduino/explorer/distance/pilote.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiVL53L1X.h>

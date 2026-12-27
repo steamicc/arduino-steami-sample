@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Mesurer la lumière et la couleur (docs/software/arduino/explorer/lumiere/mesurer.md) ».
 
 #include <SteamiLight.h>
 #include <SteamiColor.h>

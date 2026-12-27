@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Reconnaître la carte (docs/software/arduino/carte.md) ».
+// Croquis de la page du wiki « Utiliser ses propres pilotes (docs/software/arduino/explorer/avance/carte/pilotes.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiDaplinkBridge.h>

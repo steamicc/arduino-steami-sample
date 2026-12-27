@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Entrées et sorties (docs/software/arduino/io.md) ».
+// Croquis de la page du wiki « LEDs (docs/software/arduino/explorer/led-boutons/leds.md) ».
 
 const char* noms[] = {"rouge", "vert", "bleu", "jaune", "cyan", "magenta", "blanc"};
 const uint8_t canaux[][3] = {

@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Communication (docs/software/arduino/communication.md) ».
+// Croquis de la page du wiki « Bluetooth LE avancé (docs/software/arduino/explorer/radio/ble-avance.md) ».
 
 // Cherche les appareils Bluetooth voisins pendant 5 secondes, puis les affiche
 // du signal le plus fort au plus faible (RSSI, en dBm), avec leur adresse et

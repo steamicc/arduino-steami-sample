@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Sans les classes de la bibliothèque (docs/software/arduino/explorer/led-boutons/boutons/pilote.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiMCP23009E.h>

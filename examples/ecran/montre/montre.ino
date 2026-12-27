@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+// Croquis de la page du wiki « Montre (docs/software/arduino/explorer/ecran/widgets/montre.md) ».
 
 #include <SteamiScreen.h>
 

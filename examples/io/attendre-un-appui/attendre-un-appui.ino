@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Entrées et sorties (docs/software/arduino/io.md) ».
+// Croquis de la page du wiki « Attendre un appui (docs/software/arduino/explorer/led-boutons/boutons/attendre.md) ».
 
 #include <SteamiButtons.h>
 

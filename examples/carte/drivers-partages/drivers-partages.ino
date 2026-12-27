@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Reconnaître la carte (docs/software/arduino/carte.md) ».
+// Croquis de la page du wiki « Les pilotes partagés (docs/software/arduino/explorer/avance/carte/pilotes-partages.md) ».
 
 #include <SteamiBoard.h>
 

@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Boussole : magnétomètre (docs/software/arduino/capteurs/boussole.md) ».
+// Croquis de la page du wiki « Le cap, carte à plat (docs/software/arduino/explorer/mouvement/boussole/a-plat.md) ».
 
 #include <SteamiCompass.h>
 #include <SteamiButtons.h>

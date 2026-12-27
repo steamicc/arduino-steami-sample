@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+// Croquis de la page du wiki « Les formes (docs/software/arduino/explorer/ecran/dessiner/formes.md) ».
 
 // Dessine des formes placées à partir du centre et du rayon de l'écran,
 // pour que la scène soit la même sur les trois releases.

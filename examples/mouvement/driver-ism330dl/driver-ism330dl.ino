@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Avec le pilote ISM330DL (docs/software/arduino/explorer/mouvement/pilote.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiISM330DL.h>

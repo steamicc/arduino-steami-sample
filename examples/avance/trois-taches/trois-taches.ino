@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Sujets avancés (docs/software/arduino/avance.md) ».
+// Croquis de la page du wiki « Plusieurs tâches à la fois avec millis() (docs/software/arduino/explorer/avance/taches.md) ».
 
 #include <SteamiButtons.h>
 #include <SteamiScreen.h>

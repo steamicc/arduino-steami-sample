@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+// Croquis de la page du wiki « Écran (docs/software/arduino/explorer/ecran/index.md) ».
 
 // Affiche un titre, une température fixe et un sous-titre sur l'écran rond.
 

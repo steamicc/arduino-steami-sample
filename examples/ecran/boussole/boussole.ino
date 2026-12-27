@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+// Croquis de la page du wiki « Afficher une boussole (docs/software/arduino/explorer/ecran/widgets/boussole.md) ».
 
 #include <SteamiCompass.h>
 #include <SteamiButtons.h>

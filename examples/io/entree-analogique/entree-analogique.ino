@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Entrées et sorties (docs/software/arduino/io.md) ».
+// Croquis de la page du wiki « Entrée analogique (docs/software/arduino/explorer/broches/connecteur/entree-analogique.md) ».
 
 void setup() {
   Serial.begin(115200);

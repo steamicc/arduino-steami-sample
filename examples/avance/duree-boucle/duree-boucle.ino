@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Sujets avancés (docs/software/arduino/avance.md) ».
+// Croquis de la page du wiki « Aller plus vite : native et viper (docs/software/arduino/explorer/avance/native-viper.md) ».
 
 // volatile : le compilateur ne connaît pas taille à l'avance et ne peut pas
 // calculer la somme à la compilation.

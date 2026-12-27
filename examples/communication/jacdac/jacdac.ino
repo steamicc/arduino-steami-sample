@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Communication (docs/software/arduino/communication.md) ».
+// Croquis de la page du wiki « Liaisons série (UART) (docs/software/arduino/explorer/broches/uart.md) ».
 
 // Envoie un texte sur la ligne du connecteur Jacdac (USART1) et le relit, sans
 // rien brancher : TX et RX partagent la ligne. Recommence toutes les 2 secondes.

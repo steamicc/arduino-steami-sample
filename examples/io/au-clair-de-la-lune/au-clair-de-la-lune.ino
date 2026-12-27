@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Entrées et sorties (docs/software/arduino/io.md) ».
+// Croquis de la page du wiki « Buzzer (docs/software/arduino/explorer/son/buzzer.md) ».
 
 const int DO = 262, RE = 294, MI = 330;  // fréquences en hertz
 const int AIR[] = {DO, DO, DO, RE, MI, RE, DO, MI, RE, RE, DO};  // Au clair de la lune

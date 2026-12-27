@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Communication (docs/software/arduino/communication.md) ».
+// Croquis de la page du wiki « Communiquer avec un téléphone (docs/software/arduino/explorer/radio/telephone.md) ».
 
 // Thermomètre Bluetooth : la carte annonce le nom STeaMi-temp et le service
 // standard Environmental Sensing (0x181A). Sa caractéristique Temperature

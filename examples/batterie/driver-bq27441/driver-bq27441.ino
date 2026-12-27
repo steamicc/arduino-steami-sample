@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Avec le pilote BQ27441 (docs/software/arduino/explorer/batterie/pilote.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiBQ27441.h>

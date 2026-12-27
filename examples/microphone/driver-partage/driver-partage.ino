@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Microphone (docs/software/arduino/capteurs/microphone.md) ».
+// Croquis de la page du wiki « Avec le pilote IMP34DT05 (docs/software/arduino/explorer/son/microphone/pilote.md) ».
 
 // Driver partagé du microphone : chaque seconde, le croquis écrit combien
 // d'échantillons attendent dans l'anneau du driver et combien se sont perdus.

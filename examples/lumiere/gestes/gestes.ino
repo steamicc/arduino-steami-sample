@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Détecter les gestes (docs/software/arduino/explorer/lumiere/gestes.md) ».
 
 #include <SteamiGesture.h>
 

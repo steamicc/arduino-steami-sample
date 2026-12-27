@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Sujets avancés (docs/software/arduino/avance.md) ».
+// Croquis de la page du wiki « Chien de garde (watchdog) (docs/software/arduino/explorer/avance/watchdog.md) ».
 
 #include <IWatchdog.h>
 

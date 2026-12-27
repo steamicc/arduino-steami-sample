@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Entrées et sorties (docs/software/arduino/io.md) ».
+// Croquis de la page du wiki « Réagir au D-PAD avec des fonctions (docs/software/arduino/explorer/led-boutons/boutons/dpad.md) ».
 
 // Callbacks du D-PAD : la flèche HAUT est comptée de deux façons, par un
 // callback interruptOnFalling() de l'extenseur et par wasPressed(). Les deux

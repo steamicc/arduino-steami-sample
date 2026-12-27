@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Sujets avancés (docs/software/arduino/avance.md) ».
+// Croquis de la page du wiki « Timers et interruptions (docs/software/arduino/explorer/avance/timers.md) ».
 
 // TIM2 : tone() utilise TIM17 et Servo TIM16 ; TIM2 ne sert par ailleurs
 // qu'au PWM de P1, P3 et P8, que ce croquis n'utilise pas.

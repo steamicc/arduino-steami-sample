@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Communication (docs/software/arduino/communication.md) ».
+// Croquis de la page du wiki « Bus I2C (docs/software/arduino/explorer/broches/i2c/index.md) ».
 
 // Cherche les modules branchés sur le bus I2C externe (I2C3) : connecteurs
 // STEMMA QT/Qwiic et broches P19 (SCL) et P20 (SDA). Recommence toutes les

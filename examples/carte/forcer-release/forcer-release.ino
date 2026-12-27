@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Reconnaître la carte (docs/software/arduino/carte.md) ».
+// Croquis de la page du wiki « Forcer la release (docs/software/arduino/explorer/avance/carte/forcer.md) ».
 
 #include <SteamiBoard.h>
 

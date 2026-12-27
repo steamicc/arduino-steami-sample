@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Communication (docs/software/arduino/communication.md) ».
+// Croquis de la page du wiki « Bus SPI (docs/software/arduino/explorer/broches/spi.md) ».
 
 // Vérifie le bus SPI externe (SPI2) sans module : relier P14 (MISO) à P15
 // (MOSI) par un fil. Chaque octet envoyé revient alors sur MISO. Un échange

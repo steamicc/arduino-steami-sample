@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Microphone (docs/software/arduino/capteurs/microphone.md) ».
+// Croquis de la page du wiki « Les échantillons (docs/software/arduino/explorer/son/microphone/echantillons.md) ».
 
 #include <SteamiMicrophone.h>
 

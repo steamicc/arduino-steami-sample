@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+// Croquis de la page du wiki « Les couleurs (docs/software/arduino/explorer/ecran/dessiner/couleurs.md) ».
 
 // Dessine neuf bandes de couleur, dont l'orange, qui n'a pas de constante.
 

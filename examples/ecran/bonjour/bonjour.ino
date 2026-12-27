@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+// Croquis de la page du wiki « Dessiner (docs/software/arduino/explorer/ecran/dessiner/index.md) ».
 
 #include <SteamiDisplay.h>
 

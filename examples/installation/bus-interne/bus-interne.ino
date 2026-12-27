@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Bibliothèques STeaMi (docs/software/arduino/installation.md) ».
+// Croquis de la page du wiki « Bus I2C (docs/software/arduino/explorer/broches/i2c/index.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiISM330DL.h>

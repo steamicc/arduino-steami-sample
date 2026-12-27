@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+// Croquis de la page du wiki « Pilotes SSD1327 et GC9A01 (docs/software/arduino/explorer/ecran/pilotes/index.md) ».
 
 #include <SteamiSSD1327.h>
 

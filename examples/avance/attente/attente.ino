@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Sujets avancés (docs/software/arduino/avance.md) ».
+// Croquis de la page du wiki « Économie d'énergie (docs/software/arduino/explorer/avance/energie.md) ».
 
 void setup() {
   Serial.begin(115200);

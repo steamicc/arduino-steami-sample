@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Stockage (docs/software/arduino/stockage.md) ».
+// Croquis de la page du wiki « Calibrations des capteurs (docs/software/arduino/explorer/fichiers/calibrations.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiTemperature.h>

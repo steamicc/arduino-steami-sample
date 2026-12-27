@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Avec le pilote LIS2MDL (docs/software/arduino/explorer/mouvement/boussole/pilote.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiLIS2MDL.h>

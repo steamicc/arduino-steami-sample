@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Microphone (docs/software/arduino/capteurs/microphone.md) ».
+// Croquis de la page du wiki « La fréquence dominante (docs/software/arduino/explorer/son/microphone/frequence.md) ».
 
 #include <SteamiMicrophone.h>
 

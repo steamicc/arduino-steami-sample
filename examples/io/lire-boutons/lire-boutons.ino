@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Premiers programmes (docs/software/arduino/premiers-programmes.md) ».
+// Croquis de la page du wiki « Sans les classes de la bibliothèque (docs/software/arduino/explorer/led-boutons/boutons/pilote.md) ».
 
 // A allume le rouge, B le vert, MENU le bleu.
 void setup() {

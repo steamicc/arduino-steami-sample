@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Lire la charge, la tension et le courant (docs/software/arduino/explorer/batterie/charge.md) ».
 
 #include <SteamiBattery.h>
 

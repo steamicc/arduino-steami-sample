@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Sujets avancés (docs/software/arduino/avance.md) ».
+// Croquis de la page du wiki « Timers et interruptions (docs/software/arduino/explorer/avance/timers.md) ».
 
 // Câblage : un fil à pince crocodile sur P0, à toucher au pad GND.
 volatile uint32_t fronts = 0;  // volatile : modifié dans l'interruption

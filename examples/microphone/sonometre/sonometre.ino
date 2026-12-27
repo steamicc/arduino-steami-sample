@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Le niveau sonore (docs/software/arduino/explorer/son/microphone/niveau.md) ».
 
 #include <SteamiScreen.h>
 #include <SteamiMicrophone.h>

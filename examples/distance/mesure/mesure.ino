@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Mesurer la distance (docs/software/arduino/explorer/distance/mesurer.md) ».
 
 #include <SteamiDistance.h>
 

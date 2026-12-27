@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Reconnaître la carte (docs/software/arduino/carte.md) ».
+// Croquis de la page du wiki « Un programme pour toutes les cartes (docs/software/arduino/explorer/avance/carte/toutes-les-cartes.md) ».
 
 #include <SteamiTemperature.h>
 #include <SteamiPressure.h>

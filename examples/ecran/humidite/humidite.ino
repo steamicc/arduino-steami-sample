@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Écran (docs/software/arduino/ecran.md) ».
+// Croquis de la page du wiki « Widgets (docs/software/arduino/explorer/ecran/widgets/index.md) ».
 
 #include <SteamiScreen.h>
 #include <SteamiHumidity.h>

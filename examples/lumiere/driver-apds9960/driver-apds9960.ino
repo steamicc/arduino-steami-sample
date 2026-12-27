@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Capteurs (docs/software/arduino/capteurs.md) ».
+// Croquis de la page du wiki « Avec le pilote APDS-9960 (docs/software/arduino/explorer/lumiere/pilote.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiAPDS9960.h>

@@ -1,4 +1,4 @@
-// Croquis de la page du wiki « Stockage (docs/software/arduino/stockage.md) ».
+// Croquis de la page du wiki « Zone de configuration (docs/software/arduino/explorer/fichiers/configuration.md) ».
 
 #include <SteamiBoard.h>
 #include <SteamiConfig.h>
