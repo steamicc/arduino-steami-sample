@@ -23,7 +23,7 @@
 
 SteamiScreen ecran;
 
-const int LONGUEUR = 30;  // LED de la bande, 75 au plus
+const int LONGUEUR = 30;  // LED de la bande, 32 au plus
 const int QUEUE = 8;      // LED de la queue des comètes
 const int PAS = 2;        // LED parcourues par une comète à chaque image
 const unsigned long PERIODE_MS = 100;  // dix images par seconde

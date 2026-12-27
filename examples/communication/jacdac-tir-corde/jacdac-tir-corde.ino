@@ -19,7 +19,7 @@
 
 SteamiScreen ecran;
 
-const int LONGUEUR = 30;  // LED de la bande, 75 au plus
+const int LONGUEUR = 30;  // LED de la bande, 32 au plus
 
 JacdacKeycapButton rouge;
 JacdacRotaryButton bleu;
