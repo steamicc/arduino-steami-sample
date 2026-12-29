@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Tests for scripts/compile-examples.sh, with a fake arduino-cli on the PATH."""
+"""Tests for scripts/compile-examples.sh, with a fake arduino-cli and a fake git
+on the PATH."""
 
 from __future__ import annotations
 
@@ -50,6 +51,19 @@ esac
 exit 0
 """
 
+# Records its arguments, knows no commit until it is fetched, and gives the
+# library.properties of the version FAKE_STEAMI on checkout.
+FAKE_GIT = """#!/usr/bin/env bash
+echo "git $*" >> "$FAKE_LOG"
+dir="$ARDUINO_USER_DIR/libraries/STeaMi"
+case "$*" in
+  init*) mkdir -p "$dir" ;;
+  *" cat-file "*) [ -e "$dir/fetched" ] ;;
+  *" fetch "*) touch "$dir/fetched" ;;
+  *" checkout "*) echo "version=$FAKE_STEAMI" > "$dir/library.properties" ;;
+esac
+"""
+
 
 @pytest.fixture
 def env(tmp_path: Path):
@@ -58,10 +72,15 @@ def env(tmp_path: Path):
     cli = fakebin / "arduino-cli"
     cli.write_text(FAKE_ARDUINO_CLI, encoding="utf-8")
     cli.chmod(0o755)
+    git = fakebin / "git"
+    git.write_text(FAKE_GIT, encoding="utf-8")
+    git.chmod(0o755)
     log = tmp_path / "cli.log"
     environment = dict(os.environ)
     environment["PATH"] = f"{fakebin}:{environment['PATH']}"
     environment["FAKE_LOG"] = str(log)
+    environment["FAKE_STEAMI"] = VERSIONS["STeaMi"]
+    environment["ARDUINO_USER_DIR"] = str(tmp_path / "arduino")
     return environment, log, tmp_path
 
 
@@ -111,23 +130,38 @@ def test_versions_come_from_versions_json(env) -> None:
     calls = log.read_text()
     assert f"STMicroelectronics:stm32@{VERSIONS['core']}" in calls
     assert f"STM32duinoBLE@{VERSIONS['STM32duinoBLE']}" in calls
-    assert f"STeaMi@{VERSIONS['STeaMi']}" in calls
+    assert f"steamicc/arduino-steami.git {VERSIONS['STeaMi_commit']}" in calls
     assert VERSIONS["core_url"] in calls
     assert f"--fqbn {VERSIONS['fqbn']}" in calls
 
 
-def test_steami_does_not_replace_the_pinned_ble_library(env) -> None:
-    """STeaMi depends on STM32duinoBLE without a version: installing it with
-    its dependencies replaces the pinned STM32duinoBLE with the latest one."""
+def test_only_the_ble_library_comes_from_the_library_manager(env) -> None:
+    """The Library Manager may not list the pinned STeaMi yet."""
     _, log, tmp = env
     examples = tmp / "examples"
     sketch(examples, "io", "leds-boutons")
     assert run(env, examples, tmp / "out").returncode == 0
     installs = [line for line in log.read_text().splitlines() if line.startswith("lib install")]
-    assert installs == [
-        f"lib install STM32duinoBLE@{VERSIONS['STM32duinoBLE']}",
-        f"lib install STeaMi@{VERSIONS['STeaMi']} --no-deps",
-    ]
+    assert installs == [f"lib install STM32duinoBLE@{VERSIONS['STM32duinoBLE']}"]
+
+
+def test_steami_is_fetched_once(env) -> None:
+    _, log, tmp = env
+    examples = tmp / "examples"
+    sketch(examples, "io", "leds-boutons")
+    for _ in range(2):
+        assert run(env, examples, tmp / "out").returncode == 0
+    assert log.read_text().count(" fetch ") == 1
+
+
+def test_a_commit_of_another_version_is_an_error(env) -> None:
+    environment, _, tmp = env
+    environment["FAKE_STEAMI"] = "0.0.1"
+    examples = tmp / "examples"
+    sketch(examples, "io", "leds-boutons")
+    result = run(env, examples, tmp / "out")
+    assert result.returncode != 0
+    assert "pin-steami.py" in result.stderr
 
 
 def test_misnamed_ino_fails_and_names_the_folder(env) -> None:

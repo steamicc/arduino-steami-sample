@@ -51,10 +51,9 @@ SANS_EFFET = (
     ".github/workflows/release.yml",
     ".github/workflows/examples-archive.yml",
     "scripts/build-examples-archive.py",
-    "scripts/steami-version.py",
-    "scripts/bump-branch.sh",
-    "scripts/robot-prs.py",
-    ".github/workflows/suivre-bibliotheque.yml",
+    "scripts/pin-steami.py",
+    ".github/epinglages.json",
+    ".github/workflows/epinglages.yml",
     "scripts/tests/*",
     # The sketches compile their own copies; scripts/tests checks that they are
     # identical to modules/.

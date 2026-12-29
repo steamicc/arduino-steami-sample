@@ -24,10 +24,6 @@ indent_size = 4
 indent_style = space
 indent_size = 4
 
-# Shared copy of garde-fusion-auto.sh, identical in every robot repository.
-[.github/scripts/*.sh]
-indent_size = 2
-
 [*.{json,yml,yaml}]
 indent_style = space
 indent_size = 2

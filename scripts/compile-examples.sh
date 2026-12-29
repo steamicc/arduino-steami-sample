@@ -3,9 +3,11 @@
 #
 # Compile every sketch of examples/ with arduino-cli, for the STeaMi board.
 #
-# Requires arduino-cli and python3 on the PATH. The STM32 core, STM32duinoBLE
-# and the STeaMi library are installed at the versions of versions.json (the
-# only place that names them) when they are missing.
+# Requires arduino-cli, git and python3 on the PATH. The STM32 core,
+# STM32duinoBLE and the STeaMi library are installed at the versions of
+# versions.json (the only place that names them) when they are missing. The
+# libraries go to build/arduino (ARDUINO_USER_DIR changes it), never to the
+# sketchbook of the user.
 #
 # The binary of each sketch is copied to DIR/<page>/<example>.bin (input of
 # scripts/build-examples-archive.py). Every sketch is compiled, or only the
@@ -78,6 +80,11 @@ examples_dir="$(cd "$examples_dir" && pwd)"
 mkdir -p "$out_arg"
 out_dir="$(cd "$out_arg" && pwd)"
 
+user_dir="${ARDUINO_USER_DIR:-$script_dir/../build/arduino}"
+mkdir -p "$user_dir/libraries"
+user_dir="$(cd "$user_dir" && pwd)"
+export ARDUINO_DIRECTORIES_USER="$user_dir"
+
 version() { python3 "$script_dir/versions.py" "$1"; }
 fqbn="$(version fqbn)"
 core="$(version core)"
@@ -101,16 +108,33 @@ lib_install() {
         arduino-cli lib install "$@"
     fi
 }
-# Both libraries come from the Arduino Library Manager: "STeaMi" is published
-# there by steamicc/arduino-steami-lib (one entry per release tag). arduino-cli
-# downloads the library index on the first lib install.
-# STeaMi declares "depends=STM32duinoBLE (>=X.Y.Z)", a minimum version, not a
-# pin: installed with its dependencies, it could replace the pinned
-# STM32duinoBLE with a newer one. So STM32duinoBLE is installed first at its
-# pinned version (the one of outils.json in arduino-steami-lib, followed by
-# suivre-bibliotheque.yml), and STeaMi with --no-deps.
+# STM32duinoBLE comes from the Arduino Library Manager: arduino-cli downloads
+# the library index on the first lib install.
 lib_install "STM32duinoBLE@$(version STM32duinoBLE)"
-lib_install "STeaMi@$(version STeaMi)" --no-deps
+
+# STeaMi comes from its package repository, the one the Library Manager
+# indexes one to two hours after a release. The files are the same, and git
+# checks them against the pinned commit.
+steami="$(version STeaMi)"
+steami_commit="$(version STeaMi_commit)"
+steami_dir="$user_dir/libraries/STeaMi"
+steami_git() { git --git-dir="$steami_dir/.git" --work-tree="$steami_dir" "$@"; }
+if ! steami_git cat-file -e "$steami_commit^{commit}" 2>/dev/null; then
+    rm -rf "${steami_dir:?}"
+    git init --quiet "$steami_dir"
+    for wait in 5 15 0; do
+        if steami_git fetch --quiet --depth 1 https://github.com/steamicc/arduino-steami.git "$steami_commit"; then
+            break
+        fi
+        [ "$wait" -gt 0 ] || { echo "error: cannot fetch STeaMi $steami ($steami_commit)" >&2; exit 1; }
+        sleep "$wait"
+    done
+fi
+steami_git -c advice.detachedHead=false checkout --quiet --force "$steami_commit"
+if ! grep -qxF "version=$steami" "$steami_dir/library.properties"; then
+    echo "error: $steami_commit is not STeaMi $steami: run scripts/pin-steami.py" >&2
+    exit 1
+fi
 
 total=0
 passed=0
@@ -227,11 +251,9 @@ if [ "${#sketches[@]}" -eq 0 ]; then
     exit 1
 fi
 
-# Libraries installed by the user first, then the ones of the core.
+# The libraries installed above first, then the ones of the core.
 data_dir="$(arduino-cli config get directories.data 2>/dev/null || true)"
-user_dir="$(arduino-cli config get directories.user 2>/dev/null || true)"
 data_dir="$(head -n 1 <<<"${data_dir:-$HOME/.arduino15}")"
-user_dir="$(head -n 1 <<<"${user_dir:-$HOME/Arduino}")"
 grouped="$(printf '%s\n' "${sketches[@]}" | python3 "$script_dir/group-sketches.py" --examples "$examples_dir" \
     "$user_dir/libraries" "$data_dir/packages/STMicroelectronics/hardware/stm32/$core/libraries")"
 

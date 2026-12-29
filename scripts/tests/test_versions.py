@@ -16,7 +16,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts" / "versions.py"
-KEYS = {"core", "core_url", "fqbn", "STM32duinoBLE", "STeaMi", "arduino-cli"}
+KEYS = {"core", "core_url", "fqbn", "STM32duinoBLE", "STeaMi", "STeaMi_commit", "arduino-cli"}
 
 
 def load_module():
@@ -32,6 +32,7 @@ def test_versions_json_is_valid() -> None:
     assert all(isinstance(v, str) and v for v in data.values())
     for key in ("core", "STM32duinoBLE", "STeaMi", "arduino-cli"):
         assert re.fullmatch(r"\d+\.\d+\.\d+", data[key]), key
+    assert re.fullmatch(r"[0-9a-f]{40}", data["STeaMi_commit"])
     assert data["fqbn"].count(":") == 2
     assert data["core_url"].startswith("https://")
 
@@ -247,4 +248,4 @@ def test_arduino_cli_is_pinned_where_it_is_installed() -> None:
             assert read in before and output in before, f"{name}: arduino-cli version not read"
             step = text[position:].split("\n      - ", 1)[0]
             assert pin in step, f"{name}: setup-arduino-cli without the pinned version"
-    assert found == 3
+    assert found == 2

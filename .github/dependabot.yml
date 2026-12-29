@@ -3,11 +3,11 @@
 # Nothing is merged automatically: each pull request is reviewed by hand.
 #
 # Commit and title "chore(deps): bump ...": chore never releases
-# (.releaserc.json), unlike the fix(deps) of suivre-bibliotheque.yml.
+# (.releaserc.json), unlike the fix(deps) of epinglages.yml.
 # check-pr-title.sh accepts this title for Dependabot only.
 #
 # versions.json (core, arduino-cli, STM32duinoBLE, STeaMi) belongs to no
-# ecosystem: suivre-bibliotheque.yml keeps it up to date.
+# ecosystem: epinglages.yml keeps it up to date.
 version: 2
 updates:
   - package-ecosystem: github-actions
