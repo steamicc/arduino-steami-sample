@@ -1,0 +1,15 @@
+{
+  "titre": "fix(deps): Compile the sketches with {resume}.",
+  "langue": "en",
+  "checks": { "compile": "ci.yml", "pr-title": "pr-title.yml" },
+  "sources": {
+    "STeaMi": {
+      "type": "release",
+      "depot": "steamicc/arduino-steami",
+      "prefixe": "v",
+      "fichier": "versions.json",
+      "cle": "STeaMi",
+      "apres": "python3 scripts/pin-steami.py"
+    }
+  }
+}

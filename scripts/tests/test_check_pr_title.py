@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -13,6 +14,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts" / "check-pr-title.sh"
 WORKFLOWS = ROOT / ".github" / "workflows"
+PINS = ROOT / ".github" / "epinglages.json"
 
 
 def check(title: str, author: str | None = None) -> subprocess.CompletedProcess[str]:
@@ -25,11 +27,9 @@ def check(title: str, author: str | None = None) -> subprocess.CompletedProcess[
 
 
 def robot_bump_title() -> str:
-    """The title of the pull requests of suivre-bibliotheque.yml, for 1.2.3."""
-    text = (WORKFLOWS / "suivre-bibliotheque.yml").read_text(encoding="utf-8")
-    match = re.search(r'TITLE="([^"]*\$VERSION[^"]*)"', text)
-    assert match, "TITLE=... not found in suivre-bibliotheque.yml"
-    return match.group(1).replace("$VERSION", "1.2.3")
+    """The title of the pull requests of epinglages.yml, for 1.2.3."""
+    title = json.loads(PINS.read_text(encoding="utf-8"))["titre"]
+    return title.replace("{resume}", "STeaMi 1.2.3")
 
 
 @pytest.mark.parametrize(

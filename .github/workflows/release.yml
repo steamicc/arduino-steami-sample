@@ -5,7 +5,7 @@ name: Release
 # (releases are immutable here: no asset can be added once published).
 # Then examples-archive.yml compiles the sketches, attaches
 # steami-exemples-vX.Y.Z.zip to the draft, checks it, publishes the release
-# and dispatches the wiki bot suivre-croquis-sample.yml (see its header).
+# and dispatches the wiki bot epinglages.yml (see its header).
 
 on:
   push:

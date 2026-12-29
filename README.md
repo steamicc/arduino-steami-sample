@@ -28,11 +28,14 @@ examples/
   [modules/README.md](modules/README.md)).
 - `versions.json` is the single place that names the toolchain: STM32 core,
   board (FQBN), STM32duinoBLE, arduino-cli and STeaMi library versions.
-  Nothing else in the repository repeats them. The core, STM32duinoBLE and
-  arduino-cli versions follow the `outils.json` of
+  Nothing else in the repository repeats them. `epinglages.yml` pins each new
+  release of STeaMi and what goes with it (`scripts/pin-steami.py`): the commit
+  of its package in
+  [arduino-steami](https://github.com/steamicc/arduino-steami), and the core,
+  STM32duinoBLE and arduino-cli versions of the `outils.json` of
   [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) at the
-  tag of the STeaMi version pinned: `suivre-bibliotheque.yml` changes them
-  with STeaMi, once the Arduino Library Manager lists that version.
+  same tag. The Arduino Library Manager lists a new version one to two hours
+  after its release.
 
 ## Conventions
 
@@ -47,14 +50,15 @@ examples/
 ## Compile locally
 
 Requirements: [arduino-cli](https://arduino.github.io/arduino-cli/) on the
-`PATH`, `python3`.
+`PATH`, `git`, `python3`.
 
 ```bash
 scripts/compile-examples.sh build/bins
 ```
 
 The script installs the core and the libraries at the versions of
-`versions.json` if needed, compiles every sketch and copies each binary to
+`versions.json` if needed (the libraries in `build/arduino`, not in your
+sketchbook), compiles every sketch and copies each binary to
 `build/bins/<page>/<example>.bin`. It does not stop at a failure: it names
 each failing sketch (`FAIL page/example`) and exits non-zero at the end if any
 of them failed.
