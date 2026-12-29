@@ -4,6 +4,6 @@
   "fqbn": "STMicroelectronics:stm32:STeaMi",
   "STM32duinoBLE": "1.5.0",
   "arduino-cli": "1.6.0",
-  "STeaMi": "0.108.12",
-  "STeaMi_commit": "b9bf4c50dec41d1a7592149e28db3f052398c73e"
+  "STeaMi": "0.108.13",
+  "STeaMi_commit": "7f56bbcbc63b371089f6bfb532fbd2a7d5eeb361"
 }
