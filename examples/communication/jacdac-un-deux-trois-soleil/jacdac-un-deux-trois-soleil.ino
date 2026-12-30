@@ -112,11 +112,15 @@ void feuRouge() {
   }
 }
 
-void feter() {
+void afficherGagne() {
   ecran.clear();
   ecran.face(SteamiFace::HAPPY, STEAMI_GREEN);
   ecran.subtitle("GAGNÉ !", STEAMI_GREEN);
   ecran.show();
+}
+
+void feter() {
+  afficherGagne();
   for (int i = 0; i < 4; i++) {
     tone(SPEAKER, NOTES[i], 150);
     delay(160);
@@ -148,6 +152,9 @@ void loop() {
   feter();
   molette.wasPressed();  // oublier un appui fait pendant la partie
   while (!molette.wasPressed()) {
+    if (attendreMolette()) {
+      afficherGagne();
+    }
     delay(50);
   }
 }
