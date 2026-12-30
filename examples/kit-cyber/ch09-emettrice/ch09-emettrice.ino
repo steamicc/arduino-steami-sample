@@ -17,9 +17,10 @@
 // Arduino garde le texte en UTF-8, où une lettre accentuée prend plusieurs octets : simpleHash les
 // réunit pour retrouver le code du caractère, celui que donne ord() en Python.
 //
-// Un envoi bloque la carte environ 0,6 s par trame, et jusqu'à 3 s de plus si d'autres cartes
-// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le
-// dernier test), pas « est appuyé ».
+// Un envoi bloque la carte environ 0,7 s pour un message de 22 octets au plus, puis 0,6 s par
+// tranche de 22 octets en plus (mesuré sur V1b et V1c), et jusqu'à 3 s de plus si d'autres cartes
+// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le dernier test), pas
+// « est appuyé ».
 //
 // Se joue avec la carte coffre-fort de ce chapitre, en Arduino ou en MicroPython.
 //

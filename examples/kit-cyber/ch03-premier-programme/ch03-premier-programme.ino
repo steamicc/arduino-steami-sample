@@ -11,9 +11,10 @@
 // corrections du kit : pour que plusieurs équipes ne s'entendent pas, changer GROUPE (0 à 255)
 // sur les cartes de chaque équipe.
 //
-// Un envoi bloque la carte environ 0,6 s par trame, et jusqu'à 3 s de plus si d'autres cartes
-// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le
-// dernier test), pas « est appuyé ».
+// Un envoi bloque la carte environ 0,7 s pour un message de 22 octets au plus, puis 0,6 s par
+// tranche de 22 octets en plus (mesuré sur V1b et V1c), et jusqu'à 3 s de plus si d'autres cartes
+// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le dernier test), pas
+// « est appuyé ».
 //
 // Une carte avec ce croquis et une carte avec le programme MicroPython se parlent : mêmes
 // messages, même groupe.
