@@ -1,0 +1,56 @@
+déc. 30 20:16:55 kernel: sda: detected capacity change from 131200 to 0
+déc. 30 20:16:55 kernel: FAT-fs (sda): unable to read boot sector to mark fs as dirty
+déc. 30 20:16:57 kernel: sd 0:0:0:0: [sda] 131200 512-byte logical blocks: (67.2 MB/64.1 MiB)
+déc. 30 20:16:57 kernel: sda: detected capacity change from 0 to 131200
+déc. 30 20:16:57 kernel:  sda:
+déc. 30 20:17:28 kernel: usb 3-4.1: reset full-speed USB device number 43 using xhci_hcd
+déc. 30 20:17:28 kernel: usb 3-4.1: device descriptor read/64, error -32
+déc. 30 20:17:29 kernel: usb 3-4.1: device descriptor read/64, error -32
+déc. 30 20:17:29 kernel: usb 3-4.1: reset full-speed USB device number 43 using xhci_hcd
+déc. 30 20:17:29 kernel: usb 3-4.1: device descriptor read/64, error -32
+déc. 30 20:17:29 kernel: usb 3-4.1: device descriptor read/64, error -32
+déc. 30 20:17:29 kernel: usb 3-4.1: reset full-speed USB device number 43 using xhci_hcd
+déc. 30 20:17:29 kernel: usb 3-4.1: Device not responding to setup address.
+déc. 30 20:17:29 kernel: usb 3-4.1: Device not responding to setup address.
+déc. 30 20:17:30 kernel: usb 3-4.1: device not accepting address 43, error -71
+déc. 30 20:17:30 kernel: usb 3-4.1: WARN: invalid context state for evaluate context command.
+déc. 30 20:17:30 kernel: usb 3-4.1: reset full-speed USB device number 43 using xhci_hcd
+déc. 30 20:17:30 kernel: usb 3-4.1: Device not responding to setup address.
+déc. 30 20:17:30 kernel: usb 3-4.1: Device not responding to setup address.
+déc. 30 20:17:30 kernel: usb 3-4.1: device not accepting address 43, error -71
+déc. 30 20:17:30 kernel: sd 0:0:0:0: [sda] Unaligned partial completion (resid=3776, sector_sz=512)
+déc. 30 20:17:30 kernel: sd 0:0:0:0: [sda] tag#0 CDB: Read(10) 28 00 00 00 02 20 00 00 e0 00
+déc. 30 20:17:30 kernel: sd 0:0:0:0: [sda] tag#0 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=32s
+déc. 30 20:17:30 kernel: sd 0:0:0:0: [sda] tag#0 CDB: Read(10) 28 00 00 00 02 20 00 00 e0 00
+déc. 30 20:17:30 kernel: I/O error, dev sda, sector 544 op 0x0:(READ) flags 0x80700 phys_seg 27 prio class 2
+déc. 30 20:17:30 kernel: usb 3-4.1: USB disconnect, device number 43
+déc. 30 20:17:30 kernel: device offline error, dev sda, sector 544 op 0x0:(READ) flags 0x800000 phys_seg 1 prio class 2
+déc. 30 20:17:30 kernel: Buffer I/O error on dev sda, logical block 68, async page read
+déc. 30 20:17:30 kernel: device offline error, dev sda, sector 130080 op 0x0:(READ) flags 0x80700 phys_seg 16 prio class 2
+déc. 30 20:17:30 kernel: device offline error, dev sda, sector 130216 op 0x0:(READ) flags 0x880700 phys_seg 1 prio class 2
+déc. 30 20:17:30 kernel: device offline error, dev sda, sector 130232 op 0x0:(READ) flags 0x880700 phys_seg 2 prio class 2
+déc. 30 20:17:30 kernel: device offline error, dev sda, sector 130256 op 0x0:(READ) flags 0x880700 phys_seg 3 prio class 2
+déc. 30 20:17:30 kernel: device offline error, dev sda, sector 130296 op 0x0:(READ) flags 0x880700 phys_seg 1 prio class 2
+déc. 30 20:17:30 kernel: device offline error, dev sda, sector 130080 op 0x0:(READ) flags 0x800000 phys_seg 1 prio class 2
+déc. 30 20:17:30 kernel: Buffer I/O error on dev sda, logical block 16260, async page read
+déc. 30 20:17:30 kernel: device offline error, dev sda, sector 130592 op 0x0:(READ) flags 0x880700 phys_seg 2 prio class 2
+déc. 30 20:17:30 kernel: device offline error, dev sda, sector 130616 op 0x0:(READ) flags 0x80700 phys_seg 23 prio class 2
+déc. 30 20:17:30 kernel: Buffer I/O error on dev sda, logical block 16324, async page read
+déc. 30 20:17:30 kernel: usb 3-4.1: new full-speed USB device number 63 using xhci_hcd
+déc. 30 20:17:30 kernel: usb 3-4.1: device descriptor read/64, error -32
+déc. 30 20:17:31 kernel: usb 3-4.1: device descriptor read/64, error -32
+déc. 30 20:17:31 kernel: usb 3-4.1: new full-speed USB device number 64 using xhci_hcd
+déc. 30 20:17:31 kernel: usb 3-4.1: device descriptor read/64, error -32
+déc. 30 20:17:31 kernel: usb 3-4.1: device descriptor read/64, error -32
+déc. 30 20:17:31 kernel: usb 3-4-port1: attempt power cycle
+déc. 30 20:17:32 kernel: usb 3-4.1: new full-speed USB device number 65 using xhci_hcd
+déc. 30 20:17:32 kernel: usb 3-4.1: Device not responding to setup address.
+déc. 30 20:17:32 kernel: usb 3-4.1: Device not responding to setup address.
+déc. 30 20:17:32 kernel: usb 3-4.1: device not accepting address 65, error -71
+déc. 30 20:17:32 kernel: usb 3-4.1: WARN: invalid context state for evaluate context command.
+déc. 30 20:17:32 kernel: usb 3-4.1: new full-speed USB device number 66 using xhci_hcd
+déc. 30 20:17:32 kernel: usb 3-4.1: Device not responding to setup address.
+déc. 30 20:17:33 kernel: usb 3-4.1: Device not responding to setup address.
+déc. 30 20:17:33 kernel: usb 3-4.1: device not accepting address 66, error -71
+déc. 30 20:17:33 kernel: usb 3-4.1: WARN: invalid context state for evaluate context command.
+déc. 30 20:17:33 kernel: usb 3-4-port1: unable to enumerate USB device

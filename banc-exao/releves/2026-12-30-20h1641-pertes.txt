@@ -1,0 +1,15 @@
+    0.017 téléversement de pertes.bin
+  102.095 ÉCHEC pertes : Echec le volume n’est pas revenu
+Traceback (most recent call last):
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 587, in main
+    globals()['etape_' + a.etape](a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 542, in etape_pertes
+    c.flasher(BIN / 'pertes.bin')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 133, in flasher
+    exiger(time.monotonic() < fin, 'le volume n’est pas revenu' if parti else 'le volume n’est pas parti')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 64, in exiger
+    raise Echec(message)
+Echec: le volume n’est pas revenu

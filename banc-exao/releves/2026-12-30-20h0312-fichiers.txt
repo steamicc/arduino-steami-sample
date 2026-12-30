@@ -1,0 +1,196 @@
+    0.031 téléversement de steami-micropython-firmware-v0.97.1.bin
+   38.300 téléversement fini en 38.3 s, sans FAIL.TXT
+   41.887   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+   41.900 émulateur : {'moisture': 'ee0e000000000001'}
+   41.900 === assechement-sol : MicroPython, Arduino, MicroPython
+   44.719   > [STeaMi] Board V1c (read from the board config, revision 131)
+   44.719   > VIDE True 0
+   44.719   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  191.308   > @ 280 DEMARRAGE
+  191.308   > [STeaMi] Board V1c (read from the board config, revision 131)
+  191.308   > @ 6751 PAGE Relevé|...|Démarrage
+  191.308   > temps_s;reprise;humidite_sol_pct;temperature_c;humidite_air_pct
+  191.308   > @ 8531 PAGE Relevé|...|Lecture|du fichier
+  191.308   > @ 10210 PAGE Humidité sol|42.0|Air : 20.2 °C|A : démarrer
+  191.308   > @ 14257 APPUI a
+  191.308   > 0;0;42.0;20.2;35.5
+  191.308   > @ 14657 PAGE Humidité sol|42.0|Air : 20.2 °C|0 min
+  191.308   > 60;0;42.0;20.2;35.5
+  191.308   > @ 74683 PAGE Humidité sol|42.0|Air : 20.2 °C|1 min
+  191.308   > @ 88731 PAGE Humidité sol|42.0|Air : 20.3 °C|1 min
+  191.308   > @ 90772 PAGE Humidité sol|42.0|Air : 20.2 °C|1 min
+  191.308   > @ 92835 PAGE Humidité sol|42.0|Air : 20.3 °C|1 min
+  191.308   > @ 98973 PAGE Humidité sol|42.0|Air : 20.2 °C|1 min
+  191.308   > @ 103055 PAGE Humidité sol|42.0|Air : 20.3 °C|1 min
+  191.308   > @ 109169 PAGE Humidité sol|42.0|Air : 20.2 °C|1 min
+  191.308   > @ 111217 PAGE Humidité sol|42.0|Air : 20.3 °C|1 min
+  191.308   > @ 115334 PAGE Humidité sol|42.0|Air : 20.2 °C|1 min
+  191.308   > @ 117358 PAGE Humidité sol|42.0|Air : 20.3 °C|1 min
+  191.308   > 120;0;42.0;20.3;35.1
+  191.308   > @ 134651 PAGE Humidité sol|42.0|Air : 20.3 °C|2 min
+  191.308   > @ 0 TERMINE
+  191.308   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/assechement-sol is mounted at /remote
+  193.790   > [STeaMi] Board V1c (read from the board config, revision 131)
+  193.791   > SAUVE SOL.CSV 124 ae4963e7f04d632e5111b2f241175e31be3904da80e6568978636be285dce29f
+  193.791   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  193.791 assechement-sol, série 1 : 3 lignes, console : 0 caractères perdus sur 0 lignes
+  193.791 assechement-sol : fichier entier et conforme à la console, 124 octets
+  193.791 téléversement de assechement-sol.bin
+  214.362 téléversement fini en 20.6 s, sans FAIL.TXT
+  216.286   > [STeaMi] Board V1c (read from the board config, revision 131)
+  216.641   > @ 1251 DEMARRAGE 4004000
+  216.728   > @ 1338 PAGE Relevé|...|Démarrage
+  216.939   > temps_s;reprise;humidite_sol_pct;temperature_c;humidite_air_pct
+  219.064   > @ 3672 PAGE Relevé|...|Lecture|du fichier
+  220.350   > @ 4955 PAGE Humidité sol|42.0|A : attendre|Reprise : 30 s
+  220.525   > @ 5131 PAGE Humidité sol|42.0|A : attendre|Reprise : 29 s
+  221.525   > @ 6129 PAGE Humidité sol|42.0|A : attendre|Reprise : 28 s
+  222.525   > @ 7131 PAGE Humidité sol|42.0|A : attendre|Reprise : 27 s
+  223.522   > @ 8128 PAGE Humidité sol|42.0|A : attendre|Reprise : 26 s
+  224.525   > @ 9129 PAGE Humidité sol|42.0|A : attendre|Reprise : 25 s
+  225.520   > @ 10127 PAGE Humidité sol|42.0|A : attendre|Reprise : 24 s
+  226.523   > @ 11130 PAGE Humidité sol|42.0|A : attendre|Reprise : 23 s
+  227.522   > @ 12127 PAGE Humidité sol|42.0|A : attendre|Reprise : 22 s
+  228.524   > @ 13129 PAGE Humidité sol|42.0|A : attendre|Reprise : 21 s
+  229.519   > @ 14126 PAGE Humidité sol|42.0|A : attendre|Reprise : 20 s
+  230.564   > @ 15167 PAGE Humidité sol|42.0|A : attendre|Reprise : 19 s
+  231.541   > @ 16144 PAGE Humidité sol|42.0|A : attendre|Reprise : 18 s
+  232.537   > @ 17141 PAGE Humidité sol|42.0|A : attendre|Reprise : 17 s
+  233.539   > @ 18142 PAGE Humidité sol|42.0|A : attendre|Reprise : 16 s
+  234.536   > @ 19139 PAGE Humidité sol|42.0|A : attendre|Reprise : 15 s
+  235.538   > @ 20141 PAGE Humidité sol|42.0|A : attendre|Reprise : 14 s
+  236.535   > @ 21138 PAGE Humidité sol|42.0|A : attendre|Reprise : 13 s
+  237.539   > @ 22140 PAGE Humidité sol|42.0|A : attendre|Reprise : 12 s
+  238.535   > @ 23137 PAGE Humidité sol|42.0|A : attendre|Reprise : 11 s
+  239.537   > @ 24139 PAGE Humidité sol|42.0|A : attendre|Reprise : 10 s
+  240.530   > @ 25135 PAGE Humidité sol|42.0|A : attendre|Reprise : 9 s
+  241.531   > @ 26137 PAGE Humidité sol|42.0|A : attendre|Reprise : 8 s
+  242.534   > @ 27134 PAGE Humidité sol|42.0|A : attendre|Reprise : 7 s
+  243.530   > @ 28135 PAGE Humidité sol|42.0|A : attendre|Reprise : 6 s
+  244.528   > @ 29132 PAGE Humidité sol|42.0|A : attendre|Reprise : 5 s
+  245.528   > @ 30133 PAGE Humidité sol|42.0|A : attendre|Reprise : 4 s
+  246.528   > @ 31131 PAGE Humidité sol|42.0|A : attendre|Reprise : 3 s
+  247.529   > @ 32132 PAGE Humidité sol|42.0|A : attendre|Reprise : 2 s
+  248.529   > @ 33130 PAGE Humidité sol|42.0|A : attendre|Reprise : 1 s
+  249.458   > 11;1;42.0;20.2;35.4
+  249.818   > @ 34421 PAGE Humidité sol|42.0|Air : 20.2 °C|2 min
+  308.551   > @ 93149 PAGE Humidité sol|42.0|Air : 20.2 °C|3 min
+  309.479   > 11;1;42.0;20.2;35.5
+  309.816   > @ 94417 PAGE Humidité sol|42.0|Air : 20.2 °C|3 min
+  364.244   > @ 148838 PAGE Humidité sol|42.0|Air : 20.1 °C|3 min
+  366.278   > @ 150877 PAGE Humidité sol|42.0|Air : 20.2 °C|3 min
+  368.543   > @ 153137 PAGE Humidité sol|42.0|Air : 20.2 °C|4 min
+  369.465   > 241;1;42.0;20.2;35.6
+  369.816   > @ 154413 PAGE Humidité sol|42.0|Air : 20.2 °C|4 min
+  375.645   > @ 160242 PAGE Humidité sol|42.0|Air : 20.1 °C|4 min
+  379.859 téléversement de steami-micropython-firmware-v0.97.1.bin
+  418.196 téléversement fini en 38.3 s, sans FAIL.TXT
+  421.780   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  424.250   > [STeaMi] Board V1c (read from the board config, revision 131)
+  424.250   > SAUVE SOL.CSV 188 78899e1a6a03c30c6f70ab41b962763110094cdc67da8f8e9bdeabd86a9f66cb
+  424.250   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  424.250 assechement-sol, série 1 : 3 lignes, console : 0 caractères perdus sur 0 lignes
+  424.250 PERTE console '11;1;42.0;20.2;35.4', fichier '121;1;42.0;20.2;35.4'
+  424.250 PERTE console '11;1;42.0;20.2;35.5', fichier '181;1;42.0;20.2;35.5'
+  424.250 assechement-sol, série 2 : 3 lignes, console : 2 caractères perdus sur 2 lignes
+  424.250 assechement-sol : fichier entier et conforme à la console, 188 octets
+  424.250 === assechement-sol : Arduino, MicroPython
+  427.106   > [STeaMi] Board V1c (read from the board config, revision 131)
+  427.106   > VIDE True 0
+  427.106   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  427.107 téléversement de assechement-sol.bin
+  447.639 téléversement fini en 20.5 s, sans FAIL.TXT
+  449.564   > [STeaMi] Board V1c (read from the board config, revision 131)
+  449.919   > @ 1251 DEMARRAGE 4004000
+  450.007   > @ 1338 PAGE Relevé|...|Démarrage
+  450.218   > temps_s;reprise;humidite_sol_pct;temperature_c;humidite_air_pct
+  452.346   > @ 3672 PAGE Relevé|...|Lecture|du fichier
+  453.630   > @ 4955 PAGE Humidité sol|42.0|Air : 20.1 °C|A : démarrer
+  457.641   > @ 8970 APPUI a
+  457.667   > 0;0;42.0;20.1;35.7
+  458.015   > @ 9343 PAGE Humidité sol|42.0|Air : 20.1 °C|0 min
+  517.681   > 6;0;42.0;20.1;35.5
+  518.015   > @ 69339 PAGE Humidité sol|42.0|Air : 20.1 °C|1 min
+  554.235   > @ 105555 PAGE Humidité sol|42.0|Air : 20.2 °C|1 min
+  556.277   > @ 107595 PAGE Humidité sol|42.0|Air : 20.1 °C|1 min
+  562.364   > @ 113683 PAGE Humidité sol|42.0|Air : 20.2 °C|1 min
+  564.403   > @ 115723 PAGE Humidité sol|42.0|Air : 20.1 °C|1 min
+  566.443   > @ 117762 PAGE Humidité sol|42.0|Air : 20.2 °C|1 min
+  568.480   > @ 119801 PAGE Humidité sol|42.0|Air : 20.1 °C|1 min
+  570.523   > @ 121841 PAGE Humidité sol|42.0|Air : 20.2 °C|1 min
+  574.585   > @ 125905 PAGE Humidité sol|42.0|Air : 20.1 °C|1 min
+  577.675   > 10;0;42.0;20.1;35.6
+  578.018   > @ 129335 PAGE Humidité sol|42.0|Air : 20.1 °C|2 min
+  579.798   > @ 131114 PAGE Humidité sol|42.0|Air : 20.2 °C|2 min
+  585.889   > @ 137204 PAGE Humidité sol|42.0|Air : 20.1 °C|2 min
+  588.056 téléversement de steami-micropython-firmware-v0.97.1.bin
+  626.386 téléversement fini en 38.3 s, sans FAIL.TXT
+  629.968   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  802.743   > @ 280 DEMARRAGE
+  802.743   > [STeaMi] Board V1c (read from the board config, revision 131)
+  802.743   > @ 6781 PAGE Relevé|...|Démarrage
+  802.743   > temps_s;reprise;humidite_sol_pct;temperature_c;humidite_air_pct
+  802.743   > @ 9894 PAGE Relevé|...|Lecture|du fichier
+  802.743   > @ 11583 PAGE Humidité sol|42.0|A : attendre|Reprise : 30 s
+  802.743   > @ 11755 PAGE Humidité sol|42.0|A : attendre|Reprise : 29 s
+  802.743   > @ 12610 PAGE Humidité sol|42.0|A : attendre|Reprise : 28 s
+  802.743   > @ 13643 PAGE Humidité sol|42.0|A : attendre|Reprise : 27 s
+  802.743   > @ 14625 PAGE Humidité sol|42.0|A : attendre|Reprise : 26 s
+  802.743   > @ 15621 PAGE Humidité sol|42.0|A : attendre|Reprise : 25 s
+  802.743   > @ 16614 PAGE Humidité sol|42.0|A : attendre|Reprise : 24 s
+  802.743   > @ 17632 PAGE Humidité sol|42.0|A : attendre|Reprise : 23 s
+  802.743   > @ 18615 PAGE Humidité sol|42.0|A : attendre|Reprise : 22 s
+  802.743   > @ 19635 PAGE Humidité sol|42.0|A : attendre|Reprise : 21 s
+  802.743   > @ 20619 PAGE Humidité sol|42.0|A : attendre|Reprise : 20 s
+  802.743   > @ 21638 PAGE Humidité sol|42.0|A : attendre|Reprise : 19 s
+  802.743   > @ 22624 PAGE Humidité sol|42.0|A : attendre|Reprise : 18 s
+  802.743   > @ 23646 PAGE Humidité sol|42.0|A : attendre|Reprise : 17 s
+  802.743   > @ 24611 PAGE Humidité sol|42.0|A : attendre|Reprise : 16 s
+  802.743   > @ 25633 PAGE Humidité sol|42.0|A : attendre|Reprise : 15 s
+  802.743   > @ 26616 PAGE Humidité sol|42.0|A : attendre|Reprise : 14 s
+  802.743   > @ 27635 PAGE Humidité sol|42.0|A : attendre|Reprise : 13 s
+  802.743   > @ 28622 PAGE Humidité sol|42.0|A : attendre|Reprise : 12 s
+  802.743   > @ 29640 PAGE Humidité sol|42.0|A : attendre|Reprise : 11 s
+  802.743   > @ 30621 PAGE Humidité sol|42.0|A : attendre|Reprise : 10 s
+  802.743   > @ 31638 PAGE Humidité sol|42.0|A : attendre|Reprise : 9 s
+  802.743   > @ 32619 PAGE Humidité sol|42.0|A : attendre|Reprise : 8 s
+  802.743   > @ 33635 PAGE Humidité sol|42.0|A : attendre|Reprise : 7 s
+  802.743   > @ 34625 PAGE Humidité sol|42.0|A : attendre|Reprise : 6 s
+  802.743   > @ 35597 PAGE Humidité sol|42.0|A : attendre|Reprise : 5 s
+  802.743   > @ 36601 PAGE Humidité sol|42.0|A : attendre|Reprise : 4 s
+  802.743   > @ 37595 PAGE Humidité sol|42.0|A : attendre|Reprise : 3 s
+  802.743   > @ 38597 PAGE Humidité sol|42.0|A : attendre|Reprise : 2 s
+  802.743   > @ 39593 PAGE Humidité sol|42.0|A : attendre|Reprise : 1 s
+  802.743   > 121;1;42.0;20.1;35.7
+  802.743   > @ 40864 PAGE Humidité sol|42.0|Air : 20.1 °C|2 min
+  802.743   > @ 54909 PAGE Humidité sol|42.0|Air : 20.2 °C|2 min
+  802.743   > @ 56984 PAGE Humidité sol|42.0|Air : 20.1 °C|2 min
+  802.743   > @ 59013 PAGE Humidité sol|42.0|Air : 20.2 °C|2 min
+  802.743   > @ 99587 PAGE Humidité sol|42.0|Air : 20.2 °C|3 min
+  802.743   > 181;1;42.0;20.2;35.3
+  802.743   > @ 100918 PAGE Humidité sol|42.0|Air : 20.2 °C|3 min
+  802.743   > @ 159614 PAGE Humidité sol|42.0|Air : 20.2 °C|4 min
+  802.743   > 241;1;42.0;20.2;35.2
+  802.743   > @ 160879 PAGE Humidité sol|42.0|Air : 20.2 °C|4 min
+  802.743   > @ 0 TERMINE
+  802.743   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/assechement-sol is mounted at /remote
+  805.231   > [STeaMi] Board V1c (read from the board config, revision 131)
+  805.231   > SAUVE SOL.CSV 189 86e80c0f56c46e45f7b30d84a6f361be858cbe69a72d6849832022be3e4d3481
+  805.231   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  805.231 ÉCHEC fichiers : Echec assechement-sol, série 1 : 4 lignes, console 3
+Traceback (most recent call last):
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 587, in main
+    globals()['etape_' + a.etape](a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 382, in etape_fichiers
+    controler(lire_fichier(a.carte)[1], entete, [c, m], programme)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 355, in controler
+    comparer(bloc, serie, entete.count(';') + 1, f'{programme}, série {i + 1}')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 189, in comparer
+    exiger(len(fichier) == len(console), f'{nom} : {len(fichier)} lignes, console {len(console)}')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 64, in exiger
+    raise Echec(message)
+Echec: assechement-sol, série 1 : 4 lignes, console 3
