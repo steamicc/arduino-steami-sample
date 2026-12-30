@@ -8,7 +8,15 @@
 
 void setup() {
   Serial.begin(115200);
-  delay(1500);
+  // Rien n'est écrit avant l'ordre « g » du PC : le 2026-12-30, ce croquis écrivait dès son
+  // démarrage, et le DAPLink s'est bloqué pendant que le PC relisait le volume.
+  uint32_t dernier = 0;
+  while (Serial.read() != 'g') {
+    if (millis() - dernier >= 1000) {
+      dernier = millis();
+      Serial.println("PRET");
+    }
+  }
   SteamiDaplinkBridge* pont = Steami.daplinkBridge();
   if (pont == nullptr || !pont->hasConfigZone()) {
     Serial.println("ERREUR pont");

@@ -36,6 +36,6 @@ fb9250183c9bbd86dcb08c78d4d7cfadba6814617ce9d2288b89f2bcf00c6c5b  ./mp/temps-rea
 8623d15ee9aa3aace7ac5e9eddb475b2d0812761e5d3b5cb87d077b7ec748708  ./mp/temps-reaction/jacdac_moisturesensor.mpy
 b1a7461253b133340d131cd00f1def74ec1f8c3cc22ea636ba6009a07e80ac51  ./mp/temps-reaction/main.py
 143e58e480c4216b9b42b64c713208aaa9ce8dc31b2f9e9de05a6398b1ce17fc  ./mp/temps-reaction/releve.py
-2393c703ee235fa5e361e5d344e41b6672d4d0bfa4da7a0abc6d62059160fe0f  ./piloter.py
-b0273bcfb5acc29d9e933e015b403b1ab3129e6a4bbecf8390d3672e8cd9a684  ./bin/pertes.bin
-9018cb0274c318487cc2352a42348bad9e38f7548d71eddfa090450ad2804216  ./pertes/pertes.ino
+442ab4f2bd93086a344a688c708894264ed2afa95a4dd97f4fff9597da588057  ./piloter.py
+4d135ad235cb187bbef41f56477a44354104777f132dd4f3b577bed0ece4b1ce  ./bin/pertes.bin
+235c2ef705adf44828b8fe34948929335b269e0da56a90ea8d90be8e6c79126e  ./pertes/pertes.ino

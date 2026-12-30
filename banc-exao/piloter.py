@@ -348,7 +348,9 @@ def controler(contenu, entete, series, programme):
     """Le fichier : l'en-tête une fois, puis chaque série, séparée par une ligne vide."""
     try:
         exiger(contenu.startswith(entete + '\n') and contenu.endswith('\n'), 'en-tête ou fin du fichier')
-        blocs = [b.split('\n') for b in contenu[len(entete) + 1:-1].split('\n\n')]
+        # Croquis redémarré avant sa première mesure : une ligne vide suit l'en-tête, c'est voulu.
+        corps = contenu[len(entete) + 1:-1].removeprefix('\n')
+        blocs = [b.split('\n') for b in corps.split('\n\n')]
         exiger(len(blocs) == len(series), f'{len(blocs)} séries dans le fichier, {len(series)} jouées')
         for i, (bloc, serie) in enumerate(zip(blocs, series)):
             exiger(serie, 'série vide')
@@ -541,6 +543,10 @@ def etape_pertes(a):
     c = a.carte
     c.flasher(BIN / 'pertes.bin')
     c.relancer()
+    c.attendre('PRET', 30)
+    time.sleep(15)  # le PC finit de relire le volume revenu
+    exiger(volume(c.serie) is not None, 'volume absent avant l’ordre d’écrire')
+    c.appuyer('g')
     c.attendre('DEBUT|ERREUR', 30)
     c.attendre('FIN|ERREUR', 180)
     exiger(not any('ERREUR' in t for _, t in c.lignes), 'le croquis n’a pas pu écrire')
