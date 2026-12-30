@@ -27,15 +27,13 @@ struct World {
   static inline int shift = 0;              // yOffset of the last value shown
 
   // VL53L1X
-  static inline bool sensor = true;         // begin() finds it
+  static inline bool sensor = true;         // it is on the board
   static inline std::vector<int> distances;    // mm at each multiple of PERIOD_MS; -1: nothing
-  static inline std::vector<int> statuses;     // raw status of each measure, in turn; 9: valid
-  static inline bool polarity = false;         // the chip tells a measure by 0 instead of 1
   static inline std::vector<Span> silences;    // no answer on the bus
-  static inline uint32_t silenceMs = 1;     // time that a transaction takes to fail then
+  static inline uint32_t silenceMs = 1;     // time that a call takes to fail then
   static inline std::vector<Span> stops;       // answers, but measures no more
   static inline uint64_t taken = 0;         // time of the last measure read
-  static inline std::vector<std::string> registers;  // writes, in hexadecimal
+  static inline int fastCalls = 0;          // of setFast() that succeeded
   static inline int measures = 0;
 
   // ISM330DL

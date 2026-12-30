@@ -69,8 +69,6 @@ static void run() {
     }
     else if (key == "sensor") in >> World::sensor;
     else if (key == "distances") World::distances = values<int>(in);
-    else if (key == "statuses") World::statuses = values<int>(in);
-    else if (key == "polarity") in >> World::polarity;
     else if (key == "silences") World::silences = spans(in);
     else if (key == "silence_ms") in >> World::silenceMs;
     else if (key == "stops") World::stops = spans(in);
@@ -98,8 +96,8 @@ static void run() {
     for (const std::string& text : page) printf("\t%s", text.c_str());
     printf("\n");
   }
-  for (const std::string& text : World::registers) printf("register\t%s\n", text.c_str());
-  printf("shift\t%d\nmeasures\t%d\nreads", World::shift, World::measures);
+  printf("shift\t%d\nmeasures\t%d\nfast_calls\t%d\nreads", World::shift, World::measures,
+         World::fastCalls);
   for (uint64_t ms : World::accelReads) printf("\t%d", static_cast<int>(ms));
   printf("\nname\t%s\nwrites\t%d\nconsole\t%d\n", Disk::name.c_str(),
          static_cast<int>(Disk::writes.size()), static_cast<int>(console_text().size()));

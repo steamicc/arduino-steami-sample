@@ -1,28 +1,48 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Fake SteamiDistance: only begin(). The sketches read the chip themselves.
+// Fake SteamiDistance, with the rules of the VL53L1X driver of STeaMi 0.111.0. The registers and the
+// doubtful measures are tested in the library.
 #pragma once
 
 #include "World.h"
 
-// Copies of SteamiVL53L1X_const.h (STeaMi 0.81.0).
-constexpr uint8_t VL53L1X_I2C_DEFAULT_ADDR = 0x29;
-constexpr uint16_t REG_SYSTEM_START = 0x0087;
-constexpr uint8_t RANGING_START = 0x40;
-constexpr uint8_t RANGING_STOP = 0x00;
-constexpr uint16_t REG_GPIO_HV_MUX_CTRL = 0x0030;
-constexpr uint8_t GPIO_HV_MUX_CTRL_POLARITY = 0x10;
-constexpr uint16_t REG_GPIO_TIO_HV_STATUS = 0x0031;
-constexpr uint8_t GPIO_TIO_HV_STATUS_DATA_READY = 0x01;
-constexpr uint16_t REG_SYSTEM_INTERRUPT_CLEAR = 0x0086;
-constexpr uint8_t INTERRUPT_CLEAR = 0x01;
-constexpr uint16_t REG_RESULT_RANGE_STATUS = 0x0089;
-constexpr uint8_t RESULT_BLOCK_SIZE = 17;
-constexpr uint8_t RESULT_DISTANCE_MSB_OFFSET = 13;
-constexpr uint8_t RESULT_DISTANCE_LSB_OFFSET = 14;
-constexpr uint8_t RANGE_STATUS_MASK = 0x1F;
-constexpr uint8_t RANGE_STATUS_RAW_VALID = 9;
-
 class SteamiDistance {
  public:
-  bool begin() { return World::sensor; }
+  bool setFast() {
+    if (!World::sensor || !answers()) return false;
+    World::fastCalls++;
+    delay(43);  // the driver lets the measure in progress end
+    World::taken = latest();
+    _fast = true;
+    return true;
+  }
+
+  // Waits for the next measure. -1: nothing seen, no answer, or no measure for 2 s.
+  int read() {
+    if (!World::sensor || !answers()) return -1;
+    if (!_fast) delay(200);  // the normal mode is too slow for these sketches
+    const uint32_t start = millis();
+    while (latest() <= World::taken || World::in(World::stops)) {
+      if (millis() - start >= 2000) return -1;
+      delay(1);
+      if (!answers()) return -1;
+    }
+    World::taken = latest();
+    World::measures++;
+    const size_t index = World::taken / World::PERIOD_MS;
+    const int mm = index < World::distances.size() ? World::distances[index] : -1;
+    return mm > 0 ? mm : -1;
+  }
+
+ private:
+  // Time of the last measure finished.
+  static uint64_t latest() { return World::now() / World::PERIOD_MS * World::PERIOD_MS; }
+
+  static bool answers() {
+    if (!World::in(World::silences)) return true;
+    delay(World::silenceMs);
+    World::taken = World::now();
+    return false;
+  }
+
+  bool _fast = false;
 };
