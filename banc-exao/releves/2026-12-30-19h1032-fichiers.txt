@@ -1,0 +1,222 @@
+    0.026 téléversement de steami-micropython-firmware-v0.97.1.bin
+   38.386 téléversement fini en 38.4 s, sans FAIL.TXT
+   41.982   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+   41.985 === temps-reaction : MicroPython, Arduino, MicroPython
+   44.806   > [STeaMi] Board V1c (read from the board config, revision 131)
+   44.806   > VIDE True 0
+   44.806   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+   91.559   > @ 299 DEMARRAGE
+   91.559   > [STeaMi] Board V1c (read from the board config, revision 131)
+   91.559   > essai;signal;distraction;temps_ms
+   91.559   > @ 5276 PAGE Son|--|A : démarrer|distrait : non
+   91.559   > @ 7297 APPUI a
+   91.559   > @ 7427 PAGE Son|...|Attendre...|distrait : non
+   91.559   > @ 9780 SIGNAL son
+   91.559   > @ 10082 APPUI a
+   91.559   > 1;son;non;305
+   91.559   > @ 10456 PAGE Son|305|1/5|distrait : non
+   91.559   > @ 12583 PAGE Son|...|Attendre...|distrait : non
+   91.559   > @ 16850 SIGNAL son
+   91.559   > @ 17154 APPUI a
+   91.559   > 2;son;non;307
+   91.559   > @ 17500 PAGE Son|307|2/5|distrait : non
+   91.559   > @ 19626 PAGE Son|...|Attendre...|distrait : non
+   91.559   > @ 23599 SIGNAL son
+   91.559   > @ 23901 APPUI a
+   91.559   > 3;son;non;305
+   91.559   > @ 24247 PAGE Son|305|3/5|distrait : non
+   91.559   > @ 26374 PAGE Son|...|Attendre...|distrait : non
+   91.559   > @ 30846 SIGNAL son
+   91.559   > @ 31148 APPUI a
+   91.559   > 4;son;non;305
+   91.559   > @ 31507 PAGE Son|305|4/5|distrait : non
+   91.559   > @ 33634 PAGE Son|...|Attendre...|distrait : non
+   91.559   > @ 37063 SIGNAL son
+   91.559   > @ 37365 APPUI a
+   91.559   > 5;son;non;306
+   91.559   > @ 37738 PAGE Son|306|5/5|distrait : non
+   91.560   > @ 39865 PAGE Son|305|moyenne|distrait : non
+   91.560   > @ 44011 PAGE Son|--|A : démarrer|distrait : non
+   91.560   > @ 0 TERMINE
+   91.560   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/temps-reaction is mounted at /remote
+   94.029   > [STeaMi] Board V1c (read from the board config, revision 131)
+   94.029   > SAUVE REACTION.CSV 104 a42080327f29949ac6530d9ae7e6ac458f2933426ae096d56cf9e07ed4c274f6
+   94.029   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+   94.029 temps-reaction, série 1 : 5 lignes, console : 0 caractères perdus sur 0 lignes
+   94.029 temps-reaction : fichier entier et conforme à la console, 104 octets
+   94.030 téléversement de temps-reaction.bin
+  114.153 téléversement fini en 20.1 s, sans FAIL.TXT
+  116.056   > [STeaMi] Board V1c (read from the board config, revision 131)
+  116.415   > @ 1231 DEMARRAGE 4004000
+  116.436   > essai;signal;distraction;temps_ms
+  118.571   > @ 3385 PAGE Son|--|A : démarrer|distrait : non
+  119.187   > @ 4006 APPUI r
+  119.305   > @ 4117 PAGE Lumière|--|A : démarrer|distrait : non
+  119.305 croix r : Lumière|--|A : démarrer|distrait : non
+  119.915   > @ 4735 APPUI l
+  120.029   > @ 4846 PAGE Son|--|A : démarrer|distrait : non
+  120.029 croix l : Son|--|A : démarrer|distrait : non
+  120.644   > @ 5463 APPUI u
+  120.758   > @ 5574 PAGE Son|--|A : démarrer|distrait : oui
+  120.758 croix u : Son|--|A : démarrer|distrait : oui
+  121.374   > @ 6190 APPUI d
+  121.487   > @ 6302 PAGE Son|--|A : démarrer|distrait : non
+  121.487 croix d : Son|--|A : démarrer|distrait : non
+  122.098   > @ 6918 APPUI l
+  122.215   > @ 7029 PAGE Lumière|--|A : démarrer|distrait : non
+  122.215 croix l : Lumière|--|A : démarrer|distrait : non
+  122.831   > @ 7647 APPUI u
+  122.944   > @ 7759 PAGE Lumière|--|A : démarrer|distrait : oui
+  122.944 croix u : Lumière|--|A : démarrer|distrait : oui
+  123.445   > @ 7804 AUTO 
+  123.450   > @ 8267 APPUI a
+  123.542   > @ 8357 PAGE Lumière|...|Attendre...|distrait : oui
+  126.232   > @ 11047 SIGNAL lumiere
+  126.530   > @ 11347 APPUI a
+  126.530   > 1;lumiere;oui;300
+  126.880   > @ 11692 PAGE Lumière|300|1/5|distrait : oui
+  128.973   > @ 13784 PAGE Lumière|...|Attendre...|distrait : oui
+  131.802   > @ 16618 SIGNAL lumiere
+  132.102   > @ 16918 APPUI a
+  132.102   > 2lumiere;oui;300
+  132.457   > @ 17272 PAGE Lumière|300|2/5|distrait : oui
+  134.554   > @ 19364 PAGE Lumière|...|Attendre...|distrait : oui
+  137.728   > @ 22544 SIGNAL lumiere
+  138.026   > @ 22844 APPUI a
+  138.031   > 3;lumiere;oui;300
+  138.369   > @ 23181 PAGE Lumière|300|3/5|distrait : oui
+  140.461   > @ 25274 PAGE Lumière|...|Attendre...|distrait : oui
+  143.983   > @ 28796 SIGNAL lumiere
+  144.281   > @ 29096 APPUI a
+  144.286   > 4lumiere;oui;300
+  144.641   > @ 29451 PAGE Lumière|300|4/5|distrait : oui
+  146.731   > @ 31543 PAGE Lumière|...|Attendre...|distrait : oui
+  151.683   > @ 36493 SIGNAL lumiere
+  151.982   > @ 36793 APPUI a
+  151.982   > 5;lumiere;oui;300
+  152.322   > @ 37130 PAGE Lumière|300|5/5|distrait : oui
+  154.413   > @ 39224 PAGE Lumière|300|moyenne|distrait : oui
+  155.455 téléversement de steami-micropython-firmware-v0.97.1.bin
+  193.769 téléversement fini en 38.3 s, sans FAIL.TXT
+  197.354   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  199.837   > [STeaMi] Board V1c (read from the board config, revision 131)
+  199.837   > SAUVE REACTION.CSV 195 573c73ba85d7650337fcf49e90d33a2c3f37de642ad5e5c83ad9a2a02611aba8
+  199.837   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  199.837 temps-reaction, série 1 : 5 lignes, console : 0 caractères perdus sur 0 lignes
+  199.837 PERTE console '2lumiere;oui;300', fichier '2;lumiere;oui;300'
+  199.837 PERTE console '4lumiere;oui;300', fichier '4;lumiere;oui;300'
+  199.837 temps-reaction, série 2 : 5 lignes, console : 2 caractères perdus sur 2 lignes
+  199.837 temps-reaction : fichier entier et conforme à la console, 195 octets
+  199.837 === temps-reaction : Arduino, MicroPython
+  202.681   > [STeaMi] Board V1c (read from the board config, revision 131)
+  202.681   > VIDE True 0
+  202.681   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  202.682 téléversement de temps-reaction.bin
+  222.767 téléversement fini en 20.1 s, sans FAIL.TXT
+  224.667   > [STeaMi] Board V1c (read from the board config, revision 131)
+  225.022   > @ 1231 DEMARRAGE 4004000
+  225.043   > essai;signal;distraction;temps_ms
+  227.178   > @ 3385 PAGE Son|--|A : démarrer|distrait : non
+  227.799   > @ 4006 APPUI r
+  227.911   > @ 4117 PAGE Lumière|--|A : démarrer|distrait : non
+  227.911 croix r : Lumière|--|A : démarrer|distrait : non
+  228.527   > @ 4735 APPUI l
+  228.641   > @ 4846 PAGE Son|--|A : démarrer|distrait : non
+  228.641 croix l : Son|--|A : démarrer|distrait : non
+  229.256   > @ 5463 APPUI u
+  229.369   > @ 5574 PAGE Son|--|A : démarrer|distrait : oui
+  229.369 croix u : Son|--|A : démarrer|distrait : oui
+  229.980   > @ 6190 APPUI d
+  230.098   > @ 6302 PAGE Son|--|A : démarrer|distrait : non
+  230.098 croix d : Son|--|A : démarrer|distrait : non
+  230.709   > @ 6918 APPUI l
+  230.828   > @ 7029 PAGE Lumière|--|A : démarrer|distrait : non
+  230.828 croix l : Lumière|--|A : démarrer|distrait : non
+  231.438   > @ 7647 APPUI u
+  231.556   > @ 7759 PAGE Lumière|--|A : démarrer|distrait : oui
+  231.556 croix u : Lumière|--|A : démarrer|distrait : oui
+  232.058   > @ 7804 AUTO 
+  232.084   > @ 8289 APPUI a
+  232.177   > @ 8379 PAGE Lumière|...|Attendre...|distrait : oui
+  236.560   > @ 12765 SIGNAL lumiere
+  236.860   > @ 13065 APPUI a
+  236.860   > 1;lumiere;oui;300
+  237.199   > @ 13402 PAGE Lumière|300|1/5|distrait : oui
+  239.288   > @ 15494 PAGE Lumière|...|Attendre...|distrait : oui
+  243.522   > @ 19728 SIGNAL lumiere
+  243.821   > @ 20028 APPUI a
+  243.826   > 2lumiere;oui;300
+  244.160   > @ 20362 PAGE Lumière|300|2/5|distrait : oui
+  246.251   > @ 22454 PAGE Lumière|...|Attendre...|distrait : oui
+  249.364   > @ 25570 SIGNAL lumiere
+  249.667   > @ 25870 APPUI a
+  249.667   > 3;lumiere;oui;300
+  250.007   > @ 26211 PAGE Lumière|300|3/5|distrait : oui
+  252.102   > @ 28303 PAGE Lumière|...|Attendre...|distrait : oui
+  255.011   > @ 31217 SIGNAL lumiere
+  255.314   > @ 31517 APPUI a
+  255.314   > 4lumiere;oui;300
+  255.647   > @ 31851 PAGE Lumière|300|4/5|distrait : oui
+  257.741   > @ 33943 PAGE Lumière|...|Attendre...|distrait : oui
+  261.624   > @ 37827 SIGNAL lumiere
+  261.922   > @ 38127 APPUI a
+  261.927   > 5;lumiere;oui;300
+  262.282   > @ 38480 PAGE Lumière|300|5/5|distrait : oui
+  264.374   > @ 40573 PAGE Lumière|300|moyenne|distrait : oui
+  265.415 téléversement de steami-micropython-firmware-v0.97.1.bin
+  303.789 téléversement fini en 38.4 s, sans FAIL.TXT
+  307.373   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  355.379   > @ 281 DEMARRAGE
+  355.379   > [STeaMi] Board V1c (read from the board config, revision 131)
+  355.379   > essai;signal;distraction;temps_ms
+  355.379   > @ 6769 PAGE Son|--|A : démarrer|distrait : non
+  355.379   > @ 8791 APPUI a
+  355.379   > @ 8921 PAGE Son|...|Attendre...|distrait : non
+  355.379   > @ 13159 SIGNAL son
+  355.379   > @ 13480 APPUI a
+  355.379   > 1;son;non;326
+  355.379   > @ 13838 PAGE Son|326|1/5|distrait : non
+  355.379   > @ 15966 PAGE Son|...|Attendre...|distrait : non
+  355.379   > @ 20621 SIGNAL son
+  355.379   > @ 20925 APPUI a
+  355.379   > 2;son;non;307
+  355.379   > @ 21273 PAGE Son|307|2/5|distrait : non
+  355.379   > @ 23399 PAGE Son|...|Attendre...|distrait : non
+  355.379   > @ 26937 SIGNAL son
+  355.379   > @ 27240 APPUI a
+  355.379   > 3;son;non;306
+  355.379   > @ 27600 PAGE Son|306|3/5|distrait : non
+  355.379   > @ 29726 PAGE Son|...|Attendre...|distrait : non
+  355.379   > @ 33327 SIGNAL son
+  355.379   > @ 33629 APPUI a
+  355.379   > 4;son;non;305
+  355.379   > @ 34016 PAGE Son|305|4/5|distrait : non
+  355.379   > @ 36143 PAGE Son|...|Attendre...|distrait : non
+  355.379   > @ 38350 SIGNAL son
+  355.379   > @ 38654 APPUI a
+  355.379   > 5;son;non;308
+  355.379   > @ 39000 PAGE Son|308|5/5|distrait : non
+  355.379   > @ 41128 PAGE Son|310|moyenne|distrait : non
+  355.379   > @ 45272 PAGE Son|--|A : démarrer|distrait : non
+  355.379   > @ 0 TERMINE
+  355.379   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/temps-reaction is mounted at /remote
+  357.853   > [STeaMi] Board V1c (read from the board config, revision 131)
+  357.853   > SAUVE REACTION.CSV 196 6fb2f8a407c977a955906f27bd6108f9d74633f654141b131cda655db90e76b8
+  357.853   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  357.853 ÉCHEC fichiers : Echec temps-reaction, série 1 : 6 lignes, console 5
+Traceback (most recent call last):
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 587, in main
+    globals()['etape_' + a.etape](a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 382, in etape_fichiers
+    controler(lire_fichier(a.carte)[1], entete, [c, m], programme)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 355, in controler
+    comparer(bloc, serie, entete.count(';') + 1, f'{programme}, série {i + 1}')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 189, in comparer
+    exiger(len(fichier) == len(console), f'{nom} : {len(fichier)} lignes, console {len(console)}')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 64, in exiger
+    raise Echec(message)
+Echec: temps-reaction, série 1 : 6 lignes, console 5

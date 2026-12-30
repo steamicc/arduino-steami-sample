@@ -1,0 +1,114 @@
+    0.031 téléversement de steami-micropython-firmware-v0.97.1.bin
+   38.372 téléversement fini en 38.3 s, sans FAIL.TXT
+   41.978   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+   41.981 === temps-reaction : MicroPython, Arduino, MicroPython
+   44.769   > [STeaMi] Board V1c (read from the board config, revision 131)
+   44.769   > VIDE True 0
+   44.769   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+   87.537   > @ 279 DEMARRAGE
+   87.537   > [STeaMi] Board V1c (read from the board config, revision 131)
+   87.537   > essai;signal;distraction;temps_ms
+   87.537   > @ 5251 PAGE Son|--|A : démarrer|distrait : non
+   87.537   > @ 7273 APPUI a
+   87.537   > @ 7403 PAGE Son|...|Attendre...|distrait : non
+   87.537   > @ 10486 SIGNAL son
+   87.537   > @ 10786 APPUI a
+   87.537   > 1;son;non;303
+   87.537   > @ 11150 PAGE Son|303|1/5|distrait : non
+   87.537   > @ 13298 PAGE Son|...|Attendre...|distrait : non
+   87.537   > @ 16515 SIGNAL son
+   87.537   > @ 16817 APPUI a
+   87.537   > 2;son;non;305
+   87.537   > @ 17197 PAGE Son|305|2/5|distrait : non
+   87.537   > @ 19325 PAGE Son|...|Attendre...|distrait : non
+   87.537   > @ 22345 SIGNAL son
+   87.537   > @ 22647 APPUI a
+   87.537   > 3;son;non;305
+   87.537   > @ 22993 PAGE Son|305|3/5|distrait : non
+   87.537   > @ 25120 PAGE Son|...|Attendre...|distrait : non
+   87.537   > @ 27601 SIGNAL son
+   87.537   > @ 27905 APPUI a
+   87.537   > 4;son;non;307
+   87.537   > @ 28275 PAGE Son|307|4/5|distrait : non
+   87.537   > @ 30402 PAGE Son|...|Attendre...|distrait : non
+   87.537   > @ 33063 SIGNAL son
+   87.537   > @ 33365 APPUI a
+   87.537   > 5;son;non;306
+   87.537   > @ 33733 PAGE Son|306|5/5|distrait : non
+   87.537   > @ 35863 PAGE Son|305|moyenne|distrait : non
+   87.537   > @ 40007 PAGE Son|--|A : démarrer|distrait : non
+   87.537   > @ 0 TERMINE
+   87.537   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/temps-reaction is mounted at /remote
+   90.005   > [STeaMi] Board V1c (read from the board config, revision 131)
+   90.005   > SAUVE REACTION.CSV 104 7d5764f74abf1a785dfff83798da0198e22a599caee4fbf9a8957149bb437e22
+   90.005   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+   90.006 temps-reaction : fichier identique à la console, 104 octets, 5 lignes
+   90.006 téléversement de temps-reaction.bin
+  110.104 téléversement fini en 20.1 s, sans FAIL.TXT
+  112.026   > [STeaMi] Board V1c (read from the board config, revision 131)
+  112.379   > @ 1251 DEMARRAGE 4004000
+  112.400   > essai;signal;distraction;temps_ms
+  114.537   > @ 3405 PAGE Son|--|A : démarrer|distrait : non
+  115.153   > @ 4026 APPUI r
+  115.271   > @ 4137 PAGE Lumière|--|A : démarrer|distrait : non
+  115.271 croix r : Lumière|--|A : démarrer|distrait : non
+  115.882   > @ 4755 APPUI l
+  116.000   > @ 4866 PAGE Son|--|A : démarrer|distrait : non
+  116.000 croix l : Son|--|A : démarrer|distrait : non
+  116.611   > @ 5483 APPUI u
+  116.729   > @ 5594 PAGE Son|--|A : démarrer|distrait : oui
+  116.729 croix u : Son|--|A : démarrer|distrait : oui
+  117.339   > @ 6210 APPUI d
+  117.452   > @ 6322 PAGE Son|--|A : démarrer|distrait : non
+  117.452 croix d : Son|--|A : démarrer|distrait : non
+  118.068   > @ 6938 APPUI l
+  118.180   > @ 7049 PAGE Lumière|--|A : démarrer|distrait : non
+  118.180 croix l : Lumière|--|A : démarrer|distrait : non
+  118.796   > @ 7667 APPUI u
+  118.914   > @ 7779 PAGE Lumière|--|A : démarrer|distrait : oui
+  118.914 croix u : Lumière|--|A : démarrer|distrait : oui
+  119.414   > @ 7824 AUTO 
+  119.435   > @ 8309 APPUI a
+  119.532   > @ 8399 PAGE Lumière|...|Attendre...|distrait : oui
+  122.844   > @ 11715 SIGNAL lumiere
+  123.142   > @ 12015 APPUI a
+  123.147   > 1;lumiere;oui;300
+  123.506   > @ 12372 PAGE Lumière|300|1/5|distrait : oui
+  125.599   > @ 14464 PAGE Lumière|...|Attendre...|distrait : oui
+  127.732   > @ 16604 SIGNAL lumiere
+  128.035   > @ 16904 APPUI a
+  128.035   > 2lumiere;oui;300
+  128.393   > @ 17262 PAGE Lumière|300|2/5|distrait : oui
+  130.486   > @ 19354 PAGE Lumière|...|Attendre...|distrait : oui
+  134.278   > @ 23148 SIGNAL lumiere
+  134.581   > @ 23448 APPUI a
+  134.581   > 3;lumiere;oui;300
+  134.934   > @ 23801 PAGE Lumière|300|3/5|distrait : oui
+  137.030   > @ 25894 PAGE Lumière|...|Attendre...|distrait : oui
+  141.070   > @ 29940 SIGNAL lumiere
+  141.368   > @ 30240 APPUI a
+  141.374   > 4lumiere;oui;300
+  141.716   > @ 30581 PAGE Lumière|300|4/5|distrait : oui
+  143.805   > @ 32673 PAGE Lumière|...|Attendre...|distrait : oui
+  148.584   > @ 37453 SIGNAL lumiere
+  148.886   > @ 37753 APPUI a
+  148.886   > 5;lumiere;oui;300
+  149.246   > @ 38110 PAGE Lumière|300|5/5|distrait : oui
+  151.339   > @ 40203 PAGE Lumière|300|moyenne|distrait : oui
+  152.380 téléversement de steami-micropython-firmware-v0.97.1.bin
+  190.693 téléversement fini en 38.3 s, sans FAIL.TXT
+  194.289   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  196.754   > [STeaMi] Board V1c (read from the board config, revision 131)
+  196.754   > SAUVE REACTION.CSV 195 9896b717ed1a63d6c0b2a237952e0ab1c54023066dcbea4d8faef992306cf3d2
+  196.754   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  196.754 ÉCHEC fichiers : Echec temps-reaction : fichier différent de la console, voir releves/ecart-temps-reaction.txt
+Traceback (most recent call last):
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 519, in main
+    globals()['etape_' + a.etape](a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 349, in etape_fichiers
+    controler(lire_fichier(a.carte)[1], entete, [m, c], programme)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 331, in controler
+    raise Echec(f'{programme} : fichier différent de la console, voir releves/ecart-{programme}.txt')
+Echec: temps-reaction : fichier différent de la console, voir releves/ecart-temps-reaction.txt

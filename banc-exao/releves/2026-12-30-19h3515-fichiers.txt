@@ -1,0 +1,169 @@
+    0.023 téléversement de steami-micropython-firmware-v0.97.1.bin
+   38.424 téléversement fini en 38.4 s, sans FAIL.TXT
+   42.021   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+   42.055 émulateur : {'env': 'ee07000000000001', 'magnet': 'ee05000000000001', 'light': 'ee04000000000001'}
+   42.055 === station-meteo : MicroPython, Arduino, MicroPython
+   44.896   > [STeaMi] Board V1c (read from the board config, revision 131)
+   44.896   > VIDE True 0
+   44.896   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  192.196   > @ 279 DEMARRAGE
+  192.196   > [STeaMi] Board V1c (read from the board config, revision 131)
+  192.196   > @ 7246 PAGE Relevé|...|Démarrage
+  192.196   > temps_s;reprise;temperature_c;humidite_pct;pression_hpa;vent_tr_min;lumiere_pct
+  192.196   > @ 9030 PAGE Relevé|...|Lecture|du fichier
+  192.196   > @ 10872 PAGE Météo|21.5|<Température>|A : démarrer
+  192.196   > @ 14917 APPUI a
+  192.196   > 0;0;21.5;48.0;998.9;;40.0
+  192.196   > @ 15377 PAGE Météo|21.5|<Température>|0 min
+  192.196   > 60;0;21.5;48.0;998.8;0.0;40.0
+  192.196   > @ 75374 PAGE Météo|21.5|<Température>|1 min
+  192.196   > 120;0;21.5;48.0;998.9;0.0;40.0
+  192.196   > @ 135555 PAGE Météo|21.5|<Température>|2 min
+  192.196   > @ 0 TERMINE
+  192.196   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/station-meteo is mounted at /remote
+  194.658   > [STeaMi] Board V1c (read from the board config, revision 131)
+  194.658   > SAUVE METEO.CSV 167 6bfb65b126a5588ceec31986e8f606bd5b98fb0a7d7dff7c0f4cd3615b7ff19d
+  194.658   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  194.658 station-meteo, série 1 : 3 lignes, console : 0 caractères perdus sur 0 lignes
+  194.658 station-meteo : fichier entier et conforme à la console, 167 octets
+  194.658 téléversement de station-meteo.bin
+  215.180 téléversement fini en 20.5 s, sans FAIL.TXT
+  217.099   > [STeaMi] Board V1c (read from the board config, revision 131)
+  217.453   > @ 1251 DEMARRAGE 4004000
+  217.541   > @ 1338 PAGE Relevé|...|Démarrage
+  217.751   > temps_s;reprise;temperature_c;humidite_pct;pression_hpa;vent_tr_min;lumiere_pct
+  219.880   > @ 3671 PAGE Relevé|...|Lecture|du fichier
+  221.155   > @ 4949 PAGE Météo|21.5|A : attendre|Reprise : 30 s
+  221.335   > @ 5129 PAGE Météo|21.5|A : attendre|Reprise : 29 s
+  222.335   > @ 6128 PAGE Météo|21.5|A : attendre|Reprise : 28 s
+  223.334   > @ 7127 PAGE Météo|21.5|A : attendre|Reprise : 27 s
+  224.331   > @ 8126 PAGE Météo|21.5|A : attendre|Reprise : 26 s
+  225.353   > @ 9145 PAGE Météo|21.5|A : attendre|Reprise : 25 s
+  226.349   > @ 10144 PAGE Météo|21.5|A : attendre|Reprise : 24 s
+  227.347   > @ 11141 PAGE Météo|21.5|A : attendre|Reprise : 23 s
+  228.349   > @ 12139 PAGE Météo|21.5|A : attendre|Reprise : 22 s
+  229.345   > @ 13138 PAGE Météo|21.5|A : attendre|Reprise : 21 s
+  230.346   > @ 14137 PAGE Météo|21.5|A : attendre|Reprise : 20 s
+  231.365   > @ 15154 PAGE Météo|21.5|A : attendre|Reprise : 19 s
+  232.340   > @ 16133 PAGE Météo|21.5|A : attendre|Reprise : 18 s
+  233.341   > @ 17132 PAGE Météo|21.5|A : attendre|Reprise : 17 s
+  234.340   > @ 18130 PAGE Météo|21.5|A : attendre|Reprise : 16 s
+  235.335   > @ 19129 PAGE Météo|21.5|A : attendre|Reprise : 15 s
+  236.339   > @ 20129 PAGE Météo|21.5|A : attendre|Reprise : 14 s
+  237.335   > @ 21128 PAGE Météo|21.5|A : attendre|Reprise : 13 s
+  238.351   > @ 22145 PAGE Météo|21.5|A : attendre|Reprise : 12 s
+  239.354   > @ 23143 PAGE Météo|21.5|A : attendre|Reprise : 11 s
+  240.349   > @ 24139 PAGE Météo|21.5|A : attendre|Reprise : 10 s
+  241.347   > @ 25137 PAGE Météo|21.5|A : attendre|Reprise : 9 s
+  242.343   > @ 26135 PAGE Météo|21.5|A : attendre|Reprise : 8 s
+  243.341   > @ 27133 PAGE Météo|21.5|A : attendre|Reprise : 7 s
+  244.341   > @ 28132 PAGE Météo|21.5|A : attendre|Reprise : 6 s
+  245.341   > @ 29130 PAGE Météo|21.5|A : attendre|Reprise : 5 s
+  246.335   > @ 30126 PAGE Météo|21.5|A : attendre|Reprise : 4 s
+  247.352   > @ 31145 PAGE Météo|21.5|A : attendre|Reprise : 3 s
+  248.351   > @ 32141 PAGE Météo|21.5|A : attendre|Reprise : 2 s
+  249.350   > @ 33140 PAGE Météo|21.5|A : attendre|Reprise : 1 s
+  250.272   > 121;1;21.5;48.0;998.9;;40.0
+  250.632   > @ 34421 PAGE Météo|21.5|<Température>|2 min
+  309.353   > @ 93139 PAGE Météo|21.5|<Température>|3 min
+  310.275   > 181;1;21.5;48.0;998.8;0.0;40.0
+  310.840   > @ 94628 PAGE Météo|21.5|<Température>|3 min
+  369.356   > @ 153138 PAGE Météo|21.5|<Température>|4 min
+  370.303   > 241;1;21.5;48.0;998.8;0.0;40.0
+  370.872   > @ 154653 PAGE Météo|21.5|<Température>|4 min
+  380.671 téléversement de steami-micropython-firmware-v0.97.1.bin
+  419.023 téléversement fini en 38.4 s, sans FAIL.TXT
+  422.604   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  425.314   > [STeaMi] Board V1c (read from the board config, revision 131)
+  425.314   > SAUVE METEO.CSV 258 64001f3eec801a30bfb5d38f9977d6e84389070312a8bc6352d534ad8c769bdb
+  425.314   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  425.315 station-meteo, série 1 : 3 lignes, console : 0 caractères perdus sur 0 lignes
+  425.315 station-meteo, série 2 : 3 lignes, console : 0 caractères perdus sur 0 lignes
+  425.315 station-meteo : fichier entier et conforme à la console, 258 octets
+  425.315 === station-meteo : Arduino, MicroPython
+  428.160   > [STeaMi] Board V1c (read from the board config, revision 131)
+  428.160   > VIDE True 0
+  428.160   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  428.160 téléversement de station-meteo.bin
+  448.712 téléversement fini en 20.6 s, sans FAIL.TXT
+  450.618   > [STeaMi] Board V1c (read from the board config, revision 131)
+  450.978   > @ 1241 DEMARRAGE 4004000
+  451.065   > @ 1328 PAGE Relevé|...|Démarrage
+  451.277   > temps_s;reprise;temperature_c;humidite_pct;pression_hpa;vent_tr_min;lumiere_pct
+  453.400   > @ 3662 PAGE Relevé|...|Lecture|du fichier
+  454.677   > @ 4939 PAGE Météo|21.5|<Température>|A : démarrer
+  458.692   > @ 8956 APPUI a
+  458.713   > 0;0;21.5;48.0;998.8;;40.0
+  459.073   > @ 9334 PAGE Météo|21.5|<Température>|0 min
+  518.726   > 60;0;21.5;48.0;998.8;0.0;40.0
+  519.074   > @ 69329 PAGE Météo|21.5|<Température>|1 min
+  578.732   > 120;0;21.5;48.0;998.8;0.0;40.0
+  579.281   > @ 129535 PAGE Météo|21.5|<Température>|2 min
+  589.114 téléversement de steami-micropython-firmware-v0.97.1.bin
+  627.470 téléversement fini en 38.4 s, sans FAIL.TXT
+  631.049   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  804.358   > @ 282 DEMARRAGE
+  804.358   > [STeaMi] Board V1c (read from the board config, revision 131)
+  804.358   > @ 7251 PAGE Relevé|...|Démarrage
+  804.358   > temps_s;reprise;temperature_c;humidite_pct;pression_hpa;vent_tr_min;lumiere_pct
+  804.358   > @ 10374 PAGE Relevé|...|Lecture|du fichier
+  804.358   > @ 12078 PAGE Météo|21.5|A : attendre|Reprise : 30 s
+  804.358   > @ 12267 PAGE Météo|21.5|A : attendre|Reprise : 29 s
+  804.358   > @ 13092 PAGE Météo|21.5|A : attendre|Reprise : 28 s
+  804.358   > @ 14147 PAGE Météo|21.5|A : attendre|Reprise : 27 s
+  804.358   > @ 15085 PAGE Météo|21.5|A : attendre|Reprise : 26 s
+  804.358   > @ 16099 PAGE Météo|21.5|A : attendre|Reprise : 25 s
+  804.358   > @ 17114 PAGE Météo|21.5|A : attendre|Reprise : 24 s
+  804.358   > @ 18095 PAGE Météo|21.5|A : attendre|Reprise : 23 s
+  804.358   > @ 19111 PAGE Météo|21.5|A : attendre|Reprise : 22 s
+  804.358   > @ 20120 PAGE Météo|21.5|A : attendre|Reprise : 21 s
+  804.358   > @ 21099 PAGE Météo|21.5|A : attendre|Reprise : 20 s
+  804.358   > @ 22114 PAGE Météo|21.5|A : attendre|Reprise : 19 s
+  804.358   > @ 23086 PAGE Météo|21.5|A : attendre|Reprise : 18 s
+  804.358   > @ 24089 PAGE Météo|21.5|A : attendre|Reprise : 17 s
+  804.358   > @ 25102 PAGE Météo|21.5|A : attendre|Reprise : 16 s
+  804.358   > @ 26106 PAGE Météo|21.5|A : attendre|Reprise : 15 s
+  804.358   > @ 27114 PAGE Météo|21.5|A : attendre|Reprise : 14 s
+  804.358   > @ 28131 PAGE Météo|21.5|A : attendre|Reprise : 13 s
+  804.358   > @ 29109 PAGE Météo|21.5|A : attendre|Reprise : 12 s
+  804.358   > @ 30123 PAGE Météo|21.5|A : attendre|Reprise : 11 s
+  804.358   > @ 31103 PAGE Météo|21.5|A : attendre|Reprise : 10 s
+  804.358   > @ 32116 PAGE Météo|21.5|A : attendre|Reprise : 9 s
+  804.358   > @ 33093 PAGE Météo|21.5|A : attendre|Reprise : 8 s
+  804.358   > @ 34106 PAGE Météo|21.5|A : attendre|Reprise : 7 s
+  804.358   > @ 35113 PAGE Météo|21.5|A : attendre|Reprise : 6 s
+  804.358   > @ 36090 PAGE Météo|21.5|A : attendre|Reprise : 5 s
+  804.358   > @ 37109 PAGE Météo|21.5|A : attendre|Reprise : 4 s
+  804.358   > @ 38082 PAGE Météo|21.5|A : attendre|Reprise : 3 s
+  804.358   > @ 39103 PAGE Météo|21.5|A : attendre|Reprise : 2 s
+  804.358   > @ 40114 PAGE Météo|21.5|A : attendre|Reprise : 1 s
+  804.358   > 121;1;21.5;48.0;998.8;;40.0
+  804.358   > @ 41407 PAGE Météo|21.5|<Température>|2 min
+  804.358   > @ 100142 PAGE Météo|21.5|<Température>|3 min
+  804.358   > 181;1;21.5;48.0;998.8;0.0;40.0
+  804.358   > @ 101588 PAGE Météo|21.5|<Température>|3 min
+  804.358   > @ 160185 PAGE Météo|21.5|<Température>|4 min
+  804.358   > 241;1;21.5;48.0;998.8;0.0;40.0
+  804.358   > @ 161632 PAGE Météo|21.5|<Température>|4 min
+  804.358   > @ 0 TERMINE
+  804.358   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/station-meteo is mounted at /remote
+  807.095   > [STeaMi] Board V1c (read from the board config, revision 131)
+  807.095   > SAUVE METEO.CSV 259 c164ed0516883d716b9f82d4f58ff69a458082250f82b58131a3daaa97c8e730
+  807.095   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  807.095 ÉCHEC fichiers : Echec station-meteo, série 1 : 4 lignes, console 3
+Traceback (most recent call last):
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 587, in main
+    globals()['etape_' + a.etape](a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 382, in etape_fichiers
+    controler(lire_fichier(a.carte)[1], entete, [c, m], programme)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 355, in controler
+    comparer(bloc, serie, entete.count(';') + 1, f'{programme}, série {i + 1}')
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 189, in comparer
+    exiger(len(fichier) == len(console), f'{nom} : {len(fichier)} lignes, console {len(console)}')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/piloter.py", line 64, in exiger
+    raise Echec(message)
+Echec: station-meteo, série 1 : 4 lignes, console 3

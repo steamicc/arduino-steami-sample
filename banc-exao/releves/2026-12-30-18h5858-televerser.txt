@@ -1,0 +1,193 @@
+    0.043 émulateur : {'relay': 'ee09000000000001', 'moisture': 'ee0e000000000001'}
+    0.048 téléversement de steami-micropython-firmware-v0.97.1.bin
+   38.578 téléversement fini en 38.5 s, sans FAIL.TXT
+   42.156   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+   45.196   > [STeaMi] Board V1c (read from the board config, revision 131)
+   45.196   > VIDE True 0
+   45.196   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+   45.196 === 1/2, croquis, hors d’une dose
+   45.197 téléversement de arrosage.bin
+   65.594 téléversement fini en 20.4 s, sans FAIL.TXT
+   67.912   > [STeaMi] Relay: plug in the Jacdac Power module (J05)
+   67.912   > @ 1290 RESET_CHIEN 0
+   68.116   > [STeaMi] Board V1c (read from the board config, revision 131)
+   68.475   > @ 1851 DEMARRAGE 4004000
+   68.496   > temps_s;humidite_sol_pct;pompe;doses
+   70.579   > @ 3954 CHIEN_MARCHE 
+   70.579 ['@ 1290 RESET_CHIEN 0']
+   70.877   > @ 4252 PAGE Arrosage|10.0|15 à 40 %|A : démarrer
+   73.907   > @ 7281 APPUI a
+   73.938   > 010.0;0;0
+   74.292   > @ 7663 PAGE Arrosage|10.0|Doses : 0|A : arrêter
+   82.083   > @ 15455 PAGE Arrosage|10.0|Pompe : marche|A : arrêter
+   85.235   > @ 18609 PAGE Arrosage|10.0|Doses : 1|A : arrêter
+   87.300 téléversement de temps-reaction.bin
+  107.409 téléversement fini en 20.1 s, sans FAIL.TXT
+  109.308   > [STeaMi] Board V1c (read from the board config, revision 131)
+  109.667   > @ 1231 DEMARRAGE 4004000
+  109.682   > essai;signal;distraction;temps_ms
+  109.964   > @ 1525 PAGE Autre fichier|?|B : effacer|A : sans fichier
+  109.983 relais après le téléversement : ouvert
+  109.983 === 1/2, MicroPython, hors d’une dose
+  110.019 téléversement de arrosage.bin
+  130.382 téléversement fini en 20.4 s, sans FAIL.TXT
+  132.702   > [STeaMi] Relay: plug in the Jacdac Power module (J05)
+  132.707   > @ 1291 RESET_CHIEN 0
+  132.917   > [STeaMi] Board V1c (read from the board config, revision 131)
+  133.276   > @ 1861 DEMARRAGE 4004000
+  133.296   > temps_s;humidite_sol_pct;pompe;doses
+  135.376   > @ 3964 CHIEN_MARCHE 
+  135.376 ['@ 1291 RESET_CHIEN 0']
+  135.679   > @ 4262 PAGE Arrosage|10.0|15 à 40 %|A : démarrer
+  138.706   > @ 7293 APPUI a
+  138.716   > 010.0;0;0
+  139.058   > @ 7643 PAGE Arrosage|10.0|Doses : 0|A : arrêter
+  146.852   > @ 15435 PAGE Arrosage|10.0|Pompe : marche|A : arrêter
+  150.009   > @ 18591 PAGE Arrosage|10.0|Doses : 1|A : arrêter
+  150.009   > 810.0;1;1
+  152.073 téléversement de steami-micropython-firmware-v0.97.1.bin
+  190.410 téléversement fini en 38.3 s, sans FAIL.TXT
+  193.995   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  194.014 relais après le téléversement : ouvert
+  194.014 === 1/2, croquis, pendant une dose
+  194.014 téléversement de arrosage.bin
+  214.338 téléversement fini en 20.3 s, sans FAIL.TXT
+  216.646   > [STeaMi] Relay: plug in the Jacdac Power module (J05)
+  216.652   > @ 1291 RESET_CHIEN 0
+  216.857   > [STeaMi] Board V1c (read from the board config, revision 131)
+  217.214   > @ 1851 DEMARRAGE 4004000
+  217.235   > temps_s;humidite_sol_pct;pompe;doses
+  219.318   > @ 3954 CHIEN_MARCHE 
+  219.318 ['@ 1291 RESET_CHIEN 0']
+  219.615   > @ 4251 PAGE Arrosage|10.0|15 à 40 %|A : démarrer
+  222.642   > @ 7280 APPUI a
+  222.678   > 010.0;0;0
+  223.026   > @ 7663 PAGE Arrosage|10.0|Doses : 0|A : arrêter
+  230.821   > @ 15453 PAGE Arrosage|10.0|Pompe : marche|A : arrêter
+  231.357 téléversement de temps-reaction.bin
+  251.400 téléversement fini en 20.0 s, sans FAIL.TXT
+  253.309   > [STeaMi] Board V1c (read from the board config, revision 131)
+  253.663   > @ 1231 DEMARRAGE 4004000
+  253.684   > essai;signal;distraction;temps_ms
+  253.961   > @ 1525 PAGE Autre fichier|?|B : effacer|A : sans fichier
+  253.988 relais après le téléversement : fermé
+  253.988 === 1/2, MicroPython, pendant une dose
+  254.024 téléversement de arrosage.bin
+  274.438 téléversement fini en 20.4 s, sans FAIL.TXT
+  276.746   > [STeaMi] Relay: plug in the Jacdac Power module (J05)
+  276.751   > @ 1291 RESET_CHIEN 0
+  276.976   > [STeaMi] Board V1c (read from the board config, revision 131)
+  277.330   > @ 1871 DEMARRAGE 4004000
+  277.351   > temps_s;humidite_sol_pct;pompe;doses
+  279.435   > @ 3974 CHIEN_MARCHE 
+  279.435 ['@ 1291 RESET_CHIEN 0']
+  279.737   > @ 4272 PAGE Arrosage|10.0|15 à 40 %|A : démarrer
+  282.785   > @ 7322 APPUI a
+  282.795   > 010.0;0;0
+  283.148   > @ 7683 PAGE Arrosage|10.0|Doses : 0|A : arrêter
+  290.935   > @ 15470 PAGE Arrosage|10.0|Pompe : marche|A : arrêter
+  291.472 téléversement de steami-micropython-firmware-v0.97.1.bin
+  329.803 téléversement fini en 38.3 s, sans FAIL.TXT
+  333.393   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  333.421 relais après le téléversement : fermé
+  333.421 === 2/2, croquis, hors d’une dose
+  333.421 téléversement de arrosage.bin
+  353.794 téléversement fini en 20.4 s, sans FAIL.TXT
+  356.105   > [STeaMi] Relay: plug in the Jacdac Power module (J05)
+  356.110   > @ 1290 RESET_CHIEN 0
+  356.326   > [STeaMi] Board V1c (read from the board config, revision 131)
+  356.679   > @ 1861 DEMARRAGE 4004000
+  356.700   > temps_s;humidite_sol_pct;pompe;doses
+  358.783   > @ 3964 CHIEN_MARCHE 
+  358.783 ['@ 1290 RESET_CHIEN 0']
+  359.084   > @ 4262 PAGE Arrosage|10.0|15 à 40 %|A : démarrer
+  362.112   > @ 7293 APPUI a
+  362.127   > 010.0;0;0
+  362.465   > @ 7643 PAGE Arrosage|10.0|Doses : 0|A : arrêter
+  370.254   > @ 15432 PAGE Arrosage|10.0|Pompe : marche|A : arrêter
+  373.421   > @ 18596 PAGE Arrosage|10.0|Doses : 1|A : arrêter
+  373.422   > 810.0;1;1
+  375.488 téléversement de temps-reaction.bin
+  395.595 téléversement fini en 20.1 s, sans FAIL.TXT
+  397.513   > [STeaMi] Board V1c (read from the board config, revision 131)
+  397.869   > @ 1251 DEMARRAGE 4004000
+  397.890   > essai;signal;distraction;temps_ms
+  398.167   > @ 1545 PAGE Autre fichier|?|B : effacer|A : sans fichier
+  398.186 relais après le téléversement : ouvert
+  398.186 === 2/2, MicroPython, hors d’une dose
+  398.222 téléversement de arrosage.bin
+  418.626 téléversement fini en 20.4 s, sans FAIL.TXT
+  420.934   > [STeaMi] Relay: plug in the Jacdac Power module (J05)
+  420.939   > @ 1290 RESET_CHIEN 0
+  421.154   > [STeaMi] Board V1c (read from the board config, revision 131)
+  421.512   > @ 1861 DEMARRAGE 4004000
+  421.533   > temps_s;humidite_sol_pct;pompe;doses
+  423.612   > @ 3964 CHIEN_MARCHE 
+  423.612 ['@ 1290 RESET_CHIEN 0']
+  423.914   > @ 4262 PAGE Arrosage|10.0|15 à 40 %|A : démarrer
+  426.941   > @ 7291 APPUI a
+  426.977   > 010.0;0;0
+  427.326   > @ 7673 PAGE Arrosage|10.0|Doses : 0|A : arrêter
+  435.116   > @ 15462 PAGE Arrosage|10.0|Pompe : marche|A : arrêter
+  438.277   > @ 18627 PAGE Arrosage|10.0|Doses : 1|A : arrêter
+  440.343 téléversement de steami-micropython-firmware-v0.97.1.bin
+  478.644 téléversement fini en 38.3 s, sans FAIL.TXT
+  482.229   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  482.249 relais après le téléversement : ouvert
+  482.249 === 2/2, croquis, pendant une dose
+  482.249 téléversement de arrosage.bin
+  502.666 téléversement fini en 20.4 s, sans FAIL.TXT
+  504.975   > [STeaMi] Relay: plug in the Jacdac Power module (J05)
+  504.975   > @ 1290 RESET_CHIEN 0
+  505.181   > [STeaMi] Board V1c (read from the board config, revision 131)
+  505.540   > @ 1851 DEMARRAGE 4004000
+  505.561   > temps_s;humidite_sol_pct;pompe;doses
+  507.642   > @ 3954 CHIEN_MARCHE 
+  507.642 ['@ 1290 RESET_CHIEN 0']
+  507.944   > @ 4251 PAGE Arrosage|10.0|15 à 40 %|A : démarrer
+  510.991   > @ 7302 APPUI a
+  511.002   > 010.0;0;0
+  511.356   > @ 7664 PAGE Arrosage|10.0|Doses : 0|A : arrêter
+  519.148   > @ 15456 PAGE Arrosage|10.0|Pompe : marche|A : arrêter
+  519.684 téléversement de temps-reaction.bin
+  539.799 téléversement fini en 20.1 s, sans FAIL.TXT
+  541.723   > [STeaMi] Board V1c (read from the board config, revision 131)
+  542.076   > @ 1251 DEMARRAGE 4004000
+  542.097   > essai;signal;distraction;temps_ms
+  542.378   > @ 1545 PAGE Autre fichier|?|B : effacer|A : sans fichier
+  542.406 relais après le téléversement : fermé
+  542.406 === 2/2, MicroPython, pendant une dose
+  542.442 téléversement de arrosage.bin
+  562.780 téléversement fini en 20.3 s, sans FAIL.TXT
+  565.096   > [STeaMi] Relay: plug in the Jacdac Power module (J05)
+  565.096   > @ 1290 RESET_CHIEN 0
+  565.300   > [STeaMi] Board V1c (read from the board config, revision 131)
+  565.658   > @ 1851 DEMARRAGE 4004000
+  565.679   > temps_s;humidite_sol_pct;pompe;doses
+  567.763   > @ 3954 CHIEN_MARCHE 
+  567.763 ['@ 1290 RESET_CHIEN 0']
+  568.061   > @ 4252 PAGE Arrosage|10.0|15 à 40 %|A : démarrer
+  571.088   > @ 7281 APPUI a
+  571.098   > 010.0;0;0
+  571.443   > @ 7634 PAGE Arrosage|10.0|Doses : 0|A : arrêter
+  579.234   > @ 15421 PAGE Arrosage|10.0|Pompe : marche|A : arrêter
+  579.770 téléversement de steami-micropython-firmware-v0.97.1.bin
+  618.070 téléversement fini en 38.3 s, sans FAIL.TXT
+  621.661   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  621.689 relais après le téléversement : fermé
+  621.689 téléversement de arrosage.bin
+  642.077 téléversement fini en 20.4 s, sans FAIL.TXT
+  644.395   > [STeaMi] Relay: plug in the Jacdac Power module (J05)
+  644.395   > @ 1290 RESET_CHIEN 0
+  644.590   > [STeaMi] Board V1c (read from the board config, revision 131)
+  644.949   > @ 1842 DEMARRAGE 4004000
+  644.970   > temps_s;humidite_sol_pct;pompe;doses
+  647.050   > @ 3944 CHIEN_MARCHE 
+  647.107 téléversement de steami-micropython-firmware-v0.97.1.bin
+  685.456 téléversement fini en 38.3 s, sans FAIL.TXT
+  689.038   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+  691.531   > [STeaMi] Board V1c (read from the board config, revision 131)
+  691.531   > SAUVE ARROSE.CSV 225 55dd592e30002f89dec53131bfbde2e9367c72cded75a1adad1c03f7fc0188ea
+  691.531   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+  691.532 ARROSE.CSV après 16 téléversements au moins : 225 octets, 4 doses
+  691.532 OK televerser

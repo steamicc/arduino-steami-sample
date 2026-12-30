@@ -1,0 +1,11 @@
+    0.014 téléversement de steami-micropython-firmware-v0.97.1.bin
+   38.160 téléversement fini en 38.1 s, sans FAIL.TXT
+   41.764   > MP 3.4.0; MicroPython v0.97.1 on 2026-12-30
+   44.234   > [STeaMi] Board V1c (read from the board config, revision 131)
+   44.234   > SAUVE MESURES.CSV 125 6dde787522f2f8b7e1592b81fa9dff3d25c7d6e172fbbaad649bcd372ef02a9c
+   44.234   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+   46.725   > [STeaMi] Board V1c (read from the board config, revision 131)
+   46.725   > SAUVE MESURES.CSV 125 6dde787522f2f8b7e1592b81fa9dff3d25c7d6e172fbbaad649bcd372ef02a9c
+   46.725   > Local directory ~/sandbox/steamicc/worktrees/ard-banc-exao/banc-exao/tmp/outils is mounted at /remote
+   46.726 sauvegarde de MESURES.CSV 125 octets, sha256 6dde787522f2f8b7e1592b81fa9dff3d25c7d6e172fbbaad649bcd372ef02a9c
+   46.726 OK sauver

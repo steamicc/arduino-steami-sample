@@ -1,0 +1,26 @@
+--- console
+1;lumiere;oui;300
+2lumiere;oui;300
+3;lumiere;oui;300
+4lumiere;oui;300
+5;lumiere;oui;300
+
+1;son;non;305
+2;son;non;305
+3;son;non;307
+4;son;non;305
+5;son;non;307
+--- fichier
+essai;signal;distraction;temps_ms
+
+1;lumiere;oui;300
+2;lumiere;oui;300
+3;lumiere;oui;300
+4;lumiere;oui;300
+5;lumiere;oui;300
+
+1;son;non;305
+2;son;non;305
+3;son;non;307
+4;son;non;305
+5;son;non;307
