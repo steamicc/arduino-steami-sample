@@ -22,6 +22,13 @@ SteamiButtons boutons;
 SteamiRadio radio;
 bool pret = false;
 
+// Efface l'écran sauf la bande du haut (un dixième de la hauteur), où la radio dessine ses icônes :
+// ecran.clear() effacerait aussi l'icône de réception.
+void effacerSousIcones() {
+  int bande = ecran.height() / 10;
+  ecran.rect(0, bande, ecran.width(), ecran.height() - bande, STEAMI_BLACK, true);
+}
+
 void setup() {
   Serial.begin(115200);
   ecran.begin();  // en premier : l'image de l'écran demande beaucoup de mémoire
@@ -60,7 +67,7 @@ void loop() {
       Serial.print(recu.sender);
       Serial.print(" : ");
       Serial.println(recu.value);
-      ecran.clear();
+      effacerSousIcones();
       ecran.title("Dé radio");
       ecran.value(recu.value.c_str());
       String source = String("De ") + recu.sender;

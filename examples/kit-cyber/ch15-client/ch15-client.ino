@@ -107,6 +107,13 @@ void envoyerChiffre(const char* nom, const char* contenu) {
   }
 }
 
+// Efface l'écran sauf la bande du haut (un dixième de la hauteur), où la radio dessine ses icônes :
+// ecran.clear() effacerait aussi l'icône de réception.
+void effacerSousIcones() {
+  int bande = ecran.height() / 10;
+  ecran.rect(0, bande, ecran.width(), ecran.height() - bande, STEAMI_BLACK, true);
+}
+
 // Le certificat est gardé seulement si sa clé se lit et si sa signature se déchiffre en `SRV` avec
 // la clé de la CA. Sinon la raison va sur le moniteur série et l'écran montre « Refuse » sans
 // bloquer.
@@ -129,7 +136,7 @@ void verifierCertificat(const String& certificat) {
   } else {
     Serial.print("certificat refuse : ");
     Serial.println(certificat);
-    ecran.clear();
+    effacerSousIcones();
     ecran.title("Refuse");
     ecran.show();
   }
