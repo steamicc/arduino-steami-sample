@@ -25,7 +25,7 @@ constantes, mêmes lignes sur la console série.
 | i10 | Afficher du texte sur l'écran | `i10-texte-ecran` | aucun |
 | i11 | Afficher un thermomètre très lisible | `i11-thermometre` | aucun |
 | i12 | Fabriquer une alarme de mouvement | `i12-alarme-mouvement` | aucun |
-| i13 | Animer avec un servomoteur | `i13-servomoteur` | servo sur P10, alimentation 5 V externe |
+| i13 | Animer avec un servomoteur | `i13-servomoteur` | modules Jacdac Servo et Power, un servomoteur |
 | i14 | Fabriquer un minuteur électronique | `i14-minuteur` | aucun |
 | i15 | Collecter des données avec la STeaMi | `i15-collecte-donnees` | aucun |
 | i16 | Créer une station météo à plusieurs cartes : carte émettrice | `i16-station-emettrice` | aucun, 2 à 4 cartes |
