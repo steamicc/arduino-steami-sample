@@ -171,10 +171,33 @@ class Carte:
     def appuyer(self, bouton):
         self.port_serie.write(bouton.encode())
 
-    def donnees(self, entete):
-        """Les lignes de mesure de la console : autant de colonnes que l'en-tête, et un nombre d'abord."""
-        n = entete.count(';')
-        return [t for _, t in self.lignes if t.count(';') == n and t[:1].isdigit()]
+    def donnees(self):
+        return mesures_console(t for _, t in self.lignes)
+
+
+def mesures_console(lignes):
+    """Les lignes de mesure de la console, même s'il y manque un caractère (un « ; » compris)."""
+    return [t for t in lignes if ';' in t and (t[0].isdigit() or t[0] == ';')]
+
+
+def comparer(fichier, console, colonnes, nom):
+    """Chaque ligne du fichier est entière, et c'est celle de la console, dans le même ordre.
+
+    La console peut avoir perdu 2 caractères au plus par ligne : ils sont comptés et notés. Un
+    caractère en trop, changé ou déplacé, ou une ligne en plus ou en moins, est un échec.
+    """
+    exiger(len(fichier) == len(console), f'{nom} : {len(fichier)} lignes, console {len(console)}')
+    perdus = touchees = 0
+    for f, c in zip(fichier, console):
+        exiger(f.count(';') == colonnes - 1 and f[:1].isdigit(), f'{nom} : ligne abîmée dans le fichier : {f!r}')
+        reste = iter(f)
+        manque = len(f) - len(c)
+        exiger(all(x in reste for x in c) and manque <= 2, f'{nom} : fichier {f!r}, console {c!r}')
+        if manque:
+            perdus += manque
+            touchees += 1
+            dire(f'PERTE console {c!r}, fichier {f!r}')
+    dire(f'{nom} : {len(fichier)} lignes, console : {perdus} caractères perdus sur {touchees} lignes')
 
 
 def mpremote(carte, code, dossier=None, delai=300):
@@ -277,8 +300,7 @@ def en_python(carte, programme, suite):
     lignes = mpremote(carte, f'import essai_mp; essai_mp.jouer(*{etapes!r})', dossier_mp(programme), 400)
     exiger(any('TERMINE' in l for l in lignes), 'programme MicroPython non terminé')
     exiger(not any('Autre fichier' in l for l in lignes), 'MicroPython : « Autre fichier »')
-    n = entete_de(programme).count(';')
-    return [l for l in lignes if l.count(';') == n and l[:1].isdigit()]
+    return mesures_console(lignes)
 
 
 def en_arduino(carte, programme, suite):
@@ -306,7 +328,7 @@ def en_arduino(carte, programme, suite):
         carte.lire()
     exiger(not any('Autre fichier' in t for _, t in carte.lignes), 'Arduino : « Autre fichier »')
     exiger(not any('sans fich' in t.lower() for _, t in carte.lignes), 'Arduino : « sans fichier »')
-    return carte.donnees(entete_de(programme))
+    return carte.donnees()
 
 
 def essai_croix(carte):
@@ -324,13 +346,18 @@ def essai_croix(carte):
 
 def controler(contenu, entete, series, programme):
     """Le fichier : l'en-tête une fois, puis chaque série, séparée par une ligne vide."""
-    attendu = entete + '\n' + '\n'.join('\n'.join(s) + '\n' for s in series)
-    # Un relevé coupé pendant une écriture : la console a une ligne de plus que le fichier.
-    if contenu != attendu:
-        (RELEVES / f'ecart-{programme}.txt').write_text(f'--- attendu\n{attendu}\n--- fichier\n{contenu}')
-        raise Echec(f'{programme} : fichier différent de la console, voir releves/ecart-{programme}.txt')
-    dire(f'{programme} : fichier identique à la console, {len(contenu)} octets,',
-         ' + '.join(str(len(s)) for s in series), 'lignes')
+    try:
+        exiger(contenu.startswith(entete + '\n') and contenu.endswith('\n'), 'en-tête ou fin du fichier')
+        blocs = [b.split('\n') for b in contenu[len(entete) + 1:-1].split('\n\n')]
+        exiger(len(blocs) == len(series), f'{len(blocs)} séries dans le fichier, {len(series)} jouées')
+        for i, (bloc, serie) in enumerate(zip(blocs, series)):
+            exiger(serie, 'série vide')
+            comparer(bloc, serie, entete.count(';') + 1, f'{programme}, série {i + 1}')
+    except Echec:
+        console = '\n\n'.join('\n'.join(s) for s in series)
+        (RELEVES / f'ecart-{programme}.txt').write_text(f'--- console\n{console}\n--- fichier\n{contenu}')
+        raise
+    dire(f'{programme} : fichier entier et conforme à la console, {len(contenu)} octets')
 
 
 def etape_fichiers(a):
@@ -439,14 +466,15 @@ def etape_arrosage(a):
     while time.monotonic() < fin:
         c.lire()
     exiger(not relais_ferme(a, ids), 'relais fermé en pause')
-    mesures = c.donnees('t;h;p;d')
+    mesures = c.donnees()
     dire(f'{a.duree} s sans redémarrage, {len(mesures)} lignes, {len(durees)} doses, relais fermé (s) : {durees}')
     chien = [t for _, t in c.lignes if ' CHIEN ' in t]
     dire('plus long intervalle entre deux recharges :', chien[-1] if chien else 'aucun rapport')
     python(a.carte, a.firmware)
     _, apres = lire_fichier(a.carte)
-    exiger(apres == avant + '\n' + '\n'.join(mesures) + '\n', 'ARROSE.CSV différent de la console')
-    dire('ARROSE.CSV : suite d’Arduino identique à la console,', len(apres), 'octets')
+    exiger(apres.startswith(avant + '\n') and apres.endswith('\n'), 'ARROSE.CSV : début modifié ou fin coupée')
+    comparer(apres[len(avant) + 1:-1].split('\n'), mesures, 4, 'ARROSE.CSV, suite d’Arduino')
+    dire('ARROSE.CSV :', len(apres), 'octets')
 
 
 # --- Téléversement pendant que le chien de garde tourne ------------------------------------------
