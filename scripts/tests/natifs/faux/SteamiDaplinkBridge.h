@@ -19,6 +19,7 @@ struct Disk {
   static inline bool nameRefused = false;
   static inline bool clearWorks = true;
   static inline int clears = 0;
+  static inline int overlaps = 0;  // exchanges started while the serial port was still sending
   static inline int writesLeft = -1;       // writes accepted before the refusals; -1: no limit
   static inline uint32_t writeMs = 0;
   static inline std::function<void()> onWrite;  // called at each attempt

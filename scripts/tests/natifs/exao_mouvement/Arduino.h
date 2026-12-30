@@ -7,6 +7,7 @@
 struct FakeConsole {
   void begin(unsigned long) {}
   void println(const char* text) { Serial.println(text); }
+  void flush() { Serial.flush(); }
 };
 inline FakeConsole console;
 inline std::string& console_text() { return Serial.out; }

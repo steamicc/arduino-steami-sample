@@ -17,7 +17,11 @@ const uint32_t FULL_MARGIN = 100;  // moins d'octets libres au démarrage : fich
 
 // Le pont vers la puce DAPLink, sur le bus I2C interne. Gardé après la première
 // réponse : Steami.daplinkBridge() interroge la puce à chaque appel.
+//
+// La puce fait aussi passer la console : pendant un échange, elle peut perdre des
+// caractères de la ligne en cours d'envoi. D'où l'attente de la fin de l'envoi.
 SteamiDaplinkBridge* fileBridge() {
+  Serial.flush();
   static SteamiDaplinkBridge* bridge = nullptr;
   if (bridge == nullptr) {
     SteamiDaplinkBridge* found = Steami.daplinkBridge();
