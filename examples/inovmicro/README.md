@@ -28,5 +28,7 @@ constantes, mêmes lignes sur la console série.
 | i13 | Animer avec un servomoteur | `i13-servomoteur` | servo sur P10, alimentation 5 V externe |
 | i14 | Fabriquer un minuteur électronique | `i14-minuteur` | aucun |
 | i15 | Collecter des données avec la STeaMi | `i15-collecte-donnees` | aucun |
+| i16 | Créer une station météo à plusieurs cartes : carte émettrice | `i16-station-emettrice` | aucun, 2 à 4 cartes |
+| i16 | Créer une station météo à plusieurs cartes : carte collectrice | `i16-station-collectrice` | aucun, 2 à 4 cartes |
 | t03, t04, t05 | Premier programme avec Thonny, VS Code et Vittascience | `premier-programme` | aucun |
 | t06 | Découvrir les bases de MicroPython | `t06-bases-micropython` | aucun |
