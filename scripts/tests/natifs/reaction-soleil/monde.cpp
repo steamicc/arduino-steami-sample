@@ -3,6 +3,7 @@
 // then the USB file after a line "file":
 //   press=TIME:BUTTON[:DURATION] (repeatable; without DURATION, a tap)   limit=TIME
 //   file=PATH (the USB file at start-up)
+//   width=PX (of the screen, 240 without it)
 //   disk=0 (no disk)   refuse=FROM:TO (writes refused)   write=MS   button=MS (cost of a read)
 //   plan=early:MS|react:MS|none:0 (temps-reaction, repeatable: the press of the next trial)
 //   wait=MS (temps-reaction, repeatable: what the next random() returns; 2000 after the last one)
@@ -68,6 +69,8 @@ static void option(const std::string& argument) {
     std::stringstream content;
     content << std::ifstream(text).rdbuf();
     Disk::data = content.str();
+  } else if (key == "width") {
+    World::width = std::stoi(text);
   } else if (key == "disk") {
     Disk::works = text != "0";
   } else if (key == "refuse") {

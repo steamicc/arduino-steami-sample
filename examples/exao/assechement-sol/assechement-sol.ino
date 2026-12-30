@@ -229,7 +229,7 @@ void ecrireTitre(char* texte, size_t taille) {
   }
 }
 
-// Les deux lignes du bas (14 caractères au plus).
+// Les deux lignes du bas (14 caractères au plus, 13 sur la dernière).
 void ecrireDetails(Page& nouvelle) {
   if (suivi.resumeIn() > 0) {
     char reprise[24];

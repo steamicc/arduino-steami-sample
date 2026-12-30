@@ -6,6 +6,7 @@ micropython-steami-sample.
 from __future__ import annotations
 
 import pytest
+from ecran import NARROW
 from exao_deux_modules import EXAO, FOREVER, HAS_COMPILER, MAX_BYTES, World, flat, program
 
 pytestmark = pytest.mark.skipif(not HAS_COMPILER, reason="g++ is not installed")
@@ -297,6 +298,16 @@ def test_b_held_at_the_start_erases_the_file() -> None:
     world.lines = [HEADER, "7;0;45.0;20.0"]
     run(world)
     assert lines(world) == ["1;0;45.0;20.0"]  # and that press exchanged nothing
+
+
+def test_nothing_is_cut_on_the_small_screen() -> None:
+    # World.run() refuses the texts that would be cut.
+    world = House(a=[100, 5000], limit_ms=20000)
+    world.width = NARROW
+    world.lines = ["autre;fichier"]
+    run(world)
+    assert world.pages[0][1] == ["Autre fichier", "?", "B : effacer", "A : continuer"]
+    assert world.pages[-1][1] == ["Sans fichier", "Dedans 45.0 °C", "Écart 25.0 °C", "14 s"]
 
 
 def test_the_press_that_answers_the_recorder_does_not_start() -> None:

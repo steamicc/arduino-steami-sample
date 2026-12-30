@@ -11,20 +11,20 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from ecran import NARROW, WIDE, check_page
+
 HERE = Path(__file__).resolve().parent
 NATIVE = HERE / "natifs"
 EXAMPLES = HERE.parents[1] / "examples" / "exao"
 
 FLAGS = ["-std=gnu++17", "-Wall", "-Wextra", "-Werror", "-g"]
 SANITIZERS = ["-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
-MAX_LINE = 14  # characters of a title or of a line at the bottom, whole on the two screens
-LONG_OK = ("A : sans fichier",)  # question pages of releve.cpp: whole on 240 px only
 
 
 class Run:
     """What a run did: (time, text) lists by kind of event, and the USB file."""
 
-    def __init__(self, output: str) -> None:
+    def __init__(self, sketch: str, output: str, width: int) -> None:
         trace, self.file = output.split("file\n", 1)
         self.events: list[tuple[str, int, str]] = []
         for line in trace.splitlines():
@@ -32,8 +32,7 @@ class Run:
             self.events.append((kind, int(time), text))
         for page in self.texts("page"):
             title, _, *details = page.split("|")
-            for text in (title, *details):
-                assert len(text) <= MAX_LINE or text in LONG_OK, f"too long: {text!r}"
+            check_page(sketch, title, details, width)
 
     def at(self, kind: str) -> list[tuple[int, str]]:
         return [(time, text) for name, time, text in self.events if name == kind]
@@ -53,6 +52,7 @@ class Sketch:
 
     def __init__(self, name: str) -> None:
         self._folder = tempfile.TemporaryDirectory()
+        self._name = name
         self._program = Path(self._folder.name) / name
         source = EXAMPLES / name
         includes = [f"-I{NATIVE / 'reaction-soleil'}", f"-I{NATIVE / 'faux'}", f"-I{source}"]
@@ -77,4 +77,5 @@ class Sketch:
         )
         if result.returncode != 0:
             raise AssertionError(result.stdout[-2000:] + result.stderr)
-        return Run(result.stdout)
+        width = NARROW if f"width={NARROW}" in options else WIDE
+        return Run(self._name, result.stdout, width)

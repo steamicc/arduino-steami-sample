@@ -17,14 +17,13 @@ import tempfile
 from pathlib import Path
 
 import pytest
+from ecran import NARROW, WIDE, check_page
 
 HERE = Path(__file__).resolve().parent
 NATIVE = HERE / "natifs"
 SOURCE = HERE.parents[1] / "examples" / "exao" / "station-meteo"
 HEADER = "temps_s;reprise;temperature_c;humidite_pct;pression_hpa;vent_tr_min;lumiere_pct"
 MAX_BYTES = 16000  # the limit of releve.h
-MAX_LINE = 14  # characters per title or subtitle line, whole on 240 px; 13 on 128 px
-MODULE_TEXTS = ("A : sans fichier", "Écriture refusée")  # pages of the common modules
 DAY = 86400
 FLAGS = ["-std=gnu++17", "-Wall", "-Wextra", "-Werror", "-g"]
 SANITIZERS = ["-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
@@ -82,14 +81,13 @@ class Run:
         self.console = console.splitlines()
         self.pages = []  # (ms, texts)
         self.facts = {}
-        longest = MAX_LINE - ("width 128" in settings)
+        width = NARROW if f"width {NARROW}" in settings else WIDE
         for line in head.splitlines():
             key, *texts = line.split("\t")
             if key.isdigit():
                 self.pages.append((int(key), texts))
                 assert len(texts) <= 4
-                for shown in (texts[0], *texts[2:]):
-                    assert len(shown) <= longest or shown in MODULE_TEXTS, shown
+                check_page("station-meteo", texts[0], texts[2:], width)
             else:
                 self.facts[key] = texts[0]
         assert "nan" not in out
@@ -338,7 +336,7 @@ def test_the_arrows_work_during_the_countdown_and_a_pause() -> None:
 
 
 def test_nothing_is_cut_on_the_small_screen() -> None:
-    # Run() refuses the lines of more than 13 characters.
+    # Run() refuses the texts that would be cut.
     keys = [(20 + 5 * i, "RIGHT") for i in range(5)]
     modules = [(60, f"unplug {name}") for name in ("env", "magnet", "light")]
     again = [(80 + 5 * i, "RIGHT") for i in range(5)]
@@ -346,6 +344,15 @@ def test_nothing_is_cut_on_the_small_screen() -> None:
     lines = [HEADER, "359999;0;;;;;"]
     run = Run(150, *keys, *modules, *again, settings=settings, lines=lines)
     assert {"Reprise 30 s", "Sans capteur", "0.0015 %", "100 h 00 min"} <= set(run.texts())
+
+
+def test_the_messages_of_the_file_are_whole_on_the_small_screen() -> None:
+    events = ((5, "writes_left 0"), (30, "A"))
+    settings = (f"width {NARROW}",)
+    run = Run(30 + 1000, *events, settings=settings, constants={"PERIODE_S": 90})
+    assert any(page[2:] == ["Écriture", "refusée"] for _, page in run.pages)
+    run = Run(20, settings=settings, lines=["autre;fichier"])
+    assert run.last() == ["Autre fichier", "?", "B : effacer", "A : continuer"]
 
 
 def test_the_page_is_drawn_only_when_it_changes() -> None:

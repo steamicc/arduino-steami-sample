@@ -249,7 +249,7 @@ bool Recorder::askErase(const char* title) {
   // Un appui d'avant la question n'y répond pas.
   _buttons.wasPressed(SteamiButton::A);
   _buttons.wasPressed(SteamiButton::B);
-  message(title, "?", nullptr, "B : effacer", "A : sans fichier");
+  message(title, "?", nullptr, "B : effacer", smallScreen() ? "A : continuer" : "A : sans fichier");
   while (true) {
     if (_buttons.wasPressed(SteamiButton::B)) {
       return true;
@@ -317,7 +317,7 @@ void Recorder::showProgress(int done, int total) {
   char percent[8];
   snprintf(percent, sizeof(percent), "%d %%",
            static_cast<int>(static_cast<int64_t>(done) * 100 / total));
-  message("Relevé", percent, nullptr, "Enregistrement");
+  message("Relevé", percent, nullptr, smallScreen() ? "Écriture..." : "Enregistrement");
 }
 
 // Écrit le bloc, après avoir montré l'avancement ; rend le nombre de lignes écrites.

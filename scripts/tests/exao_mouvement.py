@@ -11,6 +11,8 @@ import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from ecran import WIDE, check_page
+
 HERE = Path(__file__).resolve().parent
 NATIVE = HERE / "natifs" / "exao_mouvement"
 SKETCHES = HERE.parents[1] / "examples" / "exao"
@@ -118,6 +120,9 @@ def run(program: Path, position=None, **scenario) -> Result:
             size = int(values[0])
             result.console = rest[:size].decode()
             result.data = rest[size:].decode()
+            for title, _value, *details in result.pages:
+                assert len(details) <= 3
+                check_page(program.name, title, details, scenario.get("width", WIDE))
             return result
         else:
             setattr(result, key, int(values[0]))

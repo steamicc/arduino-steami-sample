@@ -9,6 +9,7 @@ from __future__ import annotations
 import shutil
 
 import pytest
+from ecran import NARROW
 from exao_mouvement import build, run
 
 pytestmark = pytest.mark.skipif(not shutil.which("g++"), reason="g++ is not installed")
@@ -27,12 +28,7 @@ def program(tmp_path_factory):
 @pytest.fixture
 def play(program):
     def go(**scenario):
-        result = run(program, **{"presses": [1000], "write_ms": 300, "start": WRAP, **scenario})
-        for page in result.pages:
-            assert len(page) <= 5
-            for text in (page[0], *page[2:]):
-                assert len(text) <= 14 or text == "A : sans fichier", text
-        return result
+        return run(program, **{"presses": [1000], "write_ms": 300, "start": WRAP, **scenario})
 
     return go
 
@@ -133,6 +129,14 @@ def test_the_number_of_series_of_a_file(play, force, whole) -> None:
     ends = [page_[2] for page_ in result.pages if page_[-1] == START][1:]
     assert ends == ["maximum"] * whole + ["fichier plein"] * 2
     assert 15900 < len(result.data) <= 16000
+
+
+def test_nothing_is_cut_on_the_small_screen(play) -> None:
+    # run() refuses the texts that would be cut.
+    result = play(width=NARROW, presses=[1000, 5000], file=["autre;fichier"])
+    assert result.pages[0] == ["Autre fichier", "?", "B : effacer", "A : continuer"]
+    assert result.pages[-1] == page("1.00 g", "sans fichier", START)
+    assert ["Relevé", "100 %", "Écriture..."] in play(width=NARROW).pages
 
 
 def test_a_file_already_full_at_start_is_told_before_a(play) -> None:

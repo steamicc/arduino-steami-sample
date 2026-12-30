@@ -10,6 +10,7 @@ import math
 import re
 
 import pytest
+from ecran import NARROW
 from exao_monde import (
     EXAO,
     HAS_COMPILER,
@@ -511,6 +512,16 @@ def test_the_offset_between_the_two_sensors_is_added() -> None:
 
 
 # --- The file
+
+
+def test_nothing_is_cut_on_the_small_screen() -> None:
+    # World.page() refuses the texts that would be cut, and the fake screen a value at 240 px.
+    for disk in (True, False):
+        world = World(events=[(4000, "B"), (15000, "A")], limit_ms=40000)
+        world.screen_px, world.disk = NARROW, disk
+        run(world)
+        last = ["A : point", "B : fond"] if disk else ["A point B fond", "sans fichier"]
+        assert world.pages[-1][1] == ["Inverse carré", "20.0 %", "à 50.0 cm", *last]
 
 
 def test_without_disk_the_screen_says_it_and_the_points_go_on() -> None:

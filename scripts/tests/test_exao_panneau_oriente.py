@@ -8,6 +8,7 @@ from __future__ import annotations
 import math
 
 import pytest
+from ecran import NARROW
 from exao_deux_modules import (
     EXAO,
     FOREVER,
@@ -507,6 +508,17 @@ def test_a_refused_write_is_tried_again_at_the_next_series() -> None:
     assert "sans fichier" in world.page_at(12000)
     assert len(column(world, 2, "2")) > 3
     assert "\n2;suit;0;90;" in world.data()
+
+
+def test_nothing_is_cut_on_the_small_screen() -> None:
+    # World.run() refuses the texts that would be cut.
+    world = Panel([(100, "A"), (3000, "RIGHT"), (5000, "A")], limit_ms=20000)
+    world.width = NARROW
+    world.lines = ["autre;fichier"]
+    run(world)
+    assert world.pages[0][1] == ["Autre fichier", "?", "B : effacer", "A : continuer"]
+    assert world.pages[-1][1][0].startswith("Panneau ")
+    assert world.pages[-1][1][3:] == ["sans fichier", "A : arrêter"]
 
 
 def test_the_file_of_another_program_is_never_written_after_the_choice_without_file() -> None:

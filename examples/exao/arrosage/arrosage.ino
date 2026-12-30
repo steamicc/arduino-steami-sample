@@ -288,7 +288,7 @@ void ecrire(uint64_t instantMs, float valeur, const char* etatPompe) {
   releve.record(ligne);
 }
 
-// 14 caractères au plus par ligne de détail, pour l'écran rond.
+// 14 caractères au plus par ligne de détail, 13 sur la dernière (écran de 128 px).
 void afficher(bool pompe = false) {
   const bool alarme = marche && regulation.alarme();
   const char* titre = alarme ? "Arrêt" : "Arrosage";

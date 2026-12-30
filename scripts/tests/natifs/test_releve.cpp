@@ -94,6 +94,17 @@ TEST(another_file_asks_and_b_erases_it) {
   EQUAL(Disk::name, S("REACTION.CSV"));
 }
 
+// On 128 px (V1a, V1b), a last line is cut after 13 characters.
+TEST(the_small_screen_has_shorter_messages) {
+  screen.size = 128;
+  Disk::data = "autre;en-tete\n1;2\n";
+  answer(SteamiButton::B);
+  CHECK(open());
+  EQUAL(join(screen.shown[0]), S("Autre fichier|?|B : effacer|A : continuer"));
+  EQUAL(recorder.recordAll(2, numbered), 2);
+  EQUAL(join(screen.shown.back()), S("Relevé|100 %|Écriture..."));
+}
+
 TEST(another_file_asks_and_a_leaves_it_intact) {
   const std::string old = "essai;signal;distraction;temps_ms\n1;son;non;250\n";
   Disk::data = old;

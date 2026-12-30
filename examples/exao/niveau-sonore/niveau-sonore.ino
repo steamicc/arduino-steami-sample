@@ -96,7 +96,7 @@ uint32_t entendu = 0;  // dernier niveau reçu, ou dernier essai
 bool parti = false;  // le relevé a déjà démarré
 bool enMarche = false;
 
-// Ce que montre l'écran : 14 caractères au plus par ligne du bas.
+// Ce que montre l'écran : 14 caractères au plus par ligne du bas, 13 sur la dernière.
 struct Page {
   char titre[16];
   char valeur[8];

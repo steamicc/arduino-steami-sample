@@ -15,6 +15,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from ecran import WIDE, check_page
+
 HERE = Path(__file__).resolve().parent
 NATIVE = HERE / "natifs"
 EXAO = HERE.parents[1] / "examples" / "exao"
@@ -25,8 +27,6 @@ SANITIZERS = ["-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
 HAS_COMPILER = shutil.which("g++") is not None
 FOREVER = 1 << 40
 MAX_BYTES = 16000  # the real limit of releve.cpp
-MAX_LINE = 14  # characters per title or subtitle line: whole on 240 px and on 128 px
-LONG_OK = ("A : sans fichier",)  # question page of releve.cpp: whole on 240 px only
 
 
 @functools.cache
@@ -65,6 +65,7 @@ class World:
         self.limit_ms = limit_ms
         self.before_wrap = 20000  # millis() passes its limit that long after the power-up
         self.write_ms = self.read_ms = self.show_ms = 0
+        self.width = WIDE  # of the screen, in px
         self.held_b = ()
         self.disk = True
         self.fails = ()  # the writes are refused
@@ -79,6 +80,7 @@ class World:
             f"write {self.write_ms}",
             f"read {self.read_ms}",
             f"show {self.show_ms}",
+            f"width {self.width}",
             f"held_b {flat(self.held_b)}",
             f"refused {flat(self.fails)}",
         ]
@@ -104,8 +106,7 @@ class World:
             self.events.setdefault(kind, []).append((int(time), texts))
         self.pages = self.events["page"]
         for _, (title, _value, *details) in self.pages:
-            for shown in (title, *details):
-                assert len(shown) <= MAX_LINE or shown in LONG_OK, f"too long: {shown!r}"
+            check_page("", title, details, self.width)
         self.asleep = self.events["asleep"][0][0]
         self.sectors = self.events["sectors"][0][0]
         self.name = self.events["name"][0][1][0]

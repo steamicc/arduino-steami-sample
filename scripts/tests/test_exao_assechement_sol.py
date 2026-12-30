@@ -16,6 +16,7 @@ import tempfile
 from pathlib import Path
 
 import pytest
+from ecran import NARROW, WIDE, check_page
 
 HERE = Path(__file__).resolve().parent
 NATIVE = HERE / "natifs"
@@ -113,7 +114,10 @@ def run(seconds, *events, before=(), step_ms=0, **settings) -> Run:
     for at, *event in events:
         name, value = event if len(event) == 2 else ("press", event[0])
         lines.append(f"{at}\t{name}\t{value}")
-    return Run(call("scenario", "\n".join(lines) + "\n", settings))
+    result = Run(call("scenario", "\n".join(lines) + "\n", settings))
+    for _, (title, _value, *details) in result.pages:
+        check_page("assechement-sol", title, details, dict(before).get("width", WIDE))
+    return result
 
 
 def file(*lines):
@@ -383,14 +387,16 @@ def test_the_longest_lines_fit_for_the_days_told(period, days):
 
 
 def test_the_small_screen_cuts_nothing():
-    # It draws 13 characters of a title or of a last line, 14 of the line above.
-    small = [("width", 128)]
+    # run() refuses the texts that would be cut.
+    small = [("width", NARROW)]
     resumed = run(60, before=[*small, *file(HEADER, "600;0;45.3;20.0;50.6")])
     assert any(page[2:] == ["Reprise : 30 s", "A : attendre"] for _, page in resumed.pages)
     absent = run(60, (40, "A"), before=[*small, ("probe", 0), ("temperature", -5.8)])
     assert absent.last == ["Sonde absente", "--", "Air : -10.5 °C", "0 min"]
-    for _, page in resumed.pages[2:] + absent.pages[2:]:  # after those of suivi.cpp
-        assert len(page[0]) <= 13 and len(page[3]) <= 13, page
+    lost = run(200, (30, "A"), before=[*small, *file(HEADER), ("writes_left", 0)], PERIODE_S=5)
+    assert any(page[2:] == ["Écriture", "refusée"] for _, page in lost.pages)
+    other = run(20, before=[*small, *file("autre;fichier", "1;2")])
+    assert other.pages[-1][1] == ["Autre fichier", "?", "B : effacer", "A : continuer"]
 
 
 # --- the instructions

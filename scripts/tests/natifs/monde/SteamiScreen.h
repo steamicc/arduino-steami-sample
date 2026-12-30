@@ -12,9 +12,9 @@ class SteamiScreen {
   bool begin() { return true; }
   void clear() { _page.clear(); }
   void title(const char* text) { _page = text; }
-  int width() { return 240; }
+  int width() { return World::call(&Hooks::width); }
   void value(const char* text, const char* unit, SteamiAt, const char*, int, int, int yOffset) {
-    if (yOffset != 0) abort();  // on 240 px, the usual place
+    if (yOffset != (width() < 200 ? -10 : 0)) abort();  // the unit would touch the details
     value(text, unit);
   }
   void value(const char* text, const char* unit = nullptr) {

@@ -15,6 +15,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from ecran import WIDE, check_page
+
 HERE = Path(__file__).resolve().parent
 NATIVE = HERE / "natifs"
 EXAO = HERE.parents[1] / "examples" / "exao"
@@ -23,8 +25,6 @@ FLAGS = ["-std=gnu++17", "-Wall", "-Wextra", "-Werror", "-g"]
 SANITIZERS = ["-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
 
 HAS_COMPILER = shutil.which("g++") is not None
-MAX_LINE = 14  # characters per title or subtitle line: whole on 240 px and on 128 px
-LONG_OK = ("A : sans fichier",)  # page « Autre fichier » of releve.cpp
 
 
 @functools.lru_cache(maxsize=None)
@@ -70,6 +70,7 @@ class World:
         self.limit_ms = limit_ms
         self.unplugged = unplugged
         self.distance = distance
+        self.width = WIDE  # of the screen, in px
         self.disk = True
         self.disk_fails = False
         self.chip = True
@@ -88,6 +89,7 @@ class World:
 
         text = [
             f"limit {self.limit_ms}",
+            f"width {self.width}",
             f"search {self.search_ms}",
             f"show {numbers(self.show_ms)}",
             f"write {self.write_ms}",
@@ -122,17 +124,13 @@ class World:
             key, *fields = line.split("\t")
             if key == "page":
                 self.pages.append((int(fields[0]), fields[1:]))
-                self.check_width(fields[1:])
+                title, _, *details = fields[1:]
+                check_page("", title, details, self.width)
             elif key == "reads":
                 self.blocked_reads = int(fields[0])
             else:
                 self.name = fields[0]
         return self
-
-    @staticmethod
-    def check_width(page: list[str]) -> None:
-        for text in [page[0], *page[2:]]:  # page[1] is the big value
-            assert len(text) <= MAX_LINE or text in LONG_OK, f"too long: {text!r}"
 
     def rows(self) -> list[list[str]]:
         return [line.split(";") for line in self.lines[1:] if line]

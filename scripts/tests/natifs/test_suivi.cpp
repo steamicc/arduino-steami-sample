@@ -523,6 +523,18 @@ TEST(a_lost_line_is_told_on_the_screen) {
   }
 }
 
+// On 128 px (V1a, V1b), "Écriture refusée" is cut on one line.
+TEST(a_lost_line_is_told_on_two_lines_on_the_small_screen) {
+  screen.size = 128;
+  open();
+  press();
+  Disk::writesLeft = 0;
+  recorder.record("1;0");
+  for (int i = 1; i < 10; i++) nextLine("1;" + N(i));
+  recorder.record("1;1");
+  EQUAL(join(screen.shown.back()), S("Relevé|1|Écriture|refusée"));
+}
+
 // --- full file ---
 
 static std::string fullPage(const std::string& lost) {

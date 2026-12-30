@@ -98,6 +98,10 @@ class Recorder {
   // est effacée et redessinée par le croquis.
   void setDark(bool dark) { _dark = dark; }
 
+  // Écran de 128 px (V1a, V1b) : le titre et la dernière ligne y sont coupés après 13
+  // caractères.
+  bool smallScreen() { return _screen.width() < 200; }
+
   // Montre un message, sauf si la page est noire : titre, valeur (unité facultative),
   // deux détails au plus.
   void message(const char* title, const char* value, const char* unit, const char* detail1,

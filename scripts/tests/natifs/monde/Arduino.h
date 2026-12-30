@@ -25,6 +25,7 @@ struct Hooks {
   int (*pressed)(int button);
   int (*held)(int button);
   int (*pin_low)();
+  int (*width)();  // of the screen, in px
   void (*page)(const char* texts);
   void (*print)(const char* text);
   int (*file_name)(const char* name);

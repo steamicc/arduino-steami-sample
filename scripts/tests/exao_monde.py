@@ -18,6 +18,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from ecran import WIDE, check_page
+
 HERE = Path(__file__).resolve().parent
 NATIVE = HERE / "natifs" / "monde"
 EXAO = HERE.parents[1] / "examples" / "exao"
@@ -32,8 +34,6 @@ FLAGS = [
     "-fvisibility=hidden", "-fno-gnu-unique", "-fsanitize=undefined", "-fno-sanitize-recover=all",
 ]  # fmt: skip
 
-MAX_LINE = 14  # characters per title or subtitle line: whole on 240 px and on 128 px
-LONG_OK = ("A : sans fichier",)  # page « Autre fichier » of releve.cpp
 BUTTONS = ("", "A", "B", "MENU", "UP", "DOWN", "LEFT", "RIGHT")
 
 INT, UINT, TEXT, REAL = ctypes.c_int, ctypes.c_uint32, ctypes.c_char_p, ctypes.c_double
@@ -43,6 +43,7 @@ HOOKS = {  # result, then arguments: as struct Hooks in natifs/monde/Arduino.h
     "pressed": (INT, INT),
     "held": (INT, INT),
     "pin_low": (INT,),
+    "width": (INT,),
     "page": (None, TEXT),
     "print": (None, TEXT),
     "file_name": (INT, TEXT),
@@ -127,6 +128,7 @@ class World:
         self.events = sorted(events)  # (ms, button)
         self.tap_ms = 100  # how long A stays down
         self.limit_ms = limit_ms
+        self.screen_px = WIDE
         self.pages = []  # (time, texts)
         self.show_ms = 0
         self.console = []
@@ -138,6 +140,7 @@ class World:
         self.asleep = 0  # longest time without a read of A
 
     def run(self, sketch: str, settings=()) -> World:
+        self.sketch = sketch
         self.presses = [at for at, button in self.events if button == "A"]
         over, errors = ctypes.c_int(0), []
 
@@ -206,10 +209,12 @@ class World:
         self._a_is_read()
         return any(at <= self.now < at + self.tap_ms for at in self.presses)
 
+    def width(self):
+        return self.screen_px
+
     def page(self, texts):
         page = texts.decode().split("\t")
-        for text in [page[0], *page[2:]]:  # page[1] is the big value
-            assert len(text) <= MAX_LINE or text in LONG_OK, f"too long: {text!r}"
+        check_page(self.sketch, page[0], page[2:], self.screen_px)  # page[1] is the big value
         self.pages.append((self.now, page))
         self.advance(self.show_ms)
 

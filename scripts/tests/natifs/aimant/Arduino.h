@@ -13,6 +13,7 @@ struct World {
   // The time 0: millis() passes its limit (2^32) 20 s later, in every run.
   static constexpr uint64_t ZERO = (1ULL << 32) - 20000;
   static inline long limit = 60000;
+  static inline int width = 240;      // of the screen, in px
   static inline long searchMs = 0;    // first search of the Jacdac bus
   static inline long showBefore = 0;  // duration of show(), before and after its date is taken
   static inline long showAfter = 0;

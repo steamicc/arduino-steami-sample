@@ -11,6 +11,7 @@ import random
 import re
 
 import pytest
+from ecran import NARROW
 from exao_monde import (
     FOREVER,
     HAS_COMPILER,
@@ -669,6 +670,16 @@ def test_a_full_file_is_told_and_the_watering_goes_on(soil, doses):
     assert "fichier plein" in world.pages[-1][1]
     assert world.pages[-1][1][0] == "Arrosage"  # the page of releve.py is replaced
     assert (len(world.runs) >= doses) if doses else (world.runs == [])
+
+
+def test_nothing_is_cut_on_the_small_screen():
+    # World.page() refuses the texts that would be cut.
+    world = dry(events=[(1000, "A"), (5000, "A")])
+    world.screen_px = NARROW
+    world.lines = ["autre;fichier"]
+    run(world)
+    assert world.pages[0][1] == ["Autre fichier", "?", "B : effacer", "A : continuer"]
+    assert "Pompe : marche" in world.page_at(world.runs[0][0] + 100)
 
 
 def test_the_announced_duration_fits_in_one_file():

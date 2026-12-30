@@ -215,7 +215,7 @@ bool bornes(const int* instants, const int* valeurs, int n, int& debut, int& fin
   return fin - debut >= MESURES_MONTEE;  // sinon trop court : main retirée, carton poussé
 }
 
-// 14 caractères au plus par ligne de détail, pour l'écran rond.
+// 14 caractères au plus par ligne de détail, 13 sur la dernière (écran de 128 px).
 void afficher(const char* valeur, const char* detail1, const char* detail2 = nullptr,
               const char* unite = nullptr) {
   ecran.clear();

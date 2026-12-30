@@ -7,6 +7,7 @@
 class SteamiScreen {
  public:
   bool begin() { return true; }
+  int width() { return World::width; }
   void clear() { _page.clear(); }
   void title(const char* text) { add(text); }
   void value(const char* text, const char* unit = nullptr) {
