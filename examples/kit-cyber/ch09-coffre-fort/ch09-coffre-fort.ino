@@ -4,53 +4,38 @@
 // Jumeau du programme MicroPython ch09-coffre-fort de micropython-steami-sample :
 // https://github.com/steamicc/micropython-steami-sample/tree/main/examples/kit-cyber/ch09-coffre-fort
 //
-// Carte coffre-fort : un servomoteur sur P10 joue le verrou. Au démarrage, le verrou est fermé
-// (servo à -90°) et l'écran affiche « fermé ». La carte ne garde plus le mot de passe mais son
-// empreinte (`77323989`, celle de `password`). Chaque chaîne reçue est comparée à cette
-// empreinte : si elle est identique, le servo passe à 0° (verrou ouvert) et l'écran affiche
-// « ouvert ». Avec le croquis du chapitre 7 sur l'émettrice, qui envoie le mot de passe en
-// clair, le coffre reste fermé. Le verrou ne se referme pas seul : appuyer sur RESET pour le
-// refermer. Les angles sont ceux du bloc de servo (de -90° à 90°), le livret donne 0° et 90°
-// pour la micro:bit. L'écran affiche aussi le titre « Coffre-fort » et le nom radio de la
-// carte, avec les icônes d'activité radio en haut.
-//
-// Câblage du servomoteur : fil rouge sur 3V, fil noir sur GND, fil jaune sur P10.
-//
-// Le servo passe par la bibliothèque Servo du cœur STM32 (50 Hz), avec la même largeur
-// d'impulsion que le programme MicroPython : 0,6 ms à -90° jusqu'à 2,5 ms à 90°, soit 1,55 ms
-// à 0°.
+// Carte coffre-fort : un servomoteur, sur la sortie 1 du module Jacdac Servo, joue le verrou.
+// Au démarrage, le verrou est fermé (servo à 0°) et l'écran affiche « fermé ». La carte ne
+// garde plus le mot de passe mais son empreinte (`77323989`, celle de `password`). Chaque
+// chaîne reçue est comparée à cette empreinte : si elle est identique, le servo passe à 90°
+// (verrou ouvert) et l'écran affiche « ouvert ». Avec le croquis du chapitre 7 sur l'émettrice,
+// qui envoie le mot de passe en clair, le coffre reste fermé. Le verrou ne se referme pas
+// seul : appuyer sur RESET pour le refermer. Les angles sont ceux du livret : 0° et 90°.
+// L'écran affiche aussi le titre « Coffre-fort » et le nom radio de la carte, avec les icônes
+// d'activité radio en haut.
 //
 // Se joue avec la carte émettrice de ce chapitre, en Arduino ou en MicroPython.
 //
-// Matériel : deux cartes STeaMi (coffre-fort et émettrice) et un servomoteur.
+// Matériel : deux cartes STeaMi (coffre-fort et émettrice), les modules Servo et Power du kit
+// Jacdac B de KittenBot et un servomoteur.
+//
+// Branchement : les deux modules sur le connecteur Jacdac de la carte, le servomoteur sur la
+// sortie 1 du module Servo, le chargeur sur le module Power. Le connecteur de la carte ne fournit
+// pas assez de courant pour un servomoteur.
 
 #include <STeaMi.h>
-#include <Servo.h>
+#include <SteamiJacdac.h>
 #include <SteamiRadio.h>
 
 const uint8_t GROUPE = 0;
 const char* const EMPREINTE = "77323989";
-const int FERME = -90;
-const int OUVERT = 0;
+const int FERME = 0;  // angles du verrou, en degrés
+const int OUVERT = 90;
 
 SteamiScreen ecran;
 SteamiRadio radio;
-Servo servo;
+JacdacServo servo(0, 1);  // premier module Servo, sortie 1
 bool pret = false;
-
-// Largeur de l'impulsion, en µs, pour un angle de -90° à 90° (0,6 ms à 2,5 ms), comme le bloc de servo.
-int impulsion(int angle) {
-  return 1550 + constrain(angle, -90, 90) * 950 / 90;
-}
-
-// Oriente le servo ; le premier appel le branche avec la bonne impulsion.
-void tourner(int angle) {
-  if (servo.attached()) {
-    servo.writeMicroseconds(impulsion(angle));
-  } else {
-    servo.attach(P10, 600, 2500, impulsion(angle));
-  }
-}
 
 // Redessine l'écran : le rôle, le nom radio de la carte et l'état du verrou.
 void afficher(const char* etat) {
@@ -71,7 +56,7 @@ void setup() {
   }
   radio.setGroup(GROUPE);
 
-  tourner(FERME);
+  servo.setAngle(FERME);
   afficher("fermé");
   radio.showActivity(ecran);
   pret = true;
@@ -86,7 +71,7 @@ void loop() {
   while (radio.receive(recu)) {
     // Genre 0 : une chaîne ; les valeurs (genres 1 à 3) ne concernent pas ce programme.
     if (recu.kind == 0 && recu.value == EMPREINTE) {
-      tourner(OUVERT);
+      servo.setAngle(OUVERT);
       afficher("ouvert");
     }
   }
