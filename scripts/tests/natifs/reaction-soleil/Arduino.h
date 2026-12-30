@@ -25,6 +25,7 @@ struct World {
 struct Console {
   void begin(unsigned long) {}
   void println(const char* text) { World::trace("serial", text); }
+  void flush() {}
 };
 inline Console Serial;
 

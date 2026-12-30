@@ -79,6 +79,7 @@ class String : public std::string {
 struct FakeSerial {
   void begin(long) {}
   void println(const char* text) { World::call(&Hooks::print, text); }
+  void flush() {}
 };
 inline FakeSerial Serial;
 

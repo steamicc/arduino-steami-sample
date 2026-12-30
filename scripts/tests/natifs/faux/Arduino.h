@@ -30,8 +30,13 @@ inline void delay(uint32_t ms) {
 
 struct FakeSerial {
   std::string out;
+  static inline bool sending = false;  // a line may still be on its way to the DAPLink
   void begin(uint32_t) {}
-  void println(const char* text) { out += std::string(text) + "\n"; }
+  void println(const char* text) {
+    out += std::string(text) + "\n";
+    sending = true;
+  }
+  void flush() { sending = false; }
 };
 inline FakeSerial Serial;
 

@@ -41,6 +41,9 @@ static void stop(const char* message) {
 // Écrit la ligne et l'ajoute au fichier.
 static void logLine(const char* line) {
   Serial.println(line);
+  // Le DAPLink fait aussi passer la console, et peut perdre des caractères pendant une
+  // écriture du fichier : attendre la fin de l'envoi.
+  Serial.flush();
   if (flash.writeLine(line) != strlen(line) + 1) {
     Serial.println("Écriture impossible (flash pleine ?).");
   }

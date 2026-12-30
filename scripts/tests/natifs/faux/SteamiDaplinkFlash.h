@@ -6,7 +6,9 @@
 
 class SteamiDaplinkFlash {
  public:
-  explicit SteamiDaplinkFlash(SteamiDaplinkBridge&) {}
+  explicit SteamiDaplinkFlash(SteamiDaplinkBridge&) {
+    if (FakeSerial::sending) Disk::overlaps++;
+  }
 
   bool setFilename(const char* name, const char* ext) {
     if (Disk::nameRefused || !Disk::answers()) return false;

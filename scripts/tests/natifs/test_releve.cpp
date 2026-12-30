@@ -36,6 +36,18 @@ static std::string numberedRows(int n) {
   return all;
 }
 
+// --- console ---
+
+// The DAPLink loses characters of the console when the bridge interrupts it (57 lines out of 72
+// on a V1c, on 2026-12-30): a line must be sent before the exchange starts.
+TEST(the_console_is_sent_before_any_exchange_with_the_disk) {
+  CHECK(open());
+  CHECK(recorder.record("1;312"));
+  CHECK(recorder.record("2;298"));
+  EQUAL(recorder.recordAll(100, numbered), 100);
+  EQUAL(Disk::overlaps, 0);
+}
+
 // --- opening ---
 
 TEST(opens_the_named_file_and_writes_the_header_once) {
