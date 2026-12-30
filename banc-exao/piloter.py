@@ -518,10 +518,50 @@ def etape_televerser(a):
          fichier.count(';1;'), 'doses')
 
 
+# --- Caractères perdus par la console ---------------------------------------------------------
+
+
+def bilan_pertes(recues, attendues):
+    """{mode: (lignes, lignes touchées, caractères perdus)} ; une ligne en trop ou changée est un échec."""
+    exiger(len(recues) == len(attendues), f'{len(recues)} lignes reçues, {len(attendues)} attendues')
+    bilan = {}
+    for c, f in zip(recues, attendues):
+        reste = iter(f)
+        exiger(all(x in reste for x in c), f'attendu {f!r}, reçu {c!r}')
+        if c != f:
+            dire(f'PERTE reçu {c!r}, attendu {f!r}')
+        n, touchees, perdus = bilan.get(f[0], (0, 0, 0))
+        bilan[f[0]] = (n + 1, touchees + (c != f), perdus + len(f) - len(c))
+    return bilan
+
+
+def etape_pertes(a):
+    """S : écriture juste après println() ; A : Serial.flush() d'abord."""
+    exiger(SAUVE_INFO.exists(), 'faire d’abord l’étape sauver')
+    c = a.carte
+    c.flasher(BIN / 'pertes.bin')
+    c.relancer()
+    c.attendre('DEBUT|ERREUR', 30)
+    c.attendre('FIN|ERREUR', 180)
+    exiger(not any('ERREUR' in t for _, t in c.lignes), 'le croquis n’a pas pu écrire')
+    textes = [t for _, t in c.lignes]
+    debut = textes.index('DEBUT')
+    fin = next(i for i in range(debut, len(textes)) if textes[i].startswith('FIN'))
+    dire('écritures refusées :', textes[fin][4:])
+    attendues = [f'{"SA"[s % 2]};{s};{i:03d};lumiere;oui;300' for s in range(4) for i in range(60)]
+    for mode, (n, touchees, perdus) in bilan_pertes(textes[debut + 1:fin], attendues).items():
+        dire({'S': 'sans attente', 'A': 'avec Serial.flush()'}[mode], ':', touchees, 'lignes touchées sur', n,
+             ',', perdus, 'caractères perdus')
+    python(c, a.firmware)
+    nom, contenu = lire_fichier(c)
+    exiger(contenu == '\n'.join(attendues) + '\n', f'{nom} n’est pas entier')
+    dire(nom, ': entier,', len(contenu), 'octets')
+
+
 def main():
     global JOURNAL
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    p.add_argument('etape', choices=['sauver', 'fichiers', 'arrosage', 'televerser', 'rendre'])
+    p.add_argument('etape', choices=['sauver', 'fichiers', 'arrosage', 'televerser', 'pertes', 'rendre'])
     p.add_argument('--carte', required=True)
     p.add_argument('--emulateur')
     p.add_argument('--firmware', required=True, type=Path, help='steami-micropython-firmware-v0.97.1.bin')
