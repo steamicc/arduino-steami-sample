@@ -173,11 +173,15 @@ void attendreLaCle() {
   }
 }
 
-void ouvrir() {
+void afficherOuvert() {
   ecran.clear();
   ecran.face(SteamiFace::HAPPY, STEAMI_GREEN);
   ecran.subtitle("OUVERT !", STEAMI_GREEN);
   ecran.show();
+}
+
+void ouvrir() {
+  afficherOuvert();
   for (int i = 0; i < 8; i++) {  // la mélodie, deux fois
     anneauMolette(i, 0, 255, 0);
     tone(SPEAKER, MELODIE[i % 4], 120);
@@ -201,6 +205,9 @@ void loop() {
   attendreLaCle();
   ouvrir();
   while (!molette.wasPressed()) {  // un appui relance une partie
+    if (attendreMolette()) {
+      afficherOuvert();
+    }
     delay(50);
   }
 }

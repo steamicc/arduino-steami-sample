@@ -155,6 +155,9 @@ void loop() {
   tone(SPEAKER, 150, 600);
   afficher(manche - 1, "Perdu ! Appuyer");  // les manches réussies
   while (!molette.wasPressed()) {
+    if (attendreMolette()) {
+      afficher(manche - 1, "Perdu ! Appuyer");
+    }
     delay(50);
   }
 }
