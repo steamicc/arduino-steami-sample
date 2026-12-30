@@ -7,11 +7,17 @@
 // Carte Mallory du chapitre 14. Elle se comporte comme le serveur du chapitre 14, avec son propre
 // couple de clés, et se fait passer pour lui : au démarrage, elle envoie 10 fois son certificat
 // `SRV;n e` dans des requêtes `SCERTIFICAT`, puis répond aussi à chaque `CCERTIFICAT`. Le client
-// garde le premier certificat reçu : la carte malveillante l'emporte à coup sûr si le client
-// démarre pendant qu'elle envoie ses 10 certificats (l'icône d'envoi reste visible) ; après, ses
-// réponses et celles du vrai serveur arrivent dans un ordre qui dépend du hasard. Quand elle
-// l'emporte, le mot de passe du client arrive chiffré avec la clé de Mallory, et `CMDP_SET` le
-// fait défiler sur son écran. Le vrai serveur ne comprend plus rien.
+// garde le premier certificat reçu. Quand c'est celui de Mallory, le mot de passe du client arrive
+// chiffré avec la clé de Mallory, et `CMDP_SET` le fait défiler sur son écran. Le vrai serveur ne
+// comprend plus rien.
+//
+// Pour que l'attaque réussisse jusqu'au bout, démarrer la carte malveillante seule, attendre
+// qu'elle ait envoyé ses 10 certificats (environ 14 s, l'icône d'envoi reste visible), puis
+// démarrer le client, et le vrai serveur en dernier. Si le client démarre pendant cette rafale, il
+// garde bien le certificat de Mallory, mais elle n'écoute pas quand elle envoie et peut manquer la
+// clé du client : elle lit alors le mot de passe sans pouvoir répondre, et le client n'affiche pas
+// « MDP SAUVEGARDE ». Après la rafale, si le vrai serveur est déjà allumé, les réponses des deux
+// cartes arrivent dans un ordre qui dépend du hasard.
 //
 // Le certificat est un texte plat, `SRV;n e` : l'identité `SRV`, un point-virgule, puis la clé
 // publique (les deux nombres `n` et `e` séparés par une espace). Il se lit avec
@@ -23,8 +29,9 @@
 // caractères au plus). L'écran affiche le titre « Malveillante » et le nom radio de la carte,
 // avec les icônes d'activité radio en haut.
 //
-// Un envoi bloque la carte environ 1,2 s par certificat (2 trames), et jusqu'à 3 s de plus si
-// d'autres cartes émettent : les 10 certificats du démarrage prennent donc au moins 12 s.
+// Un envoi bloque la carte environ 1,3 s par certificat (2 trames), et jusqu'à 3 s de plus si
+// d'autres cartes émettent. Les 10 certificats du démarrage prennent environ 14 s si elle est seule
+// (mesuré sur V1c), jusqu'à 16 s avec le serveur et le client.
 //
 // Se joue avec le client (`ch14-client`) et le serveur (`ch14-serveur`) du chapitre 14, en
 // Arduino ou en MicroPython : mêmes noms de requêtes, même groupe, mêmes textes de clé, de

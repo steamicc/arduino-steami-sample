@@ -15,9 +15,10 @@
 // Un autre texte injecté donne une autre action : une instruction par ligne, comme en Python
 // (le serveur Arduino reconnaît `face`, `show` et `clear`, voir calculatrice.h).
 //
-// Un envoi bloque la carte environ 0,6 s par trame, et jusqu'à 3 s de plus si d'autres cartes
-// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le
-// dernier test), pas « est appuyé ».
+// Un envoi bloque la carte environ 0,7 s pour un message de 22 octets au plus, puis 0,6 s par
+// tranche de 22 octets en plus (mesuré sur V1b et V1c), et jusqu'à 3 s de plus si d'autres cartes
+// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le dernier test), pas
+// « est appuyé ».
 //
 // Se joue avec le serveur du chapitre 10 (et du chapitre 12, qui refuse l'injection), en Arduino
 // ou en MicroPython : mêmes noms de requêtes, même groupe, même texte.

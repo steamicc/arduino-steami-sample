@@ -15,9 +15,10 @@
 // steamiCaesar() de la bibliothèque STeaMi donne le même texte que le bloc de César et que
 // l'aide du programme MicroPython : une carte Arduino et une carte MicroPython se comprennent.
 //
-// Un envoi bloque la carte environ 0,6 s par trame, et jusqu'à 3 s de plus si d'autres cartes
-// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le
-// dernier test), pas « est appuyé ».
+// Un envoi bloque la carte environ 0,7 s pour un message de 22 octets au plus, puis 0,6 s par
+// tranche de 22 octets en plus (mesuré sur V1b et V1c), et jusqu'à 3 s de plus si d'autres cartes
+// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le dernier test), pas
+// « est appuyé ».
 //
 // Matériel : trois cartes STeaMi (client, serveur et malveillante). Bibliothèque STeaMi 0.75.0
 // ou plus récente (SteamiScreen::scroll).

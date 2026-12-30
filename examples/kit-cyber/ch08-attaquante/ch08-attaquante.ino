@@ -7,15 +7,15 @@
 // Carte attaquante : attaque par dictionnaire. Au démarrage, elle envoie par radio, l'un après
 // l'autre, les 50 mots de passe courants du dictionnaire du livret (de `123456` à `1q2w3e4r`),
 // avec une pause de 50 ms entre deux envois. La carte coffre-fort du chapitre 7 s'ouvre dès
-// qu'un mot est le bon (`password`, le huitième). L'écran affiche le titre « Attaquante » et le
-// nom radio de la carte, avec les icônes d'activité radio en haut, puis « terminé » après le
-// dernier mot.
+// qu'un mot est le bon (`password`, le huitième) : environ 6 s après le début de l'attaque, sans
+// attendre la fin de l'envoi. L'écran affiche le titre « Attaquante » et le nom radio de la carte,
+// avec les icônes d'activité radio en haut, puis « terminé » après le dernier mot.
 //
-// Durée : un envoi bloque la carte environ 0,6 s par trame (un mot court tient dans une trame),
-// et jusqu'à 3 s de plus si d'autres cartes émettent. Sans autre émetteur, l'attaque
-// des 50 mots dure environ 35 s, bien plus que sur micro:bit où elle prenait quelques
-// secondes. Le dictionnaire est gardé en entier, comme dans le livret : pour un essai plus
-// court, retirer des mots de la liste, ou mettre le bon mot de passe en tête.
+// Durée : un envoi bloque la carte environ 0,7 s pour un mot court (une trame radio), et
+// jusqu'à 3 s de plus si d'autres cartes émettent. Sans autre émetteur, l'attaque des 50 mots dure
+// environ 39 s (mesuré sur V1c), bien plus que sur micro:bit où elle prenait quelques secondes. Le
+// dictionnaire est gardé en entier, comme dans le livret : pour un essai plus court, retirer des
+// mots de la liste, ou mettre le bon mot de passe en tête.
 //
 // Se joue avec la carte coffre-fort du chapitre 7, en Arduino ou en MicroPython.
 //

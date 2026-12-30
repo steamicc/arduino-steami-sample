@@ -13,6 +13,10 @@
 // certificat) et la carte attend le bon. Un certificat mal formé est refusé de même. Le reste est
 // le client du chapitre 14 (boutons A et B, `CMDP_SET` et `CMDP_GET`).
 //
+// Même pendant que la carte malveillante envoie ses 10 certificats, celui du vrai serveur arrive
+// en général 3 à 7 s après le démarrage du client. Le client ne demande le certificat qu'une fois,
+// au démarrage : si cette demande se perd dans la rafale, appuyer sur RESET pour la renvoyer.
+//
 // Le certificat est un texte plat : `SRV;n e` avant la validation, `SRV;n e;signature` après
 // (l'identité `SRV`, la clé publique en deux nombres séparés par une espace, puis la signature de
 // la CA). Il se découpe sur le point-virgule et la clé se lit avec `steamiKeyFromText`, sans
@@ -24,9 +28,10 @@
 // passe de 10 caractères au plus). L'écran affiche le titre « Client » et le nom radio de la
 // carte, avec les icônes d'activité radio en haut.
 //
-// Un envoi bloque la carte environ 0,6 s par trame, et jusqu'à 3 s de plus si d'autres cartes
-// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le
-// dernier test), pas « est appuyé ».
+// Un envoi bloque la carte environ 0,7 s pour un message de 22 octets au plus, puis 0,6 s par
+// tranche de 22 octets en plus (mesuré sur V1b et V1c), et jusqu'à 3 s de plus si d'autres cartes
+// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le dernier test), pas
+// « est appuyé ».
 //
 // Se joue avec la CA et le serveur du chapitre 15, en Arduino ou en MicroPython : mêmes noms de
 // requêtes, même groupe, mêmes textes de clé, de certificat et de chiffre.

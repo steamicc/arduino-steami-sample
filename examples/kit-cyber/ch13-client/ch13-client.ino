@@ -23,9 +23,10 @@
 // que les blocs et que le programme MicroPython. L'écran affiche le titre « Client » et le nom
 // radio de la carte, avec les icônes d'activité radio en haut.
 //
-// Un envoi bloque la carte environ 0,6 s par trame, et jusqu'à 3 s de plus si d'autres cartes
-// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le
-// dernier test), pas « est appuyé ».
+// Un envoi bloque la carte environ 0,7 s pour un message de 22 octets au plus, puis 0,6 s par
+// tranche de 22 octets en plus (mesuré sur V1b et V1c), et jusqu'à 3 s de plus si d'autres cartes
+// émettent : le croquis teste « a été appuyé » (le bouton appuyé depuis le dernier test), pas
+// « est appuyé ».
 //
 // Se joue avec le serveur du chapitre 13 (`ch13-serveur`), en Arduino ou en MicroPython :
 // mêmes noms de requêtes, même groupe, mêmes textes de clé et de chiffre.
