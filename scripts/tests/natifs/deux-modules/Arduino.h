@@ -24,6 +24,7 @@ using Steps = std::vector<std::pair<long, float>>;
 struct World {
   static inline long beforeWrap = 20000;  // millis() passes its limit (2^32) that long after 0
   static inline long limit = 60000;
+  static inline int width = 240;   // of the screen, in px
   static inline long showMs = 0;   // duration of show()
   static inline long readMs = 0;   // of the reading of a module
   static inline long asleep = 0;   // longest time without a read of A

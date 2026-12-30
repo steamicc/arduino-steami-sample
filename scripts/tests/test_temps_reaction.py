@@ -169,6 +169,14 @@ class TempsReactionTest(unittest.TestCase):
         self.assertIn("Lumière|--|A : démarrer|distrait : oui", run.texts("page"))
         self.assertIn(f"Lumière|{first} ms|1/5|distrait : oui", run.texts("page"))
 
+    def test_nothing_is_cut_on_the_small_screen(self) -> None:
+        # Run() refuses the texts that would be cut.
+        presses = ["press=100:A", "press=200:UP", "press=300:A"]
+        run = self.go("width=128", *presses, *FIVE, file="autre;fichier\n")
+        self.assertEqual(run.texts("page")[0], "Autre fichier|?|B : effacer|A : continuer")
+        self.assertIn("Son|--|A : démarrer|distrait non", run.texts("page"))
+        self.assertIn("Son|--|A : démarrer|distrait oui", run.texts("page"))
+
     def test_without_disk_the_counter_stays_with_a_short_note(self) -> None:
         run = self.go("press=2500:A", "disk=0", *FIVE)
         self.assertEqual(run.file, "")

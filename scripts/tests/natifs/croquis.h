@@ -70,6 +70,12 @@ inline World::Event B(double at) {
   return {at, [] { boutons.press(SteamiButton::B); }};
 }
 
+// The texts of releve.cpp, of suivi.cpp and of these sketches that 128 px replaces by shorter ones.
+inline bool wideOnly(const std::string& text) {
+  return text == "A : sans fichier" || text == "Enregistrement" || text == "Écriture refusée" ||
+         text == "Non enregistré" || text == "Capteur absent" || text.rfind("Reprise : ", 0) == 0;
+}
+
 // Runs the sketch until a time. stepMs: each delay() lasts at least this, to go faster.
 inline void run(double seconds, std::vector<World::Event> events, uint32_t stepMs = 0) {
   World::start = Clock::ms;
@@ -79,17 +85,17 @@ inline void run(double seconds, std::vector<World::Event> events, uint32_t stepM
   Clock::onDelay = World::tick;
   boutons.onCall = World::tick;
   ecran.onShow = [] {
-    // The characters of a line, whole on the round screen; two pages of the modules are longer.
-    // On 128 px, the title and the last line are cut after 13: the circle is narrower there.
+    // The same rule as ../ecran.py. On 128 px, a title or a last line is cut after 13 characters,
+    // the lines between them after 14. Every page is checked for 128 px, except the texts that the
+    // sketch keeps for 240 px, where they are whole.
     std::string texts;
     const Texts& page = ecran.shown.back();
     for (size_t i = 0; i < page.size(); i++) {
       size_t length = 0;
       for (const char c : page[i]) length += (c & 0xC0) != 0x80;
-      const bool narrow = ecran.width() < 200 && (i == 0 || i == page.size() - 1);
-      const size_t most = narrow ? 13 : 14;
-      if (length > most && page[i] != "A : sans fichier" && page[i] != "Écriture refusée")
-        fail(__LINE__, "too long: " + page[i]);
+      const size_t most = i == 0 || i == page.size() - 1 ? 13 : 14;
+      if (i != 1 && length > most && !(ecran.width() > 200 && wideOnly(page[i])))
+        fail(__LINE__, "cut on 128 px: " + page[i]);
       texts += (i > 0 ? "|" : "") + page[i];
       if (i == 1) texts += "|" + ecran.unit;
     }

@@ -6,6 +6,7 @@ held, and the page « Autre fichier ». The same recorder (releve.cpp) serves th
 from __future__ import annotations
 
 import pytest
+from ecran import NARROW
 from exao_aimant import HAS_COMPILER, World, program
 
 pytestmark = pytest.mark.skipif(not HAS_COMPILER, reason="g++ is not installed")
@@ -38,6 +39,16 @@ def start(sketch: str, lines: list[str], limit_ms: int = 25000, **buttons) -> Wo
 
 def results(world: World, sketch: str) -> list[list[str]]:
     return [page for page in world.shown() if page[1].endswith(UNITS[sketch])]
+
+
+@every_sketch
+def test_nothing_is_cut_on_the_small_screen(sketch) -> None:
+    # World.run() refuses the texts that would be cut.
+    world = start(sketch, OTHER, presses_b=[1000], presses=[3000], width=NARROW)
+    assert world.shown()[0] == ["Autre fichier", "?", "B : effacer", "A : continuer"]
+    assert results(world, sketch)
+    if sketch == "eolienne-levage":  # the only one that writes a whole series at once
+        assert ["Relevé", "100 %", "Écriture..."] in world.shown()
 
 
 @every_sketch

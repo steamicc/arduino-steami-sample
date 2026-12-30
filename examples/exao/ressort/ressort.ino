@@ -272,7 +272,7 @@ Periode periode(const int* ts, const int* ds, int n) {
   return resultat;
 }
 
-// 14 caractères au plus par ligne de détail, pour l'écran rond.
+// 14 caractères au plus par ligne de détail, 13 sur la dernière (écran de 128 px).
 void afficher(const char* valeur, const char* unite, const char* detail1,
               const char* detail2 = nullptr, const char* detail3 = nullptr) {
   ecran.clear();

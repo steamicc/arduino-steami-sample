@@ -41,12 +41,7 @@ def analyse(program):
 def play(program):
     def go(position, **scenario):
         scenario = {"presses": [1000], "screen_ms": 80, "write_ms": 300, "start": WRAP, **scenario}
-        result = run(program, position, **scenario)
-        for page in result.pages:
-            assert len(page) <= 5
-            for text in (page[0], *page[2:]):
-                assert len(text) <= 14, text  # cut by the round screen
-        return result
+        return run(program, position, **scenario)
 
     return go
 
@@ -253,9 +248,8 @@ def test_the_small_screen_has_a_short_title_and_a_higher_value(play) -> None:
     """On 128 px the whole title is cut, and the unit covers the first detail."""
     large, small = play(leaving), play(leaving, width=128)
     assert (large.shift, small.shift) == (0, -10)
-    # The pages of releve ("Relevé") are the same.
-    titles = {"Position-temps": "Position"}
-    assert small.pages == [[titles.get(page[0], page[0]), *page[1:]] for page in large.pages]
+    texts = {"Position-temps": "Position", "Enregistrement": "Écriture..."}
+    assert small.pages == [[texts.get(text, text) for text in page] for page in large.pages]
     assert large.pages != small.pages
 
 

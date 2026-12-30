@@ -76,14 +76,18 @@ struct Reglages {
 };
 Reglages reglages = {true, false};
 
-// Le signal est dans le titre, la distraction sur la dernière ligne (14 caractères au
-// plus).
+// Le signal est dans le titre, la distraction sur la dernière ligne. L'écran de 128 px
+// (V1a, V1b) la coupe après 13 caractères : sans les deux-points.
 void afficher(const Reglages& serie, const char* valeur, const char* detail,
               const char* unite = nullptr) {
+  const char* distraction = serie.distraction ? "distrait : oui" : "distrait : non";
+  if (ecran.width() < 200) {
+    distraction = serie.distraction ? "distrait oui" : "distrait non";
+  }
   ecran.clear();
   ecran.title(serie.son ? "Son" : "Lumière");
   ecran.value(valeur, unite);
-  ecran.subtitle(detail, serie.distraction ? "distrait : oui" : "distrait : non");
+  ecran.subtitle(detail, distraction);
   ecran.show();
 }
 

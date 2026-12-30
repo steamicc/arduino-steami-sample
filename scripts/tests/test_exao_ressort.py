@@ -11,6 +11,7 @@ import random
 import shutil
 
 import pytest
+from ecran import NARROW
 from exao_mouvement import PERIOD_MS, Calculation, build, run
 
 pytestmark = pytest.mark.skipif(not shutil.which("g++"), reason="g++ is not installed")
@@ -41,12 +42,7 @@ def period(program):
 def play(program):
     def go(position, **scenario):
         scenario = {"presses": [1000], "screen_ms": 80, "write_ms": 300, "start": WRAP, **scenario}
-        result = run(program, position, **scenario)
-        for page in result.pages:
-            assert len(page) <= 5
-            for text in (page[0], *page[2:]):
-                assert len(text) <= 14, text  # cut by the round screen
-        return result
+        return run(program, position, **scenario)
 
     return go
 
@@ -265,6 +261,13 @@ def test_the_smallest_series(play) -> None:
         sizes.append(len(result.rows()))
         assert result.pages[-1][2] == ("Pas assez" if sizes[-1] else "Série courte")
     assert min(size for size in sizes if size) == 10 and 0 in sizes
+
+
+def test_nothing_is_cut_on_the_small_screen(play) -> None:
+    # run() refuses the texts that would be cut.
+    result = play(spring, width=NARROW)
+    assert ["Relevé", "100 %", "Écriture..."] in result.pages
+    assert result.pages[-1][0] == "Ressort"
 
 
 def test_nothing_is_measured_before_a(play) -> None:

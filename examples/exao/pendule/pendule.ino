@@ -95,7 +95,7 @@ bool reguliers(const uint32_t* heures, int passages) {
   return max(a, b) <= ECART_MAX * min(a, b);
 }
 
-// Une page de l'écran (14 caractères au plus par ligne).
+// Une page de l'écran (14 caractères au plus par ligne, 13 sur la dernière).
 void afficher(const char* valeur, const char* detail, const char* action,
               const char* unite = nullptr) {
   ecran.clear();

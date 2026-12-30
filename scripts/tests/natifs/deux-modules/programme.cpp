@@ -56,6 +56,8 @@ static void readWorld() {
       in >> World::readMs;
     } else if (key == "show") {
       in >> World::showMs;
+    } else if (key == "width") {
+      in >> World::width;
     } else if (key == "press") {
       in >> name;
       SteamiButtons::presses[static_cast<int>(BUTTONS.at(name))] = times(in);

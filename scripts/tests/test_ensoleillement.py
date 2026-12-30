@@ -118,6 +118,13 @@ class EnsoleillementTest(unittest.TestCase):
         self.assertEqual(times(run), [0, 120])
         self.assertNotIn("en pause", "".join(run.texts("page")))
 
+    def test_nothing_is_cut_on_the_small_screen(self) -> None:
+        # Run() refuses the texts that would be cut.
+        presses = ["press=1000:A", "press=3000:A", "press=200000:A"]
+        run = self.go("width=128", *presses, "limit=400000", file="autre;fichier\n")
+        self.assertEqual(run.texts("page")[0], "Autre fichier|?|B : effacer|A : continuer")
+        self.assertTrue(run.page_at(300000).endswith("|A : reprendre"))
+
     def test_b_held_at_start_erases_the_file(self) -> None:
         for before in (HEADER + "\n0;50.0\n", "autre;fichier\n"):
             with self.subTest(before=before):

@@ -300,6 +300,13 @@ TEST(nothing_is_cut_on_the_small_screen_after_a_power_cut) {
   CHECK(contains(World::lit(0), "|Reprise 2"));  // the first page waits for a measure
 }
 
+TEST(the_message_of_a_lost_line_is_whole_on_the_small_screen) {
+  rest();
+  ecran.size = 128;
+  run(715, {A(5), A(25), A(45), disk(50, 0), B(690)});
+  CHECK(contains(World::lit(690), "Relevé|1|ligne perdue|Écriture|refusée"));
+}
+
 TEST(nothing_is_cut_on_the_small_screen_without_a_disk) {
   rest();
   ecran.size = 128;

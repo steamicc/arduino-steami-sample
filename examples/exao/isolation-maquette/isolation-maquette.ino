@@ -216,7 +216,8 @@ void ecrireDuree(unsigned long secondes, char* resultat, size_t taille) {
   }
 }
 
-// Redessine l'écran, seulement si quelque chose a changé (14 caractères au plus par ligne).
+// Redessine l'écran, seulement si quelque chose a changé (14 caractères au plus par ligne, 13 sur
+// la dernière).
 void afficher() {
   char nombre[16];
   char titre[24] = "Isolation";

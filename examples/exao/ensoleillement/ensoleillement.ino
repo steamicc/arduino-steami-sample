@@ -75,7 +75,7 @@ SteamiButtons boutons;
 JacdacLightSensor capteur;
 Recorder releve(ecran, boutons);
 
-// Ce que montre l'écran : 14 caractères au plus par ligne du bas.
+// Ce que montre l'écran : 14 caractères au plus par ligne du bas, 13 sur la dernière.
 struct Page {
   char valeur[16];
   char detail[24];  // vide : une seule ligne en bas

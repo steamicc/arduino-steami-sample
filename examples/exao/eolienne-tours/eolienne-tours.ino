@@ -92,7 +92,7 @@ float toursParMinute(int passages, uint32_t premier, uint32_t dernier, bool avec
   return 60000.0f * passages / (duree * AIMANTS_PAR_TOUR);
 }
 
-// Une page de l'écran (14 caractères au plus par ligne).
+// Une page de l'écran (14 caractères au plus par ligne, 13 sur la dernière).
 void afficher(const char* valeur, const char* detail, const char* action) {
   ecran.clear();
   ecran.title("Éolienne");

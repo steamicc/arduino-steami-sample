@@ -297,7 +297,11 @@ bool LongRecorder::record(const char* values) {
   strcpy(_lines[(_first + _waiting) % WAITING_MAX], line);
   _waiting++;
   if (lose) {
-    showLost("Relevé", "Écriture refusée");
+    if (_recorder.smallScreen()) {
+      showLost("Relevé", "Écriture", "refusée");
+    } else {
+      showLost("Relevé", "Écriture refusée");
+    }
     delay(MESSAGE_MS);
   }
   return writeWaiting();

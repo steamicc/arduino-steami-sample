@@ -99,6 +99,7 @@ const int MANQUES_MAX = 5;          // lectures manquées acceptées
 const uint32_t RESULTAT_MS = 6000;  // durée d'affichage d'un résultat
 const uint32_t AFFICHAGE_MS = 500;
 const uint32_t PAUSE_MS = 20;
+const char* const DEUX_ACTIONS = "A point B fond";
 
 SteamiScreen ecran;
 SteamiButtons boutons;
@@ -171,7 +172,7 @@ void calculer(double lumiere, double lumiereFond, double mm, Point& colonnes) {
 }
 
 // Redessine l'écran, seulement si quelque chose a changé. 14 caractères au plus par ligne de
-// détail, pour l'écran rond.
+// détail, 13 sur la dernière (écran de 128 px).
 void afficher(const char* valeur, const char* detail1, const char* detail2) {
   const char* fichier = nullptr;
   if (!releve.ready()) {
@@ -185,12 +186,17 @@ void afficher(const char* valeur, const char* detail1, const char* detail2) {
   }
   strcpy(page, nouvelle);
   const bool nombre = strcmp(valeur, "--") != 0 && strcmp(valeur, "...") != 0;
+  const bool petit = ecran.width() < 200;  // 128 px (V1a, V1b)
   ecran.clear();
   ecran.title("Inverse carré");
-  // Sur l'écran de 128 px (V1a, V1b), 10 px plus haut : l'unité toucherait les détails.
+  // Sur le petit écran, 10 px plus haut : l'unité toucherait les détails.
   ecran.value(valeur, nombre ? "%" : nullptr, SteamiAt::CENTER, nullptr, STEAMI_WHITE, 2,
-              ecran.width() < 200 ? -10 : 0);
-  ecran.subtitle(detail1, detail2, fichier);
+              petit ? -10 : 0);
+  if (petit && fichier == nullptr && strcmp(detail2, DEUX_ACTIONS) == 0) {
+    ecran.subtitle(detail1, "A : point", "B : fond");  // en dernière ligne, il serait coupé
+  } else {
+    ecran.subtitle(detail1, detail2, fichier);
+  }
   ecran.show();
 }
 
@@ -347,7 +353,7 @@ void afficherDirect() {
     snprintf(detail, sizeof(detail), "à %s cm", formatNumber(mm / 10.0f, 1, texte));
   }
   afficher(isnan(lumiere) ? "--" : formatNumber(lumiere, 1, texte), detail,
-           isnan(fond) ? "B : fond" : "A point B fond");
+           isnan(fond) ? "B : fond" : DEUX_ACTIONS);
 }
 
 void setup() {

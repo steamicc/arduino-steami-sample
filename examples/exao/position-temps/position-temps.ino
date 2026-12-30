@@ -217,7 +217,7 @@ Trajet analyser(const int* ts, const int* ds, int n) {
   return {sens > 0 ? "s'éloigne" : "s'approche", variation, t20, x20, t80, x80};
 }
 
-// 14 caractères au plus par ligne de détail, pour l'écran rond.
+// 14 caractères au plus par ligne de détail, 13 sur la dernière (écran de 128 px).
 void afficher(const char* valeur, const char* unite, const char* detail1,
               const char* detail2 = nullptr, const char* detail3 = nullptr) {
   // Sur l'écran de 128 px (V1a, V1b), le titre entier serait coupé et l'unité toucherait

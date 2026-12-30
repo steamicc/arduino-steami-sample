@@ -11,6 +11,7 @@
 
 struct World {
   static inline uint64_t start = (1ULL << 32) - 5000;  // millis() wraps early in every run
+  static inline int width = 240;                       // of the screen, in px
   static inline void (*signal)() = nullptr;            // a tone or the LED has just started
   static inline long (*trial)(long low, long high) = nullptr;  // random() is called
 

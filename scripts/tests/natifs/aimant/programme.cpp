@@ -40,6 +40,7 @@ static void readWorld() {
     std::string key;
     in >> key;
     if (key == "limit") in >> World::limit;
+    if (key == "width") in >> World::width;
     if (key == "search") in >> World::searchMs;
     if (key == "show") in >> World::showBefore >> World::showAfter;
     if (key == "write") in >> World::writeMs;
