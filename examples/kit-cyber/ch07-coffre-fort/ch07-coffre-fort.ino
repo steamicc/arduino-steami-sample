@@ -35,9 +35,16 @@ SteamiRadio radio;
 JacdacServo servo(0, 1);  // premier module Servo, sortie 1
 bool pret = false;
 
+// Efface l'écran sauf la bande du haut (un dixième de la hauteur), où la radio dessine ses icônes :
+// ecran.clear() effacerait aussi l'icône de réception.
+void effacerSousIcones() {
+  int bande = ecran.height() / 10;
+  ecran.rect(0, bande, ecran.width(), ecran.height() - bande, STEAMI_BLACK, true);
+}
+
 // Redessine l'écran : le rôle, le nom radio de la carte et l'état du verrou.
 void afficher(const char* etat) {
-  ecran.clear();
+  effacerSousIcones();
   ecran.title("Coffre-fort");
   ecran.subtitle(radio.name().c_str());
   ecran.text(etat);
