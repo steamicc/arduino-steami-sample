@@ -72,18 +72,17 @@
 // le connecteur Jacdac de la carte (ne pas y brancher la Breakout Board du kit), une lampe
 // et un carton.
 //
-// Fichiers à garder ensemble : releve.h, releve.cpp, distance_rapide.h et
-// distance_rapide.cpp doivent rester dans le dossier du croquis, à côté de
-// inverse-carre.ino ; sans eux, il ne compile pas.
+// Fichiers à garder ensemble : releve.h et releve.cpp doivent rester dans le dossier du
+// croquis, à côté de inverse-carre.ino ; sans eux, il ne compile pas.
 //
 // Même programme en MicroPython : exao/inverse-carre de micropython-steami-sample. Le
 // fichier d'un langage se continue dans l'autre.
 
 #include <SteamiButtons.h>
+#include <SteamiDistance.h>
 #include <SteamiJacdac.h>
 #include <SteamiScreen.h>
 
-#include "distance_rapide.h"
 #include "releve.h"
 
 const int DECALAGE_MM = 0;          // à ajouter à la distance
@@ -104,7 +103,7 @@ const char* const DEUX_ACTIONS = "A point B fond";
 SteamiScreen ecran;
 SteamiButtons boutons;
 JacdacSolarSensor capteur;
-DistanceRapide distance;  // une mesure en 40 ms, jusqu'à environ 1,3 m
+SteamiDistance distance;  // une mesure en 40 ms, jusqu'à environ 1,3 m
 Recorder releve(ecran, boutons);
 
 double fond = NAN;       // lumière sans la lampe, en %
@@ -202,7 +201,7 @@ void afficher(const char* valeur, const char* detail1, const char* detail2) {
 
 // Lit la distance de la lampe au module en mm ; rend faux si le carton n'est pas vu.
 bool lireDistance(int& mm) {
-  mm = distance.lire();
+  mm = distance.read();
   if (mm <= 0) {
     return false;
   }
@@ -361,7 +360,7 @@ void setup() {
   ecran.begin();
   boutons.begin();
   releve.begin("CARRE", "point;distance_cm;lumiere_pct;fond_pct;corrigee_pct;produit");
-  distance.regler();
+  distance.setFast();
   capteur.lightLevel();  // cherche le module (0,6 s) avant la première page
   boutons.wasPressed(SteamiButton::A);  // un appui pendant le démarrage ne compte pas
   boutons.wasPressed(SteamiButton::B);

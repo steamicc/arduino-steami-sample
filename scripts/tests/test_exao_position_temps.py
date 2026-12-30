@@ -12,7 +12,7 @@ import re
 import shutil
 
 import pytest
-from exao_mouvement import PERIOD_MS, SKETCHES, Calculation, build, run
+from exao_mouvement import PERIOD_MS, Calculation, build, run
 
 pytestmark = pytest.mark.skipif(not shutil.which("g++"), reason="g++ is not installed")
 
@@ -253,19 +253,9 @@ def test_the_small_screen_has_a_short_title_and_a_higher_value(play) -> None:
     assert large.pages != small.pages
 
 
-def test_the_sensor_is_set_as_in_micropython(play) -> None:
-    """The writes of VL53L1X.set_continuous(33, mode='short'), for a chip whose clock is 0x234."""
-    assert sorted(play(leaving, presses=[], limit=500).registers) == sorted(
-        "008700 000809 000b00 004b14 006938 005e00d607006e05 007807050606 006c000059ff 008740".split()
-    )
-
-
-@pytest.mark.parametrize("status", [5, 6, 7, 19])  # out of phase, too noisy, wrapped, merged
-def test_a_doubtful_measure_is_lost_even_with_a_likely_distance(play, status) -> None:
-    result = play(leaving, statuses=[status, 9, 9, 9, 9])
-    lost = play(lambda ms: -1 if ms // PERIOD_MS % 5 == 0 else leaving(ms))
-    assert (result.data, result.pages) == (lost.data, lost.pages)
-    assert result.pages[-1][4].endswith(" perdues")
+def test_the_fast_mode_is_set_once_and_kept(play) -> None:
+    assert play(leaving, presses=[], limit=500).fast_calls == 1
+    assert play(leaving, presses=[1000, 26000]).fast_calls == 1
 
 
 def test_a_distance_of_zero_is_a_lost_measure(play) -> None:
@@ -274,10 +264,8 @@ def test_a_distance_of_zero_is_a_lost_measure(play) -> None:
     assert (result.data, result.pages) == (lost.data, lost.pages)
 
 
-def test_the_two_ways_of_telling_a_measure_are_read(play) -> None:
-    result = play(leaving, polarity=1)
-    assert (result.data, result.pages) == (play(leaving).data, play(leaving).pages)
-    assert len(result.rows()) >= 125
+def test_no_measure_of_the_fast_mode_is_missed(play) -> None:
+    assert len(play(leaving).rows()) >= 125  # 5 s, one measure every 38 ms
 
 
 def test_nothing_is_measured_before_a(play) -> None:
@@ -406,9 +394,3 @@ def test_a_full_file_is_told_and_the_program_goes_on(play) -> None:
     # The number of whole series that the head of the sketch gives.
     assert ["fichier plein" in page for page in pages] == [False] * 13 + [True] * 2
     assert 15400 < len(result.data) <= 16000
-
-
-def test_ressort_holds_the_same_copy_of_the_fast_sensor() -> None:
-    for name in ("distance_rapide.h", "distance_rapide.cpp"):
-        copies = [(SKETCHES / key / name).read_bytes() for key in ("position-temps", "ressort")]
-        assert copies[0] == copies[1], name

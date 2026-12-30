@@ -33,19 +33,18 @@
 // Matériel : un ressort, un support, des masses, une balance, un carton clair ; la carte,
 // toutes révisions.
 //
-// Fichiers à garder ensemble : releve.h, releve.cpp, distance_rapide.h et
-// distance_rapide.cpp doivent rester dans le dossier du croquis, à côté de ressort.ino ;
-// sans eux, il ne compile pas.
+// Fichiers à garder ensemble : releve.h et releve.cpp doivent rester dans le dossier du
+// croquis, à côté de ressort.ino ; sans eux, il ne compile pas.
 //
 // Même programme en MicroPython : exao/ressort de micropython-steami-sample. Le fichier
 // d'un langage se continue dans l'autre.
 
 #include <SteamiButtons.h>
+#include <SteamiDistance.h>
 #include <SteamiScreen.h>
 
 #include <algorithm>
 
-#include "distance_rapide.h"
 #include "releve.h"
 
 const int DUREE_S = 10;
@@ -71,7 +70,7 @@ const char* const PAS_DE_CAPTEUR = "Pas de capteur";
 
 SteamiScreen ecran;
 SteamiButtons boutons;
-DistanceRapide distance;
+SteamiDistance distance;
 Recorder releve(ecran, boutons);
 bool rapide = false;  // le capteur est réglé et répond
 
@@ -289,14 +288,14 @@ Mesure mesurer() {
   int perdues = 0;
   uint32_t trou = 0;
   bool muet = false;
-  distance.lire();  // à jeter : elle peut dater d'avant l'appui
+  distance.read();  // à jeter : elle peut dater d'avant l'appui
   uint32_t debut = millis();
   uint32_t vue = debut;        // instant de la dernière mesure
   uint32_t comptee = debut;    // de la dernière mesure perdue comptée
   uint32_t signe = debut;      // du dernier signe du capteur
   uint32_t precedent = debut;  // de la dernière lecture
   while (n < MESURES_MAX) {
-    int mm = distance.lire();  // attend la mesure suivante
+    int mm = distance.read();  // attend la mesure suivante
     uint32_t instant = millis();
     uint32_t attente = instant - precedent;
     precedent = instant;
@@ -357,7 +356,7 @@ const char* enregistrer(int n) {
 
 void serie() {
   afficher("...", nullptr, "Mesure", "A : arrêter");
-  rapide = rapide || distance.regler();
+  rapide = rapide || distance.setFast();
   if (!rapide) {
     Serial.println(PAS_DE_CAPTEUR);
     afficher("--", nullptr, PAS_DE_CAPTEUR, DEMARRER);
@@ -369,7 +368,7 @@ void serie() {
   bool perdue = mesure.trou > TROU_MAX_MS;
   if (muet || perdue) {
     // Le régler de nouveau dit s'il répond, et le remet en marche s'il s'est arrêté.
-    muet = !distance.regler() || muet;
+    muet = !distance.setFast() || muet;
     rapide = !muet;
   }
   const char* fichier = n >= MESURES_MIN ? enregistrer(n) : nullptr;
@@ -427,7 +426,7 @@ void setup() {
   ecran.begin();
   boutons.begin();
   releve.begin("RESSORT", "temps_ms;distance_mm");
-  rapide = distance.regler();
+  rapide = distance.setFast();
   boutons.wasPressed(SteamiButton::A);  // un appui pendant le démarrage ne compte pas
   afficher("--", nullptr, DEMARRER);
 }

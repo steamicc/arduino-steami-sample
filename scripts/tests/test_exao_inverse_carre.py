@@ -12,7 +12,6 @@ import re
 import pytest
 from ecran import NARROW
 from exao_monde import (
-    EXAO,
     HAS_COMPILER,
     MAX_BYTES,
     NAN,
@@ -44,6 +43,7 @@ class World(AnyWorld):
         self.stuck = None  # time from which the ToF is mute: set_fast() does not repair it
         self.has_tof = True
         self.fast = []  # times of set_fast()
+        self.fast_refused = False  # set_fast() fails, although the ToF answers
         self.read_ms = 40
         self.light_reads = []  # times
         self.searched = None  # pages drawn before the first use of the Jacdac bus
@@ -65,7 +65,7 @@ class World(AnyWorld):
 
     def set_fast(self):
         self.fast.append(self.now)
-        return self.has_tof
+        return self.has_tof and not self.fast_refused
 
     def distance(self):
         self.now += self.read_ms
@@ -481,6 +481,14 @@ def test_a_mute_distance_sensor_refuses_the_point_and_is_not_set_up_again() -> N
     assert len(world.fast) == 1
 
 
+def test_the_points_go_on_when_the_fast_mode_is_refused_once() -> None:
+    """The library then measures in its normal mode: slower, but the distance is right."""
+    world = World(events=[FOND, (15000, "A")], limit_ms=60000)
+    world.read_ms = 200
+    world.fast_refused = True
+    assert [row[1] for row in run(world).rows()] == ["50.0"]
+
+
 def test_a_distance_measured_before_the_wait_is_thrown_away() -> None:
     world = World(events=[FOND, (15000, "A")], limit_ms=30000)
     reads = []
@@ -607,9 +615,3 @@ def test_the_measures_go_on_when_ticks_ms_wraps(before) -> None:
 def test_the_page_is_drawn_only_when_it_changes() -> None:
     world = run(World(events=[FOND, (15000, "A")], limit_ms=60000))
     assert all(a[1] != b[1] for a, b in zip(world.pages, world.pages[1:]))
-
-
-def test_the_copies_of_the_fast_distance_sensor_are_the_same() -> None:
-    for name in ("distance_rapide.h", "distance_rapide.cpp"):
-        copies = {path.read_text(encoding="utf-8") for path in EXAO.glob(f"*/{name}")}
-        assert len(copies) == 1, name

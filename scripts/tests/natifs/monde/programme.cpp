@@ -17,9 +17,6 @@ EXPORTED void run(const Hooks* hooks, const volatile int* over) {
 }
 
 #ifdef INVERSE_CARRE
-bool DistanceRapide::regler() { return World::call(&Hooks::set_fast); }
-int DistanceRapide::lire() { return World::call(&Hooks::distance); }
-
 // The calculations alone.
 EXPORTED void mean(const double* values, int n, double* results) {
   moyenneEtEcart(values, n, results[0], results[1]);
