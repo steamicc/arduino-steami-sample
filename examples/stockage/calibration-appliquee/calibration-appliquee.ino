@@ -20,6 +20,7 @@ void afficher(const char* nom, SteamiVector v) {
 
 void setup() {
   Serial.begin(115200);
+  Steami.begin();  // écrit la release reconnue sur sa propre ligne, avant les mesures
 
   Serial.print("Température : ");
   Serial.print(temperature.read());
