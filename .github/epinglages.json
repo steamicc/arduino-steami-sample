@@ -1,7 +1,7 @@
 {
   "titre": "fix(deps): Compile the sketches with {resume}.",
   "langue": "en",
-  "checks": { "compile": "ci.yml", "pr-title": "pr-title.yml" },
+  "checks": { "ci-ok": "ci.yml", "pr-title": "pr-title.yml" },
   "sources": {
     "STeaMi": {
       "type": "release",
