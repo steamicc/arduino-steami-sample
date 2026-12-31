@@ -6,6 +6,7 @@ micropython-steami-sample.
 from __future__ import annotations
 
 import math
+from itertools import pairwise
 
 import pytest
 from ecran import NARROW
@@ -102,7 +103,7 @@ def column(world, n, series="1"):
 
 def changes(world):
     """The times at which the angle changes."""
-    pairs = zip(world.angles, world.angles[1:])
+    pairs = pairwise(world.angles)
     return [after[0] for before, after in pairs if after[1] != before[1]]
 
 
@@ -183,8 +184,8 @@ def test_the_panel_follows_the_light() -> None:
     assert [int(t) for t in column(world, 2)] == list(range(0, 2 * len(angles), 2))
     # Bounded steps, and never faster than 5 degrees a second.
     moves = world.moves()
-    assert all(abs(b - a) <= 1 for a, b in zip(moves, moves[1:]))
-    assert all(b - a >= 200 for a, b in zip(changes(world), changes(world)[1:]))
+    assert all(abs(b - a) <= 1 for a, b in pairwise(moves))
+    assert all(b - a >= 200 for a, b in pairwise(changes(world)))
     # At rest in the dead zone: no hunting.
     assert len(world.moves(20000)) == 1
 
@@ -195,7 +196,7 @@ def test_slow_writes_do_not_bring_two_steps_closer(write_ms) -> None:
     world.write_ms = write_ms
     run(world)
     assert len(changes(world)) > 15
-    assert all(b - a >= 200 for a, b in zip(changes(world), changes(world)[1:]))
+    assert all(b - a >= 200 for a, b in pairwise(changes(world)))
 
 
 def test_a_line_holds_the_angle_of_its_light() -> None:
@@ -236,7 +237,7 @@ def test_the_next_series_goes_back_to_the_middle_slowly_before_the_first_line() 
     assert world.moves(20050, 21000) == []  # stopped: the arm is left where it is
     back = world.moves(21000)
     assert abs(back[0] - before) <= 1
-    assert all(abs(b - a) <= 1 for a, b in zip(back, back[1:]))
+    assert all(abs(b - a) <= 1 for a, b in pairwise(back))
     assert column(world, 3, "2")[0] == "90"
     assert column(world, 2, "2")[0] == "0"
     assert "vers le milieu" in world.page_at(22000)
@@ -256,7 +257,7 @@ def test_an_arm_already_held_by_the_module_leaves_without_a_jump(held) -> None:
     world.held = held
     moves = run(world).moves()
     assert abs(moves[0] - held) <= 1.5
-    assert all(abs(b - a) <= 1 for a, b in zip(moves, moves[1:]))
+    assert all(abs(b - a) <= 1 for a, b in pairwise(moves))
     assert len(world.rows()) > 0
 
 
@@ -320,7 +321,7 @@ def test_a_press_during_a_slow_write_is_kept() -> None:
 def test_the_servo_is_reminded_of_its_angle_when_it_does_not_change() -> None:
     world = run(Panel([(500, "LEFT"), (1000, "A")], limit_ms=20000))
     times = [at for at, _ in world.angles]
-    assert all(b - a <= 1300 for a, b in zip(times[1:], times[2:]))
+    assert all(b - a <= 1300 for a, b in pairwise(times[1:]))
     assert len(times) <= 19 + len(world.rows())  # one a second, and one before each line
 
 
@@ -376,7 +377,7 @@ def test_a_servo_unplugged_while_it_turns_gives_no_wrong_angle_and_no_jump(at, g
     assert 90 < before < 150  # it was turning
     assert abs(after[0] - before) <= 1
     assert not [t for t in world.writes if at <= t < at + gap]
-    for row, arm in zip(world.rows(), world.arms[1:]):  # arms[0]: the header
+    for row, arm in zip(world.rows(), world.arms[1:], strict=True):  # arms[0]: the header
         assert abs(int(row[3]) - arm) <= 1  # the arm leaves for its next step before the line
     if gap > 1000:
         assert "Servo absent" in world.page_at(at + 1000)
@@ -557,5 +558,5 @@ def test_the_series_goes_on_when_millis_wraps(before_ms) -> None:
 def test_a_is_read_often_and_the_page_is_drawn_only_when_it_changes() -> None:
     world = run(Panel([(1000, "A")], limit_ms=30000))
     assert world.asleep <= 50
-    assert all(a[1] != b[1] for a, b in zip(world.pages, world.pages[1:]))
+    assert all(a[1] != b[1] for a, b in pairwise(world.pages))
     assert len([at for at, _ in world.pages if 5000 <= at < 15000]) <= 11

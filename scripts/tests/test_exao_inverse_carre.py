@@ -8,6 +8,7 @@ from __future__ import annotations
 import ctypes
 import math
 import re
+from itertools import pairwise
 
 import pytest
 from ecran import NARROW
@@ -614,4 +615,4 @@ def test_the_measures_go_on_when_ticks_ms_wraps(before) -> None:
 
 def test_the_page_is_drawn_only_when_it_changes() -> None:
     world = run(World(events=[FOND, (15000, "A")], limit_ms=60000))
-    assert all(a[1] != b[1] for a, b in zip(world.pages, world.pages[1:]))
+    assert all(a[1] != b[1] for a, b in pairwise(world.pages))

@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 import random
 import re
+from itertools import pairwise
 
 import pytest
 from ecran import NARROW
@@ -245,7 +246,7 @@ def test_the_watering_goes_on_to_the_high_threshold_then_waits_for_the_low_one()
         cycles[-1].append((a, b))
     assert len(cycles) >= 2
     assert len(cycles[0]) >= 3
-    starts = [b[0] - a[1] for a, b in zip(cycles[0], cycles[0][1:])]
+    starts = [b[0] - a[1] for a, b in pairwise(cycles[0])]
     assert all(gap >= WAIT_MS for gap in starts)
     values = [float(row[1]) for row in world.rows()]
     assert HIGH <= max(values) <= HIGH + 2.0 * DOSE_MS / 1000 + 1
@@ -622,10 +623,10 @@ def test_one_line_a_minute_and_one_at_each_change_of_the_pump():
     assert len(world.runs) == 2
     rows = world.rows()
     assert rows[0] == ["0", f"{LOW - 5:.1f}", "0", "0"]
-    changes = [r for a, r in zip(rows, rows[1:]) if a[2] != r[2]]
+    changes = [r for a, r in pairwise(rows) if a[2] != r[2]]
     assert len(changes) == 2 * len(world.runs)
     assert [r[3] for r in changes] == ["1", "1", "2", "2"]
-    for (a, b), on, off in zip(world.runs, changes[::2], changes[1::2]):
+    for (a, b), on, off in zip(world.runs, changes[::2], changes[1::2], strict=True):
         assert abs(int(on[0]) - (a - 1000) / 1000) <= 1.1
         assert abs(int(off[0]) - (b - 1000) / 1000) <= 1.1
     minutes = [int(r[0]) // 60 for r in rows if r not in changes]

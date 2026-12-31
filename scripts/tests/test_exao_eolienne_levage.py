@@ -6,6 +6,7 @@ micropython-steami-sample.
 from __future__ import annotations
 
 import random
+from itertools import pairwise
 
 import pytest
 from exao_aimant import HAS_COMPILER, calculate, program
@@ -70,7 +71,7 @@ def at(times, *points):
     for t in times:
         t /= 1000
         value = points[-1][1]
-        for (t0, h0), (t1, h1) in zip(points, points[1:]):
+        for (t0, h0), (t1, h1) in pairwise(points):
             if t < t1:
                 value = h0 + (h1 - h0) * max(0, t - t0) / (t1 - t0)
                 break
@@ -211,7 +212,7 @@ def test_a_noisy_sensor_does_not_prevent_the_end() -> None:
 def test_a_wrong_measure_on_a_bound_does_not_change_the_height() -> None:
     clean = lift()
     for bad in range(4600, 5600, 200):  # around the start of the rise
-        world = run(World(lambda now: 300 if bad <= now < bad + 200 else clean(now), TURNS))
+        world = run(World(lambda now, bad=bad: 300 if bad <= now < bad + 200 else clean(now), TURNS))
         assert milliwatts(world.last()) == pytest.approx(24.5, rel=0.05)
 
 
@@ -305,7 +306,7 @@ def test_magnet_module_unplugged_during_the_rise() -> None:
     assert "nan" not in "".join(world.lines)
     assert "-1" not in "".join(world.lines)
     times = [int(row[0]) for row in world.rows()]
-    assert max(b - a for a, b in zip(times, times[1:])) >= 2800  # no line meanwhile
+    assert max(b - a for a, b in pairwise(times)) >= 2800  # no line meanwhile
     assert "tours : --" in world.texts()
     assert world.last()[1].endswith("mW")
     assert world.last()[3] == "tours : --"

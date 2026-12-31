@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 import random
 import shutil
+from itertools import pairwise
 
 import pytest
 from ecran import NARROW
@@ -222,7 +223,7 @@ def test_a_series_gives_the_period_and_the_file(play) -> None:
     assert result.data.startswith("temps_ms;distance_mm\n0;")
     rows = result.numbers()
     assert 255 <= len(rows) <= 264
-    assert {b[0] - a[0] for a, b in zip(rows, rows[1:])} == {PERIOD_MS}  # nothing delays a measure
+    assert {b[0] - a[0] for a, b in pairwise(rows)} == {PERIOD_MS}  # nothing delays a measure
     assert ["Ressort", "...", "Mesure", "A : arrêter"] in result.pages
 
 

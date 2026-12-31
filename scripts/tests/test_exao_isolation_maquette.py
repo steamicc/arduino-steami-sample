@@ -5,6 +5,8 @@ micropython-steami-sample.
 
 from __future__ import annotations
 
+from itertools import pairwise
+
 import pytest
 from ecran import NARROW
 from exao_deux_modules import EXAO, FOREVER, HAS_COMPILER, MAX_BYTES, World, flat, program
@@ -358,7 +360,7 @@ def test_the_time_goes_on_when_millis_wraps(before_wrap) -> None:
 def test_a_is_read_often_and_the_page_is_drawn_only_when_it_changes() -> None:
     world = run(House(a=[1000, 30000], limit_ms=60000))
     assert world.asleep <= 50
-    assert all(a[1] != b[1] for a, b in zip(world.pages, world.pages[1:]))
+    assert all(a[1] != b[1] for a, b in pairwise(world.pages))
     assert len(world.events["read"]) <= 2 * 45  # a read every two seconds and per deadline
 
 
