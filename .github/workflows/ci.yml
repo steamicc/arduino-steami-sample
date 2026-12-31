@@ -36,6 +36,19 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Lint the workflows (actionlint 1.7.12)
+        run: >-
+          docker run --rm -v "$PWD:/repo:ro" -w /repo
+          rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+          -color -shellcheck= -pyflakes=
+
+      - name: Lint the scripts (shellcheck 0.11.0)
+        run: >-
+          git ls-files -z '*.sh' |
+          xargs -0 docker run --rm -v "$PWD:/mnt:ro"
+          koalaman/shellcheck:v0.11.0@sha256:61862eba1fcf09a484ebcc6feea46f1782532571a34ed51fedf90dd25f925a8d
+          --severity=warning
+
       # The system Python of the runner is externally managed (PEP 668) and
       # refuses pip installs: use a Python from setup-python instead.
       - name: Install Python
