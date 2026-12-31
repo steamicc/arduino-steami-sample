@@ -25,6 +25,7 @@
 // modules Jacdac des kits A et B de KittenBot ou du Climate Action Kit de Forward
 // Education.
 
+#include <IWatchdog.h>
 #include <STM32duinoBLE.h>
 #include <SteamiBoard.h>
 #include <SteamiButtons.h>
@@ -36,6 +37,7 @@
 
 const uint32_t PERIODE_MS = 200;  // un tour de mesures
 const int TOURS = 5;              // les grandeurs lentes sont lues une fois en cinq tours
+const uint32_t GARDE_US = 8000000;  // sans nouvelle du croquis, la carte redémarre après 8 s
 const int LIGNES = 4;             // lignes de la liste visibles à la fois
 
 SteamiScreen ecran;
@@ -133,9 +135,13 @@ void setup() {
     Serial.println("Bluetooth indisponible, vérifier la pile radio");
   }
   prochain = millis();
+  // Après plusieurs coupures du Bluetooth, STM32duinoBLE 1.5.0 peut attendre sans fin la
+  // réponse d'un appareil déjà parti : le chien de garde redémarre alors la carte.
+  IWatchdog.begin(GARDE_US);
 }
 
 void loop() {
+  IWatchdog.reload();
   envoi.poll();
 
   int32_t retard = millis() - prochain;

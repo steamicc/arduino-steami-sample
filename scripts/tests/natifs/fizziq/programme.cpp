@@ -78,6 +78,7 @@ int main() {
       Serial.out.clear();
       for (const std::string& data : Link::sent) std::cout << "ble " << hex(data) << "\n";
       Link::sent.clear();
+      std::cout << "watchdog " << IWatchdog.limitMs << " " << IWatchdog.longest << "\n";
       std::cout << "page " << ecran.shown << "\n";
       for (const auto& [number, device] : Jacdac.plugged)
         if (device.blinks > 0) std::cout << "blink " << number << "\n";

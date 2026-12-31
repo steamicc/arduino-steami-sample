@@ -97,7 +97,7 @@ def test_the_board_alone():
 
 def test_only_the_measurements_have_a_colon():
     lines = play("nohumidity", "plug 1 " + LIGHT + " lightLevel=20", "run 2000", "unplug 1", "run 2000")
-    others = [line for line in lines if not line.startswith(("FZ", "page "))]
+    others = [line for line in lines if not line.startswith(("FZ", "page ", "watchdog "))]
     assert len(others) == 2  # the banner of the board and the missing sensor
     assert not any(":" in line for line in others)
     assert page(lines).startswith("CAPTEUR ?")
@@ -166,6 +166,12 @@ def test_every_measurement_arrives_once_whatever_the_connection(mtu, largest):
     assert max(sizes) <= largest
     # Only the first group is cut: the sketch then knows what the connection takes.
     assert sum(size % 10 != 1 for size in sizes) <= 1
+
+
+def test_the_watchdog_is_fed():
+    # STM32duinoBLE may wait for ever after several lost connections: only a restart ends it.
+    limit, longest = map(int, play("connect", "run 5000")[-2].split()[1:])
+    assert limit == 8000 and longest < 1000
 
 
 def test_without_radio_the_serial_port_still_works():
