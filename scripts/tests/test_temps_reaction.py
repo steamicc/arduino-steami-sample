@@ -47,9 +47,9 @@ class TempsReactionTest(unittest.TestCase):
     def test_the_signal_comes_after_the_time_drawn(self) -> None:
         waits = [2000, 3500, 5000, 2750, 4999]
         run = self.go(START, *[f"wait={ms}" for ms in waits], *FIVE)
-        seen = [on - drawn for (on, _), (drawn, _) in zip(run.at("tone"), run.at("random"))]
+        seen = [on - drawn for (on, _), (drawn, _) in zip(run.at("tone"), run.at("random"), strict=True)]
         self.assertEqual(len(seen), 5)
-        for wait, delay in zip(waits, seen):
+        for wait, delay in zip(waits, seen, strict=True):
             self.assertTrue(wait <= delay <= wait + 3, seen)
 
     def test_random_is_seeded_before_each_series_from_the_time_of_the_press(self) -> None:
@@ -153,14 +153,14 @@ class TempsReactionTest(unittest.TestCase):
         run = self.go("press=10:LEFT", "press=200:A", *["plan=react:350"] * 5)
         led = run.at("led")
         self.assertEqual([text for _, text in led], ["green", "off"] * 5)
-        for (on, _), (off, _) in zip(led[::2], led[1::2]):
+        for (on, _), (off, _) in zip(led[::2], led[1::2], strict=True):
             self.assertTrue(200 <= off - on < 230)
         self.assertTrue(all(345 <= int(row[3]) <= 360 for row in run.rows()))
 
     def test_the_led_is_off_after_a_quick_answer_or_a_refusal(self) -> None:
         run = self.go("press=10:LEFT", "press=200:A", "plan=react:50", *["plan=react:150"] * 5)
         self.assertEqual(run.texts("led"), ["green", "off"] * 6)
-        for (on, _), (off, _) in zip(run.at("led")[::2], run.at("led")[1::2]):
+        for (on, _), (off, _) in zip(run.at("led")[::2], run.at("led")[1::2], strict=True):
             self.assertLess(off - on, 200)
 
     def test_the_signal_is_in_the_title_and_the_distraction_on_the_last_line(self) -> None:

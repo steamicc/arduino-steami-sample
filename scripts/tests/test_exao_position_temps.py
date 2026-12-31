@@ -10,6 +10,7 @@ import math
 import random
 import re
 import shutil
+from itertools import pairwise
 
 import pytest
 from exao_mouvement import PERIOD_MS, Calculation, build, run
@@ -240,7 +241,7 @@ def test_a_series_gives_the_speed_and_the_file(play) -> None:
     assert result.data.startswith("temps_ms;distance_mm\n0;")
     rows = result.numbers()
     assert 125 <= len(rows) <= 132
-    assert {b[0] - a[0] for a, b in zip(rows, rows[1:])} == {PERIOD_MS}  # nothing delays a measure
+    assert {b[0] - a[0] for a, b in pairwise(rows)} == {PERIOD_MS}  # nothing delays a measure
     assert ["Position-temps", "...", "Mesure", "A : arrêter"] in result.pages
 
 

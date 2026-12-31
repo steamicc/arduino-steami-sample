@@ -7,6 +7,7 @@ The cases are those of scripts/tests/test_acceleration_corps.py of micropython-s
 from __future__ import annotations
 
 import shutil
+from itertools import pairwise
 
 import pytest
 from ecran import NARROW
@@ -54,7 +55,7 @@ def test_a_records_100_measures_at_50_hz(play) -> None:
     assert result.name == "ACCEL.CSV"
     assert result.data.startswith(HEADER + "\n0;0.00;0.00;-1.00;1.00\n")
     assert [int(row[0]) for row in result.rows()] == [20 * k for k in range(100)]
-    assert {b - a for a, b in zip(result.reads, result.reads[1:])} == {20}
+    assert {b - a for a, b in pairwise(result.reads)} == {20}
     assert result.pages[1] == page("...", "Mesure...", "A sans effet")
     assert result.pages[-1] == page("1.00 g", "maximum", START)
     assert result.writes < 20  # blocks, not one write per line

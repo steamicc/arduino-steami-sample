@@ -70,6 +70,8 @@ recordings of `exao/` that have their own tests (g++ needed for the last two):
 python3 -m pytest scripts/tests -q
 ```
 
+The CI also checks the Python scripts with `ruff check .` (ruff 0.17.6).
+
 ## Releases
 
 Each merge to `main` is released by

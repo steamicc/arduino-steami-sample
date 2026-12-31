@@ -1,0 +1,7 @@
+# ruff settings (the version is pinned in .github/workflows/ci.yml).
+# Real errors only: no style rule, no imposed format.
+target-version = "py310"
+
+[lint]
+# F: pyflakes; E9: syntax; B: common traps (bugbear).
+select = ["F", "E9", "B"]
