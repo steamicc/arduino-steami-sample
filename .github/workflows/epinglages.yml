@@ -35,7 +35,7 @@ on:
     - cron: '41 * * * *'
   # The CI of the pull request is over: a red one is tried again, then blocked.
   workflow_run:
-    workflows: [CI, PR title]
+    workflows: [CI, PR title, check-commits]
     types: [completed]
     branches: [chore/epinglages]
   # Merged or refused: the next versions follow at once. Taken over by a
