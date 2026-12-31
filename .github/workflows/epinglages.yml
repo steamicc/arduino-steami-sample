@@ -1,7 +1,7 @@
 name: Épinglages
 
 # Pin each new release of the STeaMi library in versions.json, in a single pull
-# request (branch chore/epinglages) that merges by itself when `compile` and
+# request (branch chore/epinglages) that merges by itself when `ci-ok` and
 # `pr-title` are green. A version that breaks the CI, or that cannot be
 # written, is blocked by an issue labelled `epinglage-bloque`; a newer one is
 # tried without waiting. How it works: https://github.com/steamicc/epinglages
@@ -21,7 +21,7 @@ name: Épinglages
 #
 # Requirements: secrets RELEASE_APP_ID and RELEASE_APP_SECRET, App installed on
 # this repository (Actions, Contents, Issues and Pull requests: write),
-# auto-merge allowed, and a ruleset on main that requires `compile` and
+# auto-merge allowed, and a ruleset on main that requires `ci-ok` and
 # `pr-title` and that the App cannot bypass.
 
 on:
